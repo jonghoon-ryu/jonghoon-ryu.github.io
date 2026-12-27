@@ -12,6 +12,7 @@ markdown: kramdown
 # 다시 공개하려면 show_menu 를 true 로 바꾸고 아래 exclude 목록을 지운다.
 show_menu: false
 exclude:
+  - README.md
   - Gemfile
   - Gemfile.lock
   - vendor/
