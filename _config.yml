@@ -7,3 +7,22 @@ plugins:
   - jekyll-feed
 
 markdown: kramdown
+
+# 비공개 상태 (2026-12-27): 메뉴를 숨기고 글 페이지를 사이트에서 제외한다.
+# 다시 공개하려면 show_menu 를 true 로 바꾸고 아래 exclude 목록을 지운다.
+show_menu: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - _posts/
+  - assets/image/
+  - assets/video/
+  - assets/pdf/
+  - code-reviewer-agent/
+  - ftl-visual-simulator/
+  - learning-cs/
+  - learning-math/
+  - old-ssd-experiments/
+  - ssd-system-programming/
+  - xv6/

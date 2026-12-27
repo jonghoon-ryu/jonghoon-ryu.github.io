@@ -18,6 +18,7 @@
     <div class="page-wrap">
       <nav class="sidebar">
         <h1 class="sidebar-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+        {% if site.show_menu %}
         <ul class="sidebar-nav">
           <li>
             <details class="nav-group"{% if page.url contains '/learning-cs/weekend-study-timeline/' %} open{% endif %}>
@@ -238,6 +239,7 @@
           </li>
           <li><a href="{{ '/ssd-system-programming/' | relative_url }}"{% if page.url == '/ssd-system-programming/' %} class="current"{% endif %}>TBD : system programming for SSD</a></li>
         </ul>
+        {% endif %}
       </nav>
 
       <div id="main_content_wrap" class="outer{% if page.url contains '/xv6/tutorial/' or page.url == '/learning-cs/weekend-study-timeline/' %} wide{% endif %}">
