@@ -1,0 +1,167 @@
+---
+layout: default
+title: 학습 계획 — 계산 이론 & nand2tetris
+permalink: /learning-cs/weekend-study-timeline/theory-nand2tetris/
+---
+{% raw %}
+<style>
+.plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e}
+.plan *{box-sizing:border-box;min-width:0}
+#main_content .plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
+.plan .facts>div{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.plan .facts strong{display:block;font-size:22px;line-height:1.3}
+.plan .facts span{font-size:15px;color:var(--muted)}
+.plan .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:10px;overflow:hidden}
+.plan .bar i{display:block;height:100%;width:0}
+.plan .lane{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.plan .lane>div{position:relative;height:38px}
+.plan .lane i{position:absolute;top:0;bottom:0;border-right:2px solid var(--bg);color:#fff;font-style:normal;font-size:13px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-radius:4px}
+.plan .ax>div{height:20px}.plan .ax span{position:absolute;color:var(--muted);font-size:13px}
+.plan .t,.plan .t2{--c:var(--t)}.plan .n,.plan .n2{--c:var(--n)}
+.plan .lane .t{background:var(--t)}.plan .lane .t2{background:var(--t2)}.plan .lane .n{background:var(--n)}.plan .lane .n2{background:var(--n2)}
+.plan .lv{display:grid;grid-template-columns:1.1fr .8fr 2fr;gap:12px;padding:9px 14px;background:var(--surface);border:1px solid var(--rule);border-bottom-width:0;font-size:15px;line-height:1.5}
+.plan .lv:has(+p){border-bottom-width:1px}
+.plan .lv span{color:var(--n)}.plan .lv em{font-style:normal;color:var(--t)}
+.plan .wk{margin:0 0 14px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.plan .wk.now{outline:3px solid var(--t)}
+.plan .wk header{padding:7px 14px;background:var(--accent-soft);font-size:15px}
+.plan .wk header span{color:var(--muted);margin-left:6px}
+.plan .wk.now header::after{content:"이번 주";float:right;color:var(--t);font-weight:700}
+.plan .pair{display:grid;grid-template-columns:1fr 1fr}.plan .pair.one{grid-template-columns:1fr}
+.plan .sub{padding:10px 14px 12px}.plan .sub+.sub{border-left:1px solid var(--rule)}
+.plan .sub label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;font-weight:600;color:var(--c);cursor:pointer}
+.plan .sub input{width:18px;height:18px;accent-color:var(--c);margin:0}
+#main_content .plan .sub h4{margin:0 0 6px;font-size:17px}
+#main_content .plan .sub p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.6em;text-indent:-2.6em}
+.plan .sub p b{display:inline-block;width:2.6em;text-indent:0;color:var(--muted)}
+#main_content .plan .sub .goal,.plan .sub .goal b{color:var(--c)}
+#main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
+.plan .sub.done h4,.plan .sub.done p{opacity:.45}
+@media(max-width:640px){.plan .pair{grid-template-columns:1fr}.plan .sub+.sub{border-left:0;border-top:1px solid var(--rule)}.plan .lv{grid-template-columns:1fr auto}.plan .lv em{grid-column:1/-1}.plan .lane{grid-template-columns:1fr}.plan .lane i{font-size:13px}}
+</style>
+<div class="plan">
+<h1>계산 이론 &amp; nand2tetris 학습 계획</h1>
+<p>2027년 1월 2일 토요일에 시작한다. 토요일과 일요일에 <strong>과목마다 2시간씩</strong> 공부한다. nand2tetris 는 6개월 안에, 계산 이론은 1년 안에 끝낸다.</p>
+<div class="facts">
+<div><strong>계산 이론: 52주</strong><span>2027.1.2 ~ 2027.12.26, 208시간<br>여유 주간 7번 포함</span><div class="bar"><i id="bt" style="background:var(--t)"></i></div><span id="ct">0 / 52</span></div>
+<div><strong>nand2tetris: 26주</strong><span>2027.1.2 ~ 2027.6.27, 104시간<br>여유 주간 2번 포함</span><div class="bar"><i id="bn" style="background:var(--n)"></i></div><span id="cn">0 / 26</span></div>
+</div>
+<h2>한눈에 보기</h2>
+<div class="lane"><b>계산 이론</b><div><i class="t" style="left:0.00%;width:13.46%">정규</i><i class="t2" style="left:13.46%;width:13.46%">문법·TM</i><i class="t" style="left:26.92%;width:23.08%">계산 가능성</i><i class="t2" style="left:50.00%;width:11.54%">P, NP</i><i class="t" style="left:61.54%;width:19.23%">공간·계층</i><i class="t2" style="left:80.77%;width:19.23%">고급</i></div></div><div class="lane"><b>nand2tetris</b><div><i class="n" style="left:0.00%;width:19.23%">하드웨어 1–6</i><i class="n2" style="left:19.23%;width:30.77%">소프트웨어 7–12</i></div></div><div class="lane ax"><b></b><div><span style="left:0.00%">1월</span><span style="left:15.93%">3월</span><span style="left:32.69%">5월</span><span style="left:49.45%">7월</span><span style="left:66.48%">9월</span><span style="left:83.24%">11월</span></div></div>
+<h2>두 과목이 만나는 곳</h2>
+<p>nand2tetris 는 컴퓨터를 아래층부터 <strong>만들고</strong>, 계산 이론은 그 컴퓨터가 무엇을 할 수 있고 없는지 <strong>증명한다</strong>. 층마다 짝이 되는 이론이 있다.</p>
+<div class="lv"><b>Jack 프로그램, OS</b><span>프로젝트 9, 12</span><em>정지 문제: 모든 버그를 잡는 도구는 만들 수 없다</em></div><div class="lv"><b>컴파일러</b><span>프로젝트 10, 11</span><em>정규 언어 → 토크나이저, 문맥 자유 문법 → 파서</em></div><div class="lv"><b>가상 기계 (스택)</b><span>프로젝트 7, 8</span><em>푸시다운 오토마타: 유한 제어 + 스택</em></div><div class="lv"><b>어셈블러</b><span>프로젝트 6</span><em>정규 언어: 명령 한 줄의 형식</em></div><div class="lv"><b>컴퓨터 (CPU, 메모리)</b><span>프로젝트 4, 5</span><em>튜링 기계: 프로그램도 데이터다 (만능 기계)</em></div><div class="lv"><b>순차 논리</b><span>프로젝트 3</span><em>유한 오토마타: 상태를 기억하는 회로</em></div><div class="lv"><b>NAND, ALU</b><span>프로젝트 1, 2</span><em>회로 복잡도 (Sipser 9.3)</em></div>
+<p>그래서 순서를 맞추었다. 정규 언어와 문맥 자유 문법 (3–11주) 을 먼저 배우고, 그것을 쓰는 토크나이저와 파서 (16–18주) 를 나중에 만든다.</p>
+<h2>주말 시간표</h2>
+<table><thead><tr><th></th><th>토요일</th><th>일요일</th></tr></thead><tbody>
+<tr><td><strong>계산 이론</strong> 2시간</td><td>강의 1편 (약 80분) + 교재 읽기</td><td>연습문제, 증명 직접 쓰기</td></tr>
+<tr><td><strong>nand2tetris</strong> 2시간</td><td>책 1장 읽기 + 프로젝트 시작</td><td>프로젝트 완성 + 테스트 통과</td></tr>
+<tr><td>합계</td><td>4시간 (27주부터 2시간)</td><td>4시간 (27주부터 2시간)</td></tr></tbody></table>
+<ul>
+<li><strong>일요일 문제 풀이는 건너뛰지 않는다.</strong> 강의만 보면 이해한 느낌만 남는다.</li>
+<li><strong>한 주를 놓치면</strong> 다음 주에 두 배로 하지 않는다. 한 주씩 밀고 여유 주간에서 흡수한다.</li>
+<li><strong>nand2tetris 가 밀리면</strong> 프로젝트 9 를 짧게 하고, 프로젝트 12 는 Math 와 Memory 만 한다. 나머지는 제공되는 OS 를 쓴다.</li>
+<li><strong>계산 이론이 밀리면</strong> 6.3–6.4 와 43–49주 (10장) 를 뺀다. 핵심은 7장까지다.</li>
+</ul>
+<h2>교재와 강의</h2>
+<table><thead><tr><th>과목</th><th>자료</th></tr></thead><tbody>
+<tr><td>계산 이론</td><td>Michael Sipser, <em>Introduction to the Theory of Computation</em>, 3판<br><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J Fall 2020</a> 강의 영상 (무료). L13 은 시험이라 영상이 없다</td></tr>
+<tr><td>nand2tetris</td><td>Nisan &amp; Schocken, <em>The Elements of Computing Systems</em>, 2판. 장 번호와 프로젝트 번호가 같다<br><a href="https://www.nand2tetris.org/">공식 사이트 nand2tetris.org</a>, <a href="https://www.nand2tetris.org/course">프로젝트 자료</a> (무료), <a href="https://nand2tetris.github.io/web-ide/">Web IDE</a> (설치 없이 브라우저에서 실행)</td></tr>
+</tbody></table>
+<p>어셈블러, VM 번역기, 컴파일러 (프로젝트 6–8, 10–11) 와 이론 쪽 시뮬레이터는 <strong>C++</strong> 로 작성한다. C++ 복습도 함께 된다.</p>
+<h2>주차별 계획</h2>
+<p>끝낸 주는 체크한다. 체크는 지금 쓰는 브라우저에만 저장된다.</p>
+<h3 id="w1">1–7주 · 정규 언어 / 게이트에서 컴퓨터까지</h3>
+<section class="wk" data-sat="2027-01-02"><header><b>1주</b> <span>2027.1.2–3</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t1"> 계산 이론</label><h4>집합·함수·그래프</h4><p><b>토</b>Sipser <strong>0.1–0.2</strong>. 용어와 기호 익히기</p><p><b>일</b>0장 연습문제 3–4개</p></div><div class="sub n"><label><input type="checkbox" id="n1"> nand2tetris</label><h4>준비 + 프로젝트 1 시작</h4><p><b>토</b>책 <strong>1장</strong>. Web IDE 열어 보기, HDL 문법</p><p><b>일</b>Not, And, Or, Xor, Mux, DMux</p></div></div></section>
+<section class="wk" data-sat="2027-01-09"><header><b>2주</b> <span>2027.1.9–10</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t2"> 계산 이론</label><h4>증명 기법</h4><p><b>토</b>Sipser <strong>0.3–0.4</strong>. 구성, 귀류, 귀납 증명</p><p><b>일</b>귀납법 2개, 귀류법 2개를 직접 써 보기 (예: √2 는 무리수)</p></div><div class="sub n"><label><input type="checkbox" id="n2"> nand2tetris</label><h4>프로젝트 1 끝: 논리 게이트</h4><p><b>토</b>16비트 게이트, 다중 입력 게이트</p><p><b>일</b>Mux4Way16, Mux8Way16, DMux8Way. 전체 테스트 통과</p><p class="goal"><b>목표</b>NAND 하나로 기본 게이트 15개 완성</p></div></div></section>
+<section class="wk" data-sat="2027-01-16"><header><b>3주</b> <span>2027.1.16–17</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t3"> 계산 이론</label><h4>유한 오토마타 (DFA)</h4><p><b>토</b>강의 <strong>L1</strong> · Sipser <strong>1.1</strong></p><p><b>일</b>DFA 상태도 4개 그리기. 예: <code>1</code> 의 개수가 짝수인 문자열</p></div><div class="sub n"><label><input type="checkbox" id="n3"> nand2tetris</label><h4>프로젝트 2: 덧셈기와 ALU</h4><p><b>토</b>책 <strong>2장</strong>. 2의 보수, HalfAdder, FullAdder</p><p><b>일</b>Add16, Inc16, ALU</p></div></div></section>
+<section class="wk" data-sat="2027-01-23"><header><b>4주</b> <span>2027.1.23–24</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t4"> 계산 이론</label><h4>비결정성 (NFA)과 정규식</h4><p><b>토</b>강의 <strong>L2</strong> · Sipser <strong>1.2–1.3</strong></p><p><b>일</b>NFA → DFA 부분집합 구성 1회, 정규식 → NFA 1회</p></div><div class="sub n"><label><input type="checkbox" id="n4"> nand2tetris</label><h4>프로젝트 3: 메모리</h4><p><b>토</b>책 <strong>3장</strong>. 클록, DFF, 레지스터</p><p><b>일</b>Bit, Register, RAM8 … RAM16K, PC</p></div></div></section>
+<section class="wk" data-sat="2027-01-30"><header><b>5주</b> <span>2027.1.30–31</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t5"> 계산 이론</label><h4>펌핑 보조정리</h4><p><b>토</b>강의 <strong>L3</strong> 앞부분 · Sipser <strong>1.3</strong> 뒷부분, <strong>1.4</strong></p><p><b>일</b>{0ⁿ1ⁿ} 이 정규 언어가 아님을 증명 + 비슷한 문제 2개</p></div><div class="sub n"><label><input type="checkbox" id="n5"> nand2tetris</label><h4>프로젝트 4: 기계어</h4><p><b>토</b>책 <strong>4장</strong>. A 명령과 C 명령</p><p><b>일</b>Hack 어셈블리로 Mult, Fill 작성</p></div></div></section>
+<section class="wk" data-sat="2027-02-06"><header><b>6주</b> <span>2027.2.6–7</span></header><div class="pair"><div class="sub t rest"><label><input type="checkbox" id="t6"> 계산 이론</label><h4>여유 주간</h4><p>설 연휴 (2.6–8). 밀린 것이 없으면 쉰다.</p></div><div class="sub n rest"><label><input type="checkbox" id="n6"> nand2tetris</label><h4>여유 주간</h4><p>설 연휴 (2.6–8). 밀린 것이 없으면 쉰다.</p></div></div></section>
+<section class="wk" data-sat="2027-02-13"><header><b>7주</b> <span>2027.2.13–14</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t7"> 계산 이론</label><h4>1장 정리 + 코딩</h4><p><b>토</b>1장 노트 정리, 틀린 문제 다시 풀기</p><p><b>일</b>C++ 로 DFA/NFA 시뮬레이터 작성</p><p class="goal"><b>목표</b>정규 언어인지 아닌지 판단하고 증명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n7"> nand2tetris</label><h4>프로젝트 5: Memory 와 CPU</h4><p><b>토</b>책 <strong>5장</strong>. Memory 칩 작성</p><p><b>일</b>CPU 설계도를 종이에 먼저 그리고 HDL 로 옮기기</p></div></div></section>
+<h3 id="w8">8–14주 · 문법과 튜링 기계 / 어셈블러와 VM</h3>
+<section class="wk" data-sat="2027-02-20"><header><b>8주</b> <span>2027.2.20–21</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t8"> 계산 이론</label><h4>문맥 자유 문법 (CFG)</h4><p><b>토</b>강의 <strong>L3</strong> 뒷부분 · Sipser <strong>2.1</strong></p><p><b>일</b>산술식 문법 만들기. <code>1+2*3</code> 의 파스 트리 그리기</p></div><div class="sub n"><label><input type="checkbox" id="n8"> nand2tetris</label><h4>프로젝트 5 끝: Computer</h4><p><b>토</b>CPU 테스트 통과</p><p><b>일</b>Computer 칩 조립, Add · Max · Rect 실행</p><p class="goal"><b>목표</b>내가 만든 컴퓨터에서 프로그램이 돌아간다</p></div></div></section>
+<section class="wk" data-sat="2027-02-27"><header><b>9주</b> <span>2027.2.27–28</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t9"> 계산 이론</label><h4>푸시다운 오토마타 (PDA)</h4><p><b>토</b>강의 <strong>L4</strong> · Sipser <strong>2.2</strong></p><p><b>일</b>{0ⁿ1ⁿ} 의 PDA 그리기, CFG → PDA 변환 1회</p></div><div class="sub n"><label><input type="checkbox" id="n9"> nand2tetris</label><h4>프로젝트 6: 어셈블러</h4><p><b>토</b>책 <strong>6장</strong>. Parser, Code 모듈 (C++)</p><p><b>일</b>기호 없는 프로그램 변환</p></div></div></section>
+<section class="wk" data-sat="2027-03-06"><header><b>10주</b> <span>2027.3.6–7</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t10"> 계산 이론</label><h4>CF 펌핑 보조정리</h4><p><b>토</b>강의 <strong>L5</strong> 앞부분 · Sipser <strong>2.3</strong></p><p><b>일</b>{aⁿbⁿcⁿ} 이 문맥 자유 언어가 아님을 증명</p></div><div class="sub n"><label><input type="checkbox" id="n10"> nand2tetris</label><h4>프로젝트 6 끝</h4><p><b>토</b>SymbolTable. 라벨과 변수 (2-pass)</p><p><b>일</b>Pong.asm 을 변환해 결과 비교</p><p class="goal"><b>목표</b>1부 (하드웨어) 완료</p></div></div></section>
+<section class="wk" data-sat="2027-03-13"><header><b>11주</b> <span>2027.3.13–14</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t11"> 계산 이론</label><h4>결정적 문맥 자유 언어</h4><p><b>토</b>Sipser <strong>2.4</strong> 의 정의와 예제 (증명은 훑어보기)</p><p><b>일</b>2장 문제 3개. 파서가 왜 결정적이어야 하는지 한 문단으로 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n11"> nand2tetris</label><h4>프로젝트 7: VM 산술</h4><p><b>토</b>책 <strong>7장</strong>. 스택 기계, push constant</p><p><b>일</b>add, sub, eq, gt, lt 등 산술·논리 명령</p></div></div></section>
+<section class="wk" data-sat="2027-03-20"><header><b>12주</b> <span>2027.3.20–21</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t12"> 계산 이론</label><h4>튜링 기계</h4><p><b>토</b>강의 <strong>L5</strong> 뒷부분 · Sipser <strong>3.1</strong></p><p><b>일</b>{0ⁿ1ⁿ2ⁿ} 을 판정하는 TM 을 말로 설명하고 상태도 그리기</p></div><div class="sub n"><label><input type="checkbox" id="n12"> nand2tetris</label><h4>프로젝트 7 끝: 메모리 세그먼트</h4><p><b>토</b>local, argument, this, that</p><p><b>일</b>pointer, temp, static. 전체 테스트 통과</p></div></div></section>
+<section class="wk" data-sat="2027-03-27"><header><b>13주</b> <span>2027.3.27–28</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t13"> 계산 이론</label><h4>튜링 기계의 변형</h4><p><b>토</b>강의 <strong>L6</strong> · Sipser <strong>3.2</strong></p><p><b>일</b>다중 테이프 TM 을 단일 테이프로 흉내 내는 과정 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n13"> nand2tetris</label><h4>프로젝트 8: 분기와 함수</h4><p><b>토</b>책 <strong>8장</strong>. label, goto, if-goto</p><p><b>일</b>function, return. 스택 프레임 그림 그리기</p></div></div></section>
+<section class="wk" data-sat="2027-04-03"><header><b>14주</b> <span>2027.4.3–4</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t14"> 계산 이론</label><h4>Church–Turing 논제 + 코딩</h4><p><b>토</b>Sipser <strong>3.3</strong>. 알고리즘의 정의, Hilbert 10번 문제</p><p><b>일</b>C++ 로 튜링 기계 시뮬레이터 작성</p><p class="goal"><b>목표</b>튜링 기계가 '알고리즘' 의 정의인 이유를 설명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n14"> nand2tetris</label><h4>프로젝트 8 끝: 함수 호출</h4><p><b>토</b>call 과 부트스트랩 코드</p><p><b>일</b>FibonacciElement, StaticsTest 통과</p><p class="goal"><b>목표</b>재귀 함수가 스택 위에서 도는 과정을 그릴 수 있다</p></div></div></section>
+<h3 id="w15">15–21주 · 풀 수 없는 문제 / Jack 과 컴파일러</h3>
+<section class="wk" data-sat="2027-04-10"><header><b>15주</b> <span>2027.4.10–11</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t15"> 계산 이론</label><h4>결정 가능한 언어</h4><p><b>토</b>강의 <strong>L7</strong> · Sipser <strong>4.1</strong></p><p><b>일</b>A_DFA, E_DFA, EQ_DFA 가 결정 가능한 이유를 한 문단씩</p></div><div class="sub n"><label><input type="checkbox" id="n15"> nand2tetris</label><h4>프로젝트 9: Jack 언어</h4><p><b>토</b>책 <strong>9장</strong>. Jack 문법, 예제 읽기</p><p><b>일</b>작은 게임이나 그림 프로그램 하나 작성</p></div></div></section>
+<section class="wk" data-sat="2027-04-17"><header><b>16주</b> <span>2027.4.17–18</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t16"> 계산 이론</label><h4>대각선 논법</h4><p><b>토</b>Sipser <strong>4.2</strong> 앞부분. 가산과 비가산</p><p><b>일</b>ℝ 이 비가산이라는 증명을 노트 없이 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n16"> nand2tetris</label><h4>프로젝트 10: 토크나이저</h4><p><b>토</b>책 <strong>10장</strong>. 토큰 다섯 종류</p><p><b>일</b>JackTokenizer 완성, XML 비교</p></div></div></section>
+<section class="wk" data-sat="2027-04-24"><header><b>17주</b> <span>2027.4.24–25</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t17"> 계산 이론</label><h4>정지 문제</h4><p><b>토</b>강의 <strong>L8</strong> · Sipser <strong>4.2</strong> 뒷부분</p><p><b>일</b>A_TM 이 결정 불가능하다는 증명을 노트 없이 쓰기</p><p class="goal"><b>목표</b>컴퓨터가 풀 수 없는 문제가 있음을 증명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n17"> nand2tetris</label><h4>프로젝트 10: 파서</h4><p><b>토</b>class, subroutine, 문장 (let, if, while, do, return)</p><p><b>일</b>식을 뺀 ExpressionLessSquare 통과</p></div></div></section>
+<section class="wk" data-sat="2027-05-01"><header><b>18주</b> <span>2027.5.1–2</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t18"> 계산 이론</label><h4>환원</h4><p><b>토</b>강의 <strong>L9</strong> · Sipser <strong>5.1</strong> 앞부분, <strong>5.3</strong></p><p><b>일</b>HALT_TM, E_TM 의 결정 불가능성을 환원으로 증명</p></div><div class="sub n"><label><input type="checkbox" id="n18"> nand2tetris</label><h4>프로젝트 10 끝: 식</h4><p><b>토</b>term 과 expression. 한 토큰 미리 보기</p><p><b>일</b>Square, ArrayTest 통과</p><p class="goal"><b>목표</b>프로그램 글자가 트리로 바뀐다</p></div></div></section>
+<section class="wk" data-sat="2027-05-08"><header><b>19주</b> <span>2027.5.8–9</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t19"> 계산 이론</label><h4>계산 이력, PCP</h4><p><b>토</b>강의 <strong>L10</strong> · Sipser <strong>5.1</strong> 뒷부분, <strong>5.2</strong></p><p><b>일</b>작은 PCP 문제 2개 풀기, 계산 이력 방법을 자기 말로 정리</p></div><div class="sub n"><label><input type="checkbox" id="n19"> nand2tetris</label><h4>프로젝트 11: 심볼 테이블</h4><p><b>토</b>책 <strong>11장</strong>. static, field, arg, var</p><p><b>일</b>SymbolTable, VMWriter. Seven 통과</p></div></div></section>
+<section class="wk" data-sat="2027-05-15"><header><b>20주</b> <span>2027.5.15–16</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t20"> 계산 이론</label><h4>3–5장 정리</h4><p><b>토</b>노트 다시 보기. '인식 가능' 과 '결정 가능' 의 차이</p><p><b>일</b>환원 문제 3개. 환원 방향을 틀리지 않는 연습</p></div><div class="sub n"><label><input type="checkbox" id="n20"> nand2tetris</label><h4>프로젝트 11: 코드 생성</h4><p><b>토</b>식과 문장을 VM 코드로</p><p><b>일</b>ConvertToBin 통과</p></div></div></section>
+<section class="wk" data-sat="2027-05-22"><header><b>21주</b> <span>2027.5.22–23</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t21"> 계산 이론</label><h4>재귀 정리</h4><p><b>토</b>강의 <strong>L11</strong> 앞부분 · Sipser <strong>6.1</strong></p><p><b>일</b>C++ 로 quine (자기 자신을 출력하는 프로그램) 작성</p></div><div class="sub n"><label><input type="checkbox" id="n21"> nand2tetris</label><h4>프로젝트 11 끝: 객체와 배열</h4><p><b>토</b>생성자, 메서드, this. 배열과 that</p><p><b>일</b>Square, Average, Pong, ComplexArrays 통과</p><p class="goal"><b>목표</b>내 컴파일러로 Pong 을 컴파일한다</p></div></div></section>
+<h3 id="w22">22–26주 · 논리와 정보 / 운영체제</h3>
+<section class="wk" data-sat="2027-05-29"><header><b>22주</b> <span>2027.5.29–30</span></header><div class="pair"><div class="sub t rest"><label><input type="checkbox" id="t22"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div><div class="sub n rest"><label><input type="checkbox" id="n22"> nand2tetris</label><h4>여유 주간</h4><p>밀린 프로젝트 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
+<section class="wk" data-sat="2027-06-05"><header><b>23주</b> <span>2027.6.5–6</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t23"> 계산 이론</label><h4>논리 이론의 결정 가능성</h4><p><b>토</b>강의 <strong>L11</strong> 뒷부분 · Sipser <strong>6.2</strong></p><p><b>일</b>Th(ℕ,+) 와 Th(ℕ,+,×) 의 차이 정리. Gödel 과의 연결</p></div><div class="sub n"><label><input type="checkbox" id="n23"> nand2tetris</label><h4>프로젝트 12: Math, Memory</h4><p><b>토</b>책 <strong>12장</strong>. 곱셈, 나눗셈, 제곱근</p><p><b>일</b>Memory: 힙과 빈 블록 목록 (alloc, deAlloc)</p></div></div></section>
+<section class="wk" data-sat="2027-06-12"><header><b>24주</b> <span>2027.6.12–13</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t24"> 계산 이론</label><h4>튜링 환원</h4><p><b>토</b>Sipser <strong>6.3</strong></p><p><b>일</b>사상 환원과 튜링 환원의 차이를 예로 보이기</p></div><div class="sub n"><label><input type="checkbox" id="n24"> nand2tetris</label><h4>프로젝트 12: Screen, Output</h4><p><b>토</b>픽셀, 직선, 원 그리기</p><p><b>일</b>Output: 글꼴과 커서</p></div></div></section>
+<section class="wk" data-sat="2027-06-19"><header><b>25주</b> <span>2027.6.19–20</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t25"> 계산 이론</label><h4>정보의 정의</h4><p><b>토</b>Sipser <strong>6.4</strong>. 최소 기술 길이 (Kolmogorov 복잡도)</p><p><b>일</b>압축할 수 없는 문자열이 반드시 있음을 증명</p></div><div class="sub n"><label><input type="checkbox" id="n25"> nand2tetris</label><h4>프로젝트 12 끝: String, Array, Keyboard, Sys</h4><p><b>토</b>String 과 Array</p><p><b>일</b>Keyboard, Sys. 모듈별 테스트 통과</p></div></div></section>
+<section class="wk" data-sat="2027-06-26"><header><b>26주</b> <span>2027.6.26–27</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t26"> 계산 이론</label><h4>1·2부 총정리</h4><p><b>토</b>1–6장을 한 장짜리 지도로 그리기</p><p><b>일</b>증명 3개를 백지에 쓰기: 펌핑, 정지 문제, 환원</p><p class="goal"><b>목표</b>계산 가능성 (1·2부) 완료</p></div><div class="sub n"><label><input type="checkbox" id="n26"> nand2tetris</label><h4>전체 연결 + 회고</h4><p><b>토</b>내 컴파일러와 내 OS 로 Pong 실행</p><p><b>일</b>책 <strong>13장</strong> 읽기. 배운 층을 한 장으로 그리기</p><p class="goal"><b>목표</b>nand2tetris 완료</p></div></div></section>
+<h3 id="w27">27–32주 · P, NP, NP-완전성</h3>
+<section class="wk" data-sat="2027-07-03"><header><b>27주</b> <span>2027.7.3–4</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t27"> 계산 이론</label><h4>시간 복잡도</h4><p><b>토</b>강의 <strong>L12</strong> · Sipser <strong>7.1</strong></p><p><b>일</b>big-O 연습, 단일 테이프로 바꿀 때 시간이 얼마나 느는지 계산</p></div></div></section>
+<section class="wk" data-sat="2027-07-10"><header><b>28주</b> <span>2027.7.10–11</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t28"> 계산 이론</label><h4>P 와 NP</h4><p><b>토</b>강의 <strong>L14</strong> · Sipser <strong>7.2–7.3</strong></p><p><b>일</b>문제 3개가 NP 에 속함을 검증자로 보이기</p></div></div></section>
+<section class="wk" data-sat="2027-07-17"><header><b>29주</b> <span>2027.7.17–18</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t29"> 계산 이론</label><h4>NP-완전성</h4><p><b>토</b>강의 <strong>L15</strong> · Sipser <strong>7.4</strong> 앞부분</p><p><b>일</b>3SAT ≤ₚ CLIQUE 환원을 노트 없이 쓰기</p></div></div></section>
+<section class="wk" data-sat="2027-07-24"><header><b>30주</b> <span>2027.7.24–25</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t30"> 계산 이론</label><h4>Cook–Levin 정리</h4><p><b>토</b>강의 <strong>L16</strong> · Sipser <strong>7.4</strong> 뒷부분</p><p><b>일</b>tableau 의 네 부분 (φ_cell, φ_start, φ_move, φ_accept) 설명</p><p class="goal"><b>목표</b>SAT 가 NP-완전인 이유를 설명할 수 있다</p></div></div></section>
+<section class="wk" data-sat="2027-07-31"><header><b>31주</b> <span>2027.7.31–8.1</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t31"> 계산 이론</label><h4>NP-완전 문제 모음</h4><p><b>토</b>Sipser <strong>7.5</strong>. VERTEX-COVER, HAMPATH, SUBSET-SUM</p><p><b>일</b>환원 1개를 처음부터 직접 설계</p></div></div></section>
+<section class="wk" data-sat="2027-08-07"><header><b>32주</b> <span>2027.8.7–8</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t32"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
+<h3 id="w33">33–42주 · 공간, 계층, 회로</h3>
+<section class="wk" data-sat="2027-08-14"><header><b>33주</b> <span>2027.8.14–15</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t33"> 계산 이론</label><h4>공간 복잡도, Savitch 정리</h4><p><b>토</b>강의 <strong>L17</strong> · Sipser <strong>8.1–8.2</strong></p><p><b>일</b>Savitch 정리 증명의 재귀 구조 그리기</p></div></div></section>
+<section class="wk" data-sat="2027-08-21"><header><b>34주</b> <span>2027.8.21–22</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t34"> 계산 이론</label><h4>PSPACE-완전성</h4><p><b>토</b>강의 <strong>L18</strong> · Sipser <strong>8.3</strong> 앞부분</p><p><b>일</b>TQBF 가 PSPACE-완전인 이유 요약</p></div></div></section>
+<section class="wk" data-sat="2027-08-28"><header><b>35주</b> <span>2027.8.28–29</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t35"> 계산 이론</label><h4>게임과 PSPACE</h4><p><b>토</b>강의 <strong>L19</strong> · Sipser <strong>8.3</strong> 뒷부분</p><p><b>일</b>일반화 지리 게임을 작은 그래프에서 풀어 보기</p></div></div></section>
+<section class="wk" data-sat="2027-09-04"><header><b>36주</b> <span>2027.9.4–5</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t36"> 계산 이론</label><h4>L 과 NL</h4><p><b>토</b>강의 <strong>L20</strong> 앞부분 · Sipser <strong>8.4–8.5</strong></p><p><b>일</b>PATH 가 NL-완전인 이유 설명</p></div></div></section>
+<section class="wk" data-sat="2027-09-11"><header><b>37주</b> <span>2027.9.11–12</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t37"> 계산 이론</label><h4>NL = coNL</h4><p><b>토</b>강의 <strong>L20</strong> 뒷부분 · Sipser <strong>8.6</strong></p><p><b>일</b>증명의 '세기' 아이디어를 예로 설명</p><p class="goal"><b>목표</b>L ⊆ NL ⊆ P ⊆ NP ⊆ PSPACE 를 근거와 함께 그릴 수 있다</p></div></div></section>
+<section class="wk" data-sat="2027-09-18"><header><b>38주</b> <span>2027.9.18–19</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t38"> 계산 이론</label><h4>여유 주간</h4><p>추석 연휴 직후 (9.14–16). 밀린 것이 없으면 쉰다.</p></div></div></section>
+<section class="wk" data-sat="2027-09-25"><header><b>39주</b> <span>2027.9.25–26</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t39"> 계산 이론</label><h4>계층 정리</h4><p><b>토</b>강의 <strong>L21</strong> · Sipser <strong>9.1</strong></p><p><b>일</b>계층 정리 증명 속의 대각선 논법 찾기</p></div></div></section>
+<section class="wk" data-sat="2027-10-02"><header><b>40주</b> <span>2027.10.2–3</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t40"> 계산 이론</label><h4>상대화 (오라클)</h4><p><b>토</b>강의 <strong>L22</strong> · Sipser <strong>9.2</strong></p><p><b>일</b>대각선 논법만으로 P vs NP 를 풀 수 없는 이유 정리</p></div></div></section>
+<section class="wk" data-sat="2027-10-09"><header><b>41주</b> <span>2027.10.9–10</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t41"> 계산 이론</label><h4>회로 복잡도</h4><p><b>토</b>Sipser <strong>9.3</strong></p><p><b>일</b>작은 함수의 최소 회로 찾기. nand2tetris 1–2 와 비교</p></div></div></section>
+<section class="wk" data-sat="2027-10-16"><header><b>42주</b> <span>2027.10.16–17</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t42"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
+<h3 id="w43">43–52주 · 고급 주제와 정리</h3>
+<section class="wk" data-sat="2027-10-23"><header><b>43주</b> <span>2027.10.23–24</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t43"> 계산 이론</label><h4>근사 알고리즘</h4><p><b>토</b>Sipser <strong>10.1</strong></p><p><b>일</b>VERTEX-COVER 2-근사 알고리즘 증명 + C++ 구현</p></div></div></section>
+<section class="wk" data-sat="2027-10-30"><header><b>44주</b> <span>2027.10.30–31</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t44"> 계산 이론</label><h4>확률적 계산, BPP</h4><p><b>토</b>강의 <strong>L23</strong> · Sipser <strong>10.2</strong> 앞부분</p><p><b>일</b>오류 확률이 반복으로 줄어드는 것을 계산</p></div></div></section>
+<section class="wk" data-sat="2027-11-06"><header><b>45주</b> <span>2027.11.6–7</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t45"> 계산 이론</label><h4>분기 프로그램</h4><p><b>토</b>강의 <strong>L24</strong> · Sipser <strong>10.2</strong> 뒷부분</p><p><b>일</b>EQ_ROBP 알고리즘을 작은 예로 따라가기</p></div></div></section>
+<section class="wk" data-sat="2027-11-13"><header><b>46주</b> <span>2027.11.13–14</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t46"> 계산 이론</label><h4>대화형 증명</h4><p><b>토</b>강의 <strong>L25</strong> · Sipser <strong>10.4</strong> 앞부분</p><p><b>일</b>그래프 비동형 프로토콜을 두 사람 역할로 써 보기</p></div></div></section>
+<section class="wk" data-sat="2027-11-20"><header><b>47주</b> <span>2027.11.20–21</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t47"> 계산 이론</label><h4>IP = PSPACE 쪽으로</h4><p><b>토</b>강의 <strong>L26</strong> · Sipser <strong>10.4</strong> 뒷부분</p><p><b>일</b>#SAT 프로토콜의 한 단계를 숫자로 따라가기</p></div></div></section>
+<section class="wk" data-sat="2027-11-27"><header><b>48주</b> <span>2027.11.27–28</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t48"> 계산 이론</label><h4>교대 계산</h4><p><b>토</b>Sipser <strong>10.3</strong></p><p><b>일</b>교대 TM 의 시간과 공간이 P, PSPACE 와 어떻게 만나는지 정리</p></div></div></section>
+<section class="wk" data-sat="2027-12-04"><header><b>49주</b> <span>2027.12.4–5</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t49"> 계산 이론</label><h4>병렬 계산, 암호</h4><p><b>토</b>Sipser <strong>10.5–10.6</strong> (훑어보기)</p><p><b>일</b>공개키 암호가 P ≠ NP 를 필요로 하는 이유 한 문단</p></div></div></section>
+<section class="wk" data-sat="2027-12-11"><header><b>50주</b> <span>2027.12.11–12</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t50"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
+<section class="wk" data-sat="2027-12-18"><header><b>51주</b> <span>2027.12.18–19</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t51"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
+<section class="wk" data-sat="2027-12-25"><header><b>52주</b> <span>2027.12.25–26</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t52"> 계산 이론</label><h4>1년 정리</h4><p><b>토</b>1주차 노트와 지금 노트 비교</p><p><b>일</b>전체 지도 한 장과 회고 쓰기</p><p class="goal"><b>목표</b>Introduction to the Theory of Computation 완료</p></div></div></section>
+</div>
+<script>
+(function () {
+  var KEY = 'theory-nand2tetris-progress', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var boxes = [].slice.call(document.querySelectorAll('.plan .sub input'));
+  function render() {
+    var n = { t: 0, n: 0 }, all = { t: 52, n: 26 };
+    boxes.forEach(function (b) {
+      b.checked = !!state[b.id];
+      b.closest('.sub').classList.toggle('done', b.checked);
+      if (b.checked) n[b.id[0]]++;
+    });
+    ['t', 'n'].forEach(function (k) {
+      document.getElementById('b' + k).style.width = n[k] / all[k] * 100 + '%';
+      document.getElementById('c' + k).textContent = n[k] + ' / ' + all[k];
+    });
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      state[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    });
+  });
+  // mark the current week: it runs from Monday to the Sunday of that weekend
+  var now = new Date();
+  document.querySelectorAll('.plan .wk').forEach(function (w) {
+    var p = w.dataset.sat.split('-'), d = +p[2];
+    if (now >= new Date(p[0], p[1] - 1, d - 5) && now < new Date(p[0], p[1] - 1, d + 2)) w.classList.add('now');
+  });
+  render();
+})();
+</script>
+{% endraw %}
