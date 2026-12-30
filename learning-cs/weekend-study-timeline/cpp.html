@@ -1,0 +1,284 @@
+---
+layout: default
+title: C++ study plan
+lang: en
+wide: true
+permalink: /learning-cs/weekend-study-timeline/cpp/
+---
+{% raw %}
+<style>
+.plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e;--cc:#2a5791}
+@media(min-width:1101px){#main_content .plan{width:80%;max-width:1360px}}
+#main_content .plan>p,#main_content .plan>ul li{max-width:none}
+.plan *{box-sizing:border-box;min-width:0}
+.plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.plan .facts>div,.plan .cal{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.plan .facts strong{display:block;font-size:20px;line-height:1.3}
+.plan .facts span,.plan .facts label{font-size:15px;color:var(--muted)}
+.plan .facts label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:10px;overflow:hidden}
+.plan .bar i{display:block;height:100%;width:0}
+.plan input[type=date],.plan select,.plan button.btn{font:15px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #b9c7bf;border-radius:6px;padding:4px 8px;min-height:36px;max-width:100%}
+.plan button.btn{cursor:pointer}.plan button.btn:hover{background:var(--accent-soft)}
+.plan .main{background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
+.plan :focus-visible{outline:3px solid #6fb3a0;outline-offset:1px}
+.plan .months{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
+.plan .mo b{display:block;font-size:14px;margin-bottom:2px}
+.plan .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.plan .days span{font-size:11px;color:var(--muted);text-align:center}
+.plan .days button{font:12px/1 var(--sans);height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.plan .days button:hover{background:var(--rule)}
+.plan .days .we{background:var(--soft)}
+.plan .days .fin{background:var(--c);color:#fff;font-weight:700}
+.plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
+.plan .days .sel{outline:3px solid var(--ink);outline-offset:0}
+.plan .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:12px}
+.plan .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.plan .pick{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;font-size:15px}
+.plan .pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .pick select{flex:1 1 240px}
+.plan .save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.plan.t{--c:var(--t);--soft:var(--accent-soft)}.plan.n{--c:var(--n);--soft:#f4eae1}.plan.c{--c:var(--cc);--soft:#e4ecf6}
+.plan [hidden]{display:none!important}
+.plan .road{display:flex;flex-wrap:wrap;gap:3px;margin:14px 0}
+#main_content .plan .road a{flex:1 1 104px;background:var(--c);color:#fff!important;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.plan .road b,.plan .road span{display:block;color:#fff}.plan .road span{font-size:13px;margin-top:2px}
+.plan textarea{font:15px/1.5 var(--sans);color:var(--ink);background:#fffdf5;border:1px solid #d8d3bd;border-radius:6px;padding:7px 10px;width:100%;min-height:58px;resize:vertical;field-sizing:content;display:block}
+.plan textarea::placeholder{color:#77725f}
+.plan .whole{margin:16px 0;font-size:15px;font-weight:600}.plan .whole textarea{margin-top:6px;min-height:84px;font-weight:400}
+.plan .wk{margin:0 0 88px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;scroll-margin-top:12px}
+.plan .wk.next{outline:3px solid var(--c)}
+.plan .wk header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:5px 14px;background:var(--soft);font-size:15px}
+.plan .wk header label{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:600;color:var(--c);cursor:pointer}
+.plan .wk header>span{color:var(--muted)}
+.plan .wk.next header>span::after{content:"Next";margin-left:10px;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;font-size:13px}
+.plan .wk header .fin{margin-left:auto;font-weight:400;color:var(--muted);gap:6px}
+.plan .wk .fin input{font-size:14px;min-height:32px;padding:2px 6px}
+.plan .in{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 14px 12px}
+.plan input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);margin:0}
+#main_content .plan .wk h4{margin:0 0 6px;font-size:17px}
+#main_content .plan .wk p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.9em;text-indent:-2.9em}
+.plan .wk p b{display:inline-block;width:2.9em;text-indent:0;color:var(--muted)}
+#main_content .plan .wk .goal,.plan .wk .goal b{color:var(--c)}
+#main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
+.plan .wk.done h4,.plan .wk.done p{opacity:.55}
+.plan .yr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.plan .yr strong{font-size:18px}
+@media(min-width:1750px){.plan .months{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:850px){.plan .months{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.plan .months{grid-template-columns:1fr 1fr}.plan .days button{height:28px}.plan .in{grid-template-columns:1fr;gap:8px}.plan .wk header .fin{margin-left:0}}
+.plan.p{--c:#6b3fa0;--soft:#eee6f7}
+.plan .days .pl{box-shadow:inset 0 0 0 2px var(--c)}
+.plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
+.plan .title{font:600 17px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #b9c7bf;border-radius:6px;padding:8px 10px;width:100%;min-height:42px}
+.plan .wk header label.dt{font-weight:400;color:var(--muted);gap:6px;font-size:15px}
+.plan .wk header label.dt input{font-size:14px;min-height:32px;padding:2px 6px}
+.plan .wk header .dt.first{margin-left:auto}
+.plan .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plan .acts .btn{font-size:14px;min-height:34px;color:var(--muted)}
+.plan .wk.done .title{opacity:.6}
+.plan .empty{border:2px dashed #b9c7bf;border-radius:8px;padding:22px;text-align:center;color:var(--muted);margin-bottom:24px}
+@media(max-width:640px){.plan .wk header .dt.first{margin-left:0}}
+</style>
+<div class="plan p">
+<h1>C++</h1>
+<p>My own plan: I write the topics and choose the dates.</p>
+<div class="facts">
+<div><strong>Progress</strong><div class="bar"><i id="bar" style="background:var(--c)"></i></div><span id="count"></span><br><span id="next"></span></div>
+<div><strong>Dates</strong><label>Start <input type="date" id="start"></label><label>Planned finish <input type="date" id="target"></label><label>Whole subject finished <input type="date" id="end"></label></div>
+</div>
+<h2>Calendar</h2>
+<p>Click a day, choose a topic, then press <strong>Planned</strong> or <strong>Finished</strong>. You can also enter both dates beside each topic below.</p>
+<div class="cal"><div class="yr"><button type="button" class="btn" id="prev" aria-label="Previous year">◀</button><strong id="year"></strong><button type="button" class="btn" id="nextyear" aria-label="Next year">▶</button></div><div class="months" id="months"></div>
+<div class="key"><span><i style="box-shadow:inset 0 0 0 2px var(--c)"></i>Planned</span><span><i style="background:var(--c)"></i>Finished</span><span><i style="box-shadow:inset 0 0 0 2px #c2410c"></i>Today</span></div>
+<div class="pick"><strong id="day"></strong><div id="list"></div>
+<div class="row"><select id="what" aria-label="Topic"></select><button type="button" class="btn" id="set-plan">Planned</button><button type="button" class="btn main" id="set-fin">Finished</button></div></div></div>
+<div class="save"><button type="button" class="btn" id="backup">Download a backup</button><button type="button" class="btn" id="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="saved" role="status">Topics, dates and notes are saved only in this browser.</span></div>
+<h2>My opinions</h2>
+<textarea id="note" rows="3" maxlength="5000" aria-label="My opinions on this subject" placeholder="What I think of the book, the course, the hard parts…"></textarea>
+<h2>Topics</h2>
+<div id="empty" class="empty">No topics yet. Press <strong>Add a topic</strong> to write the first one.</div>
+<div id="topics"></div>
+<div class="save" id="undo" hidden><span id="undo-text"></span><button type="button" class="btn" id="undo-btn">Undo</button></div>
+<p><button type="button" class="btn main" id="add">+ Add a topic</button></p>
+</div>
+<script>
+(function () {
+  // state: { topics: [{ id, title, planned, done, finished, note }], note, start, target, end }
+  var KEY = 'study-plan-cpp', FIELDS = ['start', 'target', 'end'];
+  var $ = function (id) { return document.getElementById(id); };
+  var isDate = function (v) { return typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v); };
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+  var parse = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
+  var nice = function (s) { return parse(s).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  var text = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+  var today = iso(new Date()), sel = today, year = +today.slice(0, 4), cells = [], timers = {}, removed = null;
+
+  // accept only what this page understands (also used for backup files)
+  function clean(o) {
+    var s = { topics: [], note: '' }, seen = {};
+    if (!o || typeof o !== 'object') return s;
+    s.note = text(o.note, 5000);
+    FIELDS.forEach(function (f) { s[f] = isDate(o[f]) ? o[f] : ''; });
+    (Array.isArray(o.topics) ? o.topics : []).forEach(function (t) {
+      if (!t || !/^[a-z0-9]{1,20}$/.test(t.id) || seen[t.id]) return;
+      seen[t.id] = 1;
+      s.topics.push({ id: t.id, title: text(t.title, 200), planned: isDate(t.planned) ? t.planned : '',
+        done: !!t.done, finished: t.done && isDate(t.finished) ? t.finished : '', note: text(t.note, 5000) });
+    });
+    return s;
+  }
+  function read() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); } }
+  var state = read();
+  function find(id) { return state.topics.filter(function (t) { return t.id === id; })[0]; }
+  // read first, then change: another tab may have saved something since
+  function change(fn, relist) {
+    state = read(); fn();
+    try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved').textContent = 'Saved in this browser.'; }
+    catch (e) { $('saved').textContent = 'This browser did not save the change.'; }
+    if (relist) list();
+    render();
+  }
+  function edit(id, fn) { change(function () { var t = find(id); if (t) fn(t); }); }
+  var name = function (t) { return t.title.trim() || 'Topic ' + (state.topics.indexOf(t) + 1) + ' (no name yet)'; };
+
+  function el(tag, cls, props) { var e = document.createElement(tag); if (cls) e.className = cls; for (var k in props) e[k] = props[k]; return e; }
+  // save half a second after the last key, and when the box loses focus
+  function typed(box, key, save) {
+    var last = box.value;
+    function keep() { clearTimeout(timers[key]); delete pending[key]; if (box.value !== last) { last = box.value; save(last); } }
+    box.addEventListener('input', function () { clearTimeout(timers[key]); pending[key] = keep; timers[key] = setTimeout(keep, 500); });
+    box.addEventListener('change', keep);
+  }
+  var pending = {};
+  function flush() { Object.keys(pending).forEach(function (k) { pending[k](); }); }
+  addEventListener('pagehide', flush);
+  function dated(input, save) { input.addEventListener('change', function () { if (!this.value || this.value >= '2000') save(this.value); }); }
+
+  // the topic cards; rebuilt only when topics are added, moved or removed
+  function list() {
+    var box = $('topics'); box.textContent = '';
+    state.topics.forEach(function (t, i) {
+      var id = t.id, card = el('section', 'wk', { id: 'card-' + id }), head = el('header'), inn = el('div', 'in'), left = el('div'), acts = el('div', 'acts');
+      var lab = el('label'), chk = el('input', '', { type: 'checkbox', id: 'done-' + id }); lab.append(chk, ' ' + (i + 1));
+      var l1 = el('label', 'dt first'), plan = el('input', '', { type: 'date', id: 'plan-' + id, value: t.planned }); l1.append('Planned ', plan);
+      var l2 = el('label', 'dt'), fin = el('input', '', { type: 'date', id: 'fin-' + id }); l2.append('Finished ', fin);
+      chk.setAttribute('aria-label', 'Topic ' + (i + 1) + ' finished');
+      head.append(lab, l1, l2);
+      var title = el('input', 'title', { type: 'text', id: 'title-' + id, value: t.title, maxLength: 200, placeholder: 'Write a topic' });
+      title.setAttribute('aria-label', 'Name of topic ' + (i + 1));
+      var note = el('textarea', '', { id: 'note-' + id, value: t.note, maxLength: 5000, rows: 3, placeholder: 'My notes' });
+      note.setAttribute('aria-label', 'Notes on topic ' + (i + 1));
+      [['↑ Up', -1], ['↓ Down', 1]].forEach(function (m) {
+        var b = el('button', 'btn', { type: 'button', textContent: m[0], disabled: !state.topics[i + m[1]] });
+        b.onclick = function () { flush(); change(function () { var a = state.topics, j = a.indexOf(find(id)), k = j + m[1]; if (j >= 0 && a[k]) a.splice(k, 0, a.splice(j, 1)[0]); }, true); };
+        acts.append(b);
+      });
+      var del = el('button', 'btn', { type: 'button', textContent: 'Remove' });
+      del.onclick = function () { flush(); change(function () { var j = state.topics.indexOf(find(id)); if (j >= 0) removed = { at: j, topic: state.topics.splice(j, 1)[0] }; }, true); };
+      acts.append(del); left.append(title, acts); inn.append(left, note); card.append(head, inn); box.append(card);
+
+      typed(title, 'title-' + id, function (v) { edit(id, function (t) { t.title = v; }); });
+      typed(note, 'note-' + id, function (v) { edit(id, function (t) { t.note = v; }); });
+      dated(plan, function (v) { edit(id, function (t) { t.planned = v; }); });
+      dated(fin, function (v) { edit(id, function (t) { t.finished = v; t.done = !!v; }); });
+      chk.addEventListener('change', function () { var on = this.checked; edit(id, function (t) { t.done = on; t.finished = on ? today : ''; }); });
+    });
+  }
+
+  function months() {
+    var html = '';
+    for (var m = 0; m < 12; m++) {
+      var first = new Date(year, m, 1), n = new Date(year, m + 1, 0).getDate();
+      html += '<div class="mo"><b>' + first.toLocaleDateString('en-GB', { month: 'long' }) + '</b><div class="days">' +
+        ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (d) { return '<span>' + d + '</span>'; }).join('');
+      for (var d = 1; d <= n; d++) {
+        var day = new Date(year, m, d), wd = (day.getDay() + 6) % 7;
+        html += '<button type="button" data-d="' + iso(day) + '"' + (d === 1 ? ' style="grid-column:' + (wd + 1) + '"' : '') + '>' + d + '</button>';
+      }
+      html += '</div></div>';
+    }
+    $('months').innerHTML = html; $('year').textContent = year;
+    cells = [].slice.call(document.querySelectorAll('.plan .days button'));
+  }
+
+  function render() {
+    var done = 0, next = null, fin = {}, plan = {}, all = state.topics.length;
+    state.topics.forEach(function (t) {
+      if (t.done) done++; else if (!next && t.title.trim()) next = t;
+      if (t.finished) (fin[t.finished] = fin[t.finished] || []).push(t);
+      if (t.planned) (plan[t.planned] = plan[t.planned] || []).push(t);
+      if (!$('card-' + t.id)) return;
+      $('card-' + t.id).classList.toggle('done', t.done);
+      $('done-' + t.id).checked = t.done;
+      $('fin-' + t.id).value = t.finished;
+      $('plan-' + t.id).value = t.planned;
+    });
+    $('bar').style.width = (all ? done / all * 100 : 0) + '%';
+    $('count').textContent = all ? done + ' of ' + all + (all === 1 ? ' topic' : ' topics') + ' finished' : 'No topics yet';
+    $('next').textContent = next ? 'Next: ' + next.title : '';
+    $('empty').hidden = all > 0;
+    FIELDS.forEach(function (f) { $(f).value = state[f]; });
+    $('undo').hidden = !removed;
+    if (removed) $('undo-text').textContent = 'Removed “' + (removed.topic.title.trim() || 'topic without a name') + '”.';
+    cells.forEach(function (c) {
+      var d = c.dataset.d, f = fin[d] || [], p = plan[d] || [];
+      c.className = (p.length ? 'pl ' : '') + (f.length ? 'fin ' : '') + (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
+      c.title = nice(d) + (p.length ? '\nPlanned: ' + p.map(name).join('; ') : '') + (f.length ? '\nFinished: ' + f.map(name).join('; ') : '');
+      c.setAttribute('aria-label', c.title); c.setAttribute('aria-pressed', d === sel);
+    });
+    $('day').textContent = nice(sel);
+    var box = $('list'); box.textContent = '';
+    (plan[sel] || []).forEach(function (t) { box.append(el('div', 'row', { textContent: 'Planned: ' + name(t) })); });
+    (fin[sel] || []).forEach(function (t) { box.append(el('div', 'row', { textContent: '✓ Finished: ' + name(t) })); });
+    if (!box.children.length) box.append(el('div', 'row', { textContent: 'Nothing recorded on this day.' }));
+    var keep = $('what').value; $('what').textContent = '';
+    state.topics.forEach(function (t) { $('what').append(new Option(name(t), t.id)); });
+    if (keep && find(keep)) $('what').value = keep; else if (next) $('what').value = next.id;
+    if (!all) $('what').append(new Option('Add a topic first', ''));
+    $('set-plan').disabled = $('set-fin').disabled = !all;
+  }
+
+  function add() {
+    flush();
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    change(function () { state.topics.push({ id: id, title: '', planned: '', done: false, finished: '', note: '' }); }, true);
+    $('title-' + id).focus();
+  }
+  $('add').addEventListener('click', add);
+  // Enter in a topic name adds the next topic
+  $('topics').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.target.classList.contains('title')) { e.preventDefault(); add(); } });
+  $('undo-btn').addEventListener('click', function () { flush(); var r = removed; removed = null; change(function () { if (!find(r.topic.id)) state.topics.splice(r.at, 0, r.topic); }, true); });
+  $('months').addEventListener('click', function (e) { if (e.target.dataset.d) { sel = e.target.dataset.d; render(); } });
+  $('prev').addEventListener('click', function () { year--; months(); render(); });
+  $('nextyear').addEventListener('click', function () { year++; months(); render(); });
+  $('set-plan').addEventListener('click', function () { flush(); edit($('what').value, function (t) { t.planned = sel; }); });
+  $('set-fin').addEventListener('click', function () { flush(); edit($('what').value, function (t) { t.done = true; t.finished = sel; }); });
+  FIELDS.forEach(function (f) { dated($(f), function (v) { change(function () { state[f] = v; }); }); });
+  function fill() { $('note').value = state.note; list(); render(); }
+  addEventListener('storage', function (e) { if (e.key === KEY) { flush(); state = read(); fill(); } });
+
+  $('backup').addEventListener('click', function () {
+    flush();
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' }));
+    a.download = 'cpp-backup.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('restore').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var f = this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (txt) {
+      var o = JSON.parse(txt), s = clean(o);
+      if (!o || !Array.isArray(o.topics) || (o.topics.length && !s.topics.length)) throw 0;
+      pending = {}; removed = null; state = s; localStorage.setItem(KEY, JSON.stringify(state)); fill();
+      $('saved').textContent = 'Restored ' + s.topics.length + ' topics.';
+    }).catch(function () { $('saved').textContent = 'That file could not be read, so nothing was changed.'; });
+  });
+
+  months(); fill();
+  typed($('note'), 'note', function (v) { change(function () { state.note = v; }); });
+})();
+</script>
+{% endraw %}
