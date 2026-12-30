@@ -249,7 +249,7 @@
         {% endif %}
       </nav>
 
-      <div id="main_content_wrap" class="outer{% if page.url contains '/xv6/tutorial/' or page.url == '/learning-cs/weekend-study-timeline/' %} wide{% endif %}">
+      <div id="main_content_wrap" class="outer{% if page.wide or page.url contains '/xv6/tutorial/' or page.url == '/learning-cs/weekend-study-timeline/' %} wide{% endif %}">
         <section id="main_content" class="inner">
           {{ content }}
         </section>

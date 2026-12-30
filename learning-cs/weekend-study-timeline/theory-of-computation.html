@@ -2,11 +2,14 @@
 layout: default
 title: Theory of Computation study plan
 lang: en
+wide: true
 permalink: /learning-cs/weekend-study-timeline/theory-of-computation/
 ---
 {% raw %}
 <style>
 .plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e}
+#main_content .plan{max-width:1700px}
+#main_content .plan>p,#main_content .plan>ul li{max-width:none}
 .plan *{box-sizing:border-box;min-width:0}
 .plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
 .plan .facts>div,.plan .cal{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
@@ -19,7 +22,7 @@ permalink: /learning-cs/weekend-study-timeline/theory-of-computation/
 .plan button.btn{cursor:pointer}.plan button.btn:hover{background:var(--accent-soft)}
 .plan .main{background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
 .plan :focus-visible{outline:3px solid #6fb3a0;outline-offset:1px}
-.plan .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px 18px}
+.plan .months{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
 .plan .mo b{display:block;font-size:14px;margin-bottom:2px}
 .plan .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
 .plan .days span{font-size:11px;color:var(--muted);text-align:center}
@@ -51,7 +54,7 @@ permalink: /learning-cs/weekend-study-timeline/theory-of-computation/
 .plan .wk.next header>span::after{content:"Next";margin-left:10px;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;font-size:13px}
 .plan .wk header .fin{margin-left:auto;font-weight:400;color:var(--muted);gap:6px}
 .plan .wk .fin input{font-size:14px;min-height:32px;padding:2px 6px}
-.plan .in{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;padding:10px 14px 12px}
+.plan .in{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 14px 12px}
 .plan input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);margin:0}
 #main_content .plan .wk h4{margin:0 0 6px;font-size:17px}
 #main_content .plan .wk p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.9em;text-indent:-2.9em}
@@ -60,6 +63,8 @@ permalink: /learning-cs/weekend-study-timeline/theory-of-computation/
 #main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
 .plan .wk.done h4,.plan .wk.done p{opacity:.55}
 .plan .yr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.plan .yr strong{font-size:18px}
+@media(min-width:1500px){.plan .months{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:850px){.plan .months{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.plan .months{grid-template-columns:1fr 1fr}.plan .days button{height:28px}.plan .in{grid-template-columns:1fr;gap:8px}.plan .wk header .fin{margin-left:0}}
 </style>
 <div class="plan t">
