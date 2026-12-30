@@ -1,0 +1,296 @@
+---
+layout: default
+title: Crafting Interpreters study plan
+lang: en
+wide: true
+permalink: /learning-cs/weekend-study-timeline/crafting-interpreters/
+---
+{% raw %}
+<style>
+.plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e;--cc:#2a5791}
+@media(min-width:1101px){#main_content .plan{width:80%;max-width:1360px}}
+#main_content .plan>p,#main_content .plan>ul li{max-width:none}
+.plan *{box-sizing:border-box;min-width:0}
+.plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.plan .facts>div,.plan .cal{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.plan .facts strong{display:block;font-size:20px;line-height:1.3}
+.plan .facts span,.plan .facts label{font-size:15px;color:var(--muted)}
+.plan .facts label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:10px;overflow:hidden}
+.plan .bar i{display:block;height:100%;width:0}
+.plan input[type=date],.plan select,.plan button.btn{font:15px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #b9c7bf;border-radius:6px;padding:4px 8px;min-height:36px;max-width:100%}
+.plan button.btn{cursor:pointer}.plan button.btn:hover{background:var(--accent-soft)}
+.plan .main{background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
+.plan :focus-visible{outline:3px solid #6fb3a0;outline-offset:1px}
+.plan .months{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
+.plan .mo b{display:block;font-size:14px;margin-bottom:2px}
+.plan .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.plan .days span{font-size:11px;color:var(--muted);text-align:center}
+.plan .days button{font:12px/1 var(--sans);height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.plan .days button:hover{background:var(--rule)}
+.plan .days .we{background:var(--soft)}
+.plan .days .fin{background:var(--c);color:#fff;font-weight:700}
+.plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
+.plan .days .sel{outline:3px solid var(--ink);outline-offset:0}
+.plan .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:12px}
+.plan .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.plan .pick{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;font-size:15px}
+.plan .pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .pick select{flex:1 1 240px}
+.plan .save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.plan.t{--c:var(--t);--soft:var(--accent-soft)}.plan.n{--c:var(--n);--soft:#f4eae1}.plan.c{--c:var(--cc);--soft:#e4ecf6}
+.plan [hidden]{display:none!important}
+.plan .road{display:flex;flex-wrap:wrap;gap:3px;margin:14px 0}
+#main_content .plan .road a{flex:1 1 104px;background:var(--c);color:#fff!important;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.plan .road b,.plan .road span{display:block;color:#fff}.plan .road span{font-size:13px;margin-top:2px}
+.plan textarea{font:15px/1.5 var(--sans);color:var(--ink);background:#fffdf5;border:1px solid #d8d3bd;border-radius:6px;padding:7px 10px;width:100%;min-height:58px;resize:vertical;field-sizing:content;display:block}
+.plan textarea::placeholder{color:#77725f}
+.plan .whole{margin:16px 0;font-size:15px;font-weight:600}.plan .whole textarea{margin-top:6px;min-height:84px;font-weight:400}
+.plan .wk{margin:0 0 88px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;scroll-margin-top:12px}
+.plan .wk.next{outline:3px solid var(--c)}
+.plan .wk header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:5px 14px;background:var(--soft);font-size:15px}
+.plan .wk header label{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:600;color:var(--c);cursor:pointer}
+.plan .wk header>span{color:var(--muted)}
+.plan .wk.next header>span::after{content:"Next";margin-left:10px;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;font-size:13px}
+.plan .wk header .fin{margin-left:auto;font-weight:400;color:var(--muted);gap:6px}
+.plan .wk .fin input{font-size:14px;min-height:32px;padding:2px 6px}
+.plan .in{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 14px 12px}
+.plan input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);margin:0}
+#main_content .plan .wk h4{margin:0 0 6px;font-size:17px}
+#main_content .plan .wk p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.9em;text-indent:-2.9em}
+.plan .wk p b{display:inline-block;width:2.9em;text-indent:0;color:var(--muted)}
+#main_content .plan .wk .goal,.plan .wk .goal b{color:var(--c)}
+#main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
+.plan .wk.done h4,.plan .wk.done p{opacity:.55}
+.plan .yr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.plan .yr strong{font-size:18px}
+@media(min-width:1750px){.plan .months{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:850px){.plan .months{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.plan .months{grid-template-columns:1fr 1fr}.plan .days button{height:28px}.plan .in{grid-template-columns:1fr;gap:8px}.plan .wk header .fin{margin-left:0}}
+</style>
+<div class="plan c">
+<h1>Crafting Interpreters</h1>
+<p>At most 6 months: 26 weeks of 4 hours (104 hours), including 2 catch-up weeks. <strong>Saturday, 2 hours:</strong> read the chapter and start typing the code. <strong>Sunday, 2 hours:</strong> finish the code and test it.</p>
+<div class="facts">
+<div><strong>Progress</strong><div class="bar"><i id="bar" style="background:var(--c)"></i></div><span id="count"></span><br><span id="next"></span></div>
+<div><strong>Dates</strong><label>Start <input type="date" id="start-c"></label><span>Starts the Saturday after nand2tetris ends, and moves with it. Enter a date to choose your own.</span><br><span>Planned finish: <span id="plan-end"></span></span><label>Whole subject finished <input type="date" id="end-c"></label></div>
+</div>
+<div class="road"><a href="#ph-c1" style="flex-grow:4"><b>From text to a tree</b><span>Weeks 1–4</span></a><a href="#ph-c5" style="flex-grow:4"><b>Running programs</b><span>Weeks 5–8</span></a><a href="#ph-c9" style="flex-grow:4"><b>Scope, classes, inheritance</b><span>Weeks 9–12</span></a><a href="#ph-c13" style="flex-grow:5"><b>Bytecode and the VM</b><span>Weeks 13–17</span></a><a href="#ph-c18" style="flex-grow:4"><b>Variables, jumps, calls</b><span>Weeks 18–21</span></a><a href="#ph-c22" style="flex-grow:5"><b>Closures, memory, speed</b><span>Weeks 22–26</span></a></div>
+<h2>Finish-date calendar</h2>
+<p>Click a day, choose what you finished, and press <strong>Save</strong>. You can also enter the date beside any week in the plan below.</p>
+<div class="cal"><div class="yr"><button type="button" class="btn" id="prev" aria-label="Previous year">◀</button><strong id="year"></strong><button type="button" class="btn" id="nextyear" aria-label="Next year">▶</button></div><div class="months" id="months"></div>
+<div class="key"><span><i style="background:var(--soft)"></i>Study weekend</span><span><i style="background:var(--c)"></i>Finished something</span></div>
+<div class="pick"><strong id="day"></strong><div id="list"></div>
+<div class="row"><select id="what" aria-label="What did you finish?"></select><button type="button" class="btn main" id="add">Save</button></div></div></div>
+<div class="save"><button type="button" class="btn" id="backup">Download a backup</button><button type="button" class="btn" id="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="saved" role="status">Dates and notes are saved only in this browser.</span></div>
+<h2>My opinions</h2>
+<textarea id="note-c" rows="3" maxlength="5000" aria-label="My opinions on this subject" placeholder="What I think of the book, the two interpreters, the hard parts…"></textarea>
+<h2>Materials and tips</h2>
+<ul>
+<li><strong>Book:</strong> Robert Nystrom, <em>Crafting Interpreters</em>. The <a href="https://craftinginterpreters.com/contents.html">whole book is free online</a></li>
+<li><strong>Code and tests:</strong> <a href="https://github.com/munificent/craftinginterpreters">the book's repository</a>. The <code>test</code> folder has small Lox programs with the expected output in comments</li>
+<li><strong>Languages:</strong> the book writes the first interpreter (jlox) in Java and the second (clox) in C. You can write jlox in C++ instead, but translating takes extra time</li>
+<li><strong>Type the code yourself.</strong> Copying and pasting teaches very little.</li>
+<li><strong>If you fall behind,</strong> do not double up; use the next catch-up week. If you must cut, skip the challenges and chapter 30.</li>
+</ul>
+<h2>Week by week</h2>
+<p>Tick a week to record today as its finish date, or enter another date.</p>
+<h3 id="ph-c1">Weeks 1–4 · From text to a tree</h3>
+<section class="wk" id="week-c1"><header><label><input type="checkbox" id="c1"> Week 1</label><span id="p-c1">3–4 Jul 2027</span><label class="fin">Finished <input type="date" id="d-c1"></label></header><div class="in"><div><h4>The map and the Lox language</h4><p><b>Sat</b>Book <strong>chapters 1–3</strong>. What an interpreter does, the Lox language</p><p><b>Sun</b>Set up the project. Write 5 small Lox programs on paper and predict the output</p></div><textarea id="note-c1" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 1"></textarea></div></section>
+<section class="wk" id="week-c2"><header><label><input type="checkbox" id="c2"> Week 2</label><span id="p-c2">10–11 Jul 2027</span><label class="fin">Finished <input type="date" id="d-c2"></label></header><div class="in"><div><h4>Scanning</h4><p><b>Sat</b>Book <strong>chapter 4</strong>. Lexemes and tokens</p><p><b>Sun</b>Write the scanner. Do 1 challenge</p></div><textarea id="note-c2" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 2"></textarea></div></section>
+<section class="wk" id="week-c3"><header><label><input type="checkbox" id="c3"> Week 3</label><span id="p-c3">17–18 Jul 2027</span><label class="fin">Finished <input type="date" id="d-c3"></label></header><div class="in"><div><h4>Representing code</h4><p><b>Sat</b>Book <strong>chapter 5</strong>. Grammars, syntax trees, the Visitor pattern</p><p><b>Sun</b>Generate the tree classes, write the tree printer</p></div><textarea id="note-c3" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 3"></textarea></div></section>
+<section class="wk" id="week-c4"><header><label><input type="checkbox" id="c4"> Week 4</label><span id="p-c4">24–25 Jul 2027</span><label class="fin">Finished <input type="date" id="d-c4"></label></header><div class="in"><div><h4>Parsing expressions</h4><p><b>Sat</b>Book <strong>chapter 6</strong>. Recursive descent, precedence, syntax errors</p><p><b>Sun</b>Write the expression parser. Print the tree of <code>1 + 2 * 3</code></p><p class="goal"><b>Goal</b>Text turns into a syntax tree with the right precedence</p></div><textarea id="note-c4" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 4"></textarea></div></section>
+<h3 id="ph-c5">Weeks 5–8 · Running programs</h3>
+<section class="wk" id="week-c5"><header><label><input type="checkbox" id="c5"> Week 5</label><span id="p-c5">31 Jul – 1 Aug 2027</span><label class="fin">Finished <input type="date" id="d-c5"></label></header><div class="in"><div><h4>Evaluating expressions</h4><p><b>Sat</b>Book <strong>chapter 7</strong>. Values, truthiness, runtime errors</p><p><b>Sun</b>Write the evaluator and use it as a calculator</p></div><textarea id="note-c5" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 5"></textarea></div></section>
+<section class="wk" id="week-c6"><header><label><input type="checkbox" id="c6"> Week 6</label><span id="p-c6">7–8 Aug 2027</span><label class="fin">Finished <input type="date" id="d-c6"></label></header><div class="in"><div><h4>Statements and state</h4><p><b>Sat</b>Book <strong>chapter 8</strong>. Variables, environments, scope</p><p><b>Sun</b>Add print, var, assignment and blocks. Do 1 challenge</p></div><textarea id="note-c6" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 6"></textarea></div></section>
+<section class="wk" id="week-c7"><header><label><input type="checkbox" id="c7"> Week 7</label><span id="p-c7">14–15 Aug 2027</span><label class="fin">Finished <input type="date" id="d-c7"></label></header><div class="in"><div><h4>Control flow</h4><p><b>Sat</b>Book <strong>chapter 9</strong>. if, and/or, while, for</p><p><b>Sun</b>Finish the loops, print the Fibonacci numbers</p><p class="goal"><b>Goal</b>My interpreter runs real programs with loops</p></div><textarea id="note-c7" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 7"></textarea></div></section>
+<section class="wk" id="week-c8"><header><label><input type="checkbox" id="c8"> Week 8</label><span id="p-c8">21–22 Aug 2027</span><label class="fin">Finished <input type="date" id="d-c8"></label></header><div class="in"><div><h4>Functions</h4><p><b>Sat</b>Book <strong>chapter 10</strong>. Calls, parameters, return, closures</p><p><b>Sun</b>Run a recursive function and a counter made with a closure</p></div><textarea id="note-c8" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 8"></textarea></div></section>
+<h3 id="ph-c9">Weeks 9–12 · Scope, classes, inheritance</h3>
+<section class="wk rest" id="week-c9"><header><label><input type="checkbox" id="c9"> Week 9</label><span id="p-c9">28–29 Aug 2027</span><label class="fin">Finished <input type="date" id="d-c9"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-c9" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 9"></textarea></div></section>
+<section class="wk" id="week-c10"><header><label><input type="checkbox" id="c10"> Week 10</label><span id="p-c10">4–5 Sep 2027</span><label class="fin">Finished <input type="date" id="d-c10"></label></header><div class="in"><div><h4>Resolving and binding</h4><p><b>Sat</b>Book <strong>chapter 11</strong>. Static scope, one pass before running</p><p><b>Sun</b>Write the resolver. Test the closure bug that it fixes</p></div><textarea id="note-c10" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 10"></textarea></div></section>
+<section class="wk" id="week-c11"><header><label><input type="checkbox" id="c11"> Week 11</label><span id="p-c11">11–12 Sep 2027</span><label class="fin">Finished <input type="date" id="d-c11"></label></header><div class="in"><div><h4>Classes</h4><p><b>Sat</b>Book <strong>chapter 12</strong>. Instances, fields, methods, this, init</p><p><b>Sun</b>Write a small class with a constructor and two methods</p></div><textarea id="note-c11" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 11"></textarea></div></section>
+<section class="wk" id="week-c12"><header><label><input type="checkbox" id="c12"> Week 12</label><span id="p-c12">18–19 Sep 2027</span><label class="fin">Finished <input type="date" id="d-c12"></label></header><div class="in"><div><h4>Inheritance</h4><p><b>Sat</b>Book <strong>chapter 13</strong>. Superclasses and super</p><p><b>Sun</b>Finish jlox and run test programs from the book's repository</p><p class="goal"><b>Goal</b>Part II finished: a complete tree-walk interpreter</p></div><textarea id="note-c12" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 12"></textarea></div></section>
+<h3 id="ph-c13">Weeks 13–17 · Bytecode and the VM</h3>
+<section class="wk" id="week-c13"><header><label><input type="checkbox" id="c13"> Week 13</label><span id="p-c13">25–26 Sep 2027</span><label class="fin">Finished <input type="date" id="d-c13"></label></header><div class="in"><div><h4>Chunks of bytecode</h4><p><b>Sat</b>Book <strong>chapter 14</strong>. Why bytecode is faster, dynamic arrays in C</p><p><b>Sun</b>Write the chunk, the constant pool and the disassembler</p></div><textarea id="note-c13" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 13"></textarea></div></section>
+<section class="wk" id="week-c14"><header><label><input type="checkbox" id="c14"> Week 14</label><span id="p-c14">2–3 Oct 2027</span><label class="fin">Finished <input type="date" id="d-c14"></label></header><div class="in"><div><h4>A virtual machine</h4><p><b>Sat</b>Book <strong>chapter 15</strong>. The instruction loop and the value stack</p><p><b>Sun</b>Run a hand-made chunk and trace the stack on paper</p></div><textarea id="note-c14" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 14"></textarea></div></section>
+<section class="wk" id="week-c15"><header><label><input type="checkbox" id="c15"> Week 15</label><span id="p-c15">9–10 Oct 2027</span><label class="fin">Finished <input type="date" id="d-c15"></label></header><div class="in"><div><h4>Scanning on demand + compiling expressions</h4><p><b>Sat</b>Book <strong>chapter 16</strong>, then the first half of <strong>chapter 17</strong></p><p><b>Sun</b>Finish the Pratt parser in <strong>chapter 17</strong>. Follow <code>-1 + 2</code> through it</p><p class="goal"><b>Goal</b>My compiler turns an expression into bytecode</p></div><textarea id="note-c15" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 15"></textarea></div></section>
+<section class="wk" id="week-c16"><header><label><input type="checkbox" id="c16"> Week 16</label><span id="p-c16">16–17 Oct 2027</span><label class="fin">Finished <input type="date" id="d-c16"></label></header><div class="in"><div><h4>Types of values + strings</h4><p><b>Sat</b>Book <strong>chapter 18</strong>. Tagged unions</p><p><b>Sun</b>Book <strong>chapter 19</strong>. Heap objects and string values</p></div><textarea id="note-c16" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 16"></textarea></div></section>
+<section class="wk" id="week-c17"><header><label><input type="checkbox" id="c17"> Week 17</label><span id="p-c17">23–24 Oct 2027</span><label class="fin">Finished <input type="date" id="d-c17"></label></header><div class="in"><div><h4>Hash tables</h4><p><b>Sat</b>Book <strong>chapter 20</strong>. Hashing, probing, tombstones</p><p><b>Sun</b>Write the hash table and intern the strings</p></div><textarea id="note-c17" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 17"></textarea></div></section>
+<h3 id="ph-c18">Weeks 18–21 · Variables, jumps, calls</h3>
+<section class="wk rest" id="week-c18"><header><label><input type="checkbox" id="c18"> Week 18</label><span id="p-c18">30–31 Oct 2027</span><label class="fin">Finished <input type="date" id="d-c18"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-c18" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 18"></textarea></div></section>
+<section class="wk" id="week-c19"><header><label><input type="checkbox" id="c19"> Week 19</label><span id="p-c19">6–7 Nov 2027</span><label class="fin">Finished <input type="date" id="d-c19"></label></header><div class="in"><div><h4>Global and local variables</h4><p><b>Sat</b>Book <strong>chapter 21</strong>. Globals live in the hash table</p><p><b>Sun</b>Book <strong>chapter 22</strong>. Locals live on the stack</p></div><textarea id="note-c19" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 19"></textarea></div></section>
+<section class="wk" id="week-c20"><header><label><input type="checkbox" id="c20"> Week 20</label><span id="p-c20">13–14 Nov 2027</span><label class="fin">Finished <input type="date" id="d-c20"></label></header><div class="in"><div><h4>Jumping back and forth</h4><p><b>Sat</b>Book <strong>chapter 23</strong>. Jump instructions, backpatching</p><p><b>Sun</b>Finish if, while and for. Disassemble a loop and read it</p></div><textarea id="note-c20" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 20"></textarea></div></section>
+<section class="wk" id="week-c21"><header><label><input type="checkbox" id="c21"> Week 21</label><span id="p-c21">20–21 Nov 2027</span><label class="fin">Finished <input type="date" id="d-c21"></label></header><div class="in"><div><h4>Calls and functions</h4><p><b>Sat</b>Book <strong>chapter 24</strong>. Call frames, native functions</p><p><b>Sun</b>Run recursive Fibonacci, compare the time with jlox</p><p class="goal"><b>Goal</b>I can draw the call frames of a recursive function</p></div><textarea id="note-c21" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 21"></textarea></div></section>
+<h3 id="ph-c22">Weeks 22–26 · Closures, memory, speed</h3>
+<section class="wk" id="week-c22"><header><label><input type="checkbox" id="c22"> Week 22</label><span id="p-c22">27–28 Nov 2027</span><label class="fin">Finished <input type="date" id="d-c22"></label></header><div class="in"><div><h4>Closures</h4><p><b>Sat</b>Book <strong>chapter 25</strong>. Upvalues, open and closed</p><p><b>Sun</b>Draw where a captured variable lives before and after the function returns</p></div><textarea id="note-c22" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 22"></textarea></div></section>
+<section class="wk" id="week-c23"><header><label><input type="checkbox" id="c23"> Week 23</label><span id="p-c23">4–5 Dec 2027</span><label class="fin">Finished <input type="date" id="d-c23"></label></header><div class="in"><div><h4>Garbage collection</h4><p><b>Sat</b>Book <strong>chapter 26</strong>. Mark-sweep, roots, the gray stack</p><p><b>Sun</b>Write the collector and run it in stress mode</p></div><textarea id="note-c23" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 23"></textarea></div></section>
+<section class="wk" id="week-c24"><header><label><input type="checkbox" id="c24"> Week 24</label><span id="p-c24">11–12 Dec 2027</span><label class="fin">Finished <input type="date" id="d-c24"></label></header><div class="in"><div><h4>Classes, instances and methods</h4><p><b>Sat</b>Book <strong>chapter 27</strong>. Classes, instances, fields</p><p><b>Sun</b>Book <strong>chapter 28</strong>. Methods, initializers, fast calls</p></div><textarea id="note-c24" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 24"></textarea></div></section>
+<section class="wk" id="week-c25"><header><label><input type="checkbox" id="c25"> Week 25</label><span id="p-c25">18–19 Dec 2027</span><label class="fin">Finished <input type="date" id="d-c25"></label></header><div class="in"><div><h4>Superclasses + optimization</h4><p><b>Sat</b>Book <strong>chapter 29</strong>. Inheritance and super</p><p><b>Sun</b>Book <strong>chapter 30</strong>. Faster hash lookups, NaN boxing</p><p class="goal"><b>Goal</b>Part III finished: a complete bytecode virtual machine</p></div><textarea id="note-c25" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 25"></textarea></div></section>
+<section class="wk" id="week-c26"><header><label><input type="checkbox" id="c26"> Week 26</label><span id="p-c26">25–26 Dec 2027</span><label class="fin">Finished <input type="date" id="d-c26"></label></header><div class="in"><div><h4>Put it all together + review</h4><p><b>Sat</b>Run the book's test programs on clox and fix what fails</p><p><b>Sun</b>Time jlox against clox. Draw the path from source text to result on one page</p><p class="goal"><b>Goal</b>Crafting Interpreters finished</p></div><textarea id="note-c26" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 26"></textarea></div></section>
+</div>
+<script>
+(function () {
+  // K is this page's plan. state: { t1: '2027-01-03', t4: true (done, no date), 'end-t': ..., 'start-t': ..., 'note-t1': 'text' }
+  var K = 'c', TOTAL = 26, START = '2027-07-03', NAMES = {"c1": "The map and the Lox language", "c2": "Scanning", "c3": "Representing code", "c4": "Parsing expressions", "c5": "Evaluating expressions", "c6": "Statements and state", "c7": "Control flow", "c8": "Functions", "c9": "Catch-up week", "c10": "Resolving and binding", "c11": "Classes", "c12": "Inheritance", "c13": "Chunks of bytecode", "c14": "A virtual machine", "c15": "Scanning on demand + compiling expressions", "c16": "Types of values + strings", "c17": "Hash tables", "c18": "Catch-up week", "c19": "Global and local variables", "c20": "Jumping back and forth", "c21": "Calls and functions", "c22": "Closures", "c23": "Garbage collection", "c24": "Classes, instances and methods", "c25": "Superclasses + optimization", "c26": "Put it all together + review"};
+  var KEY = 'study-plan-crafting-interpreters', OLD = 'theory-nand2tetris-progress'; // OLD: when both plans shared one page
+  var ours = function (id) { return new RegExp('^(' + K + '[0-9]+|(end|start)-' + K + '|note-' + K + '[0-9]*)$').test(id); };
+  function read() {
+    var o = {}, src = {};
+    try { src = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD) || '{}') || {}; } catch (e) {}
+    Object.keys(src).forEach(function (id) { if (ours(id)) o[id] = src[id]; });
+    return o;
+  }
+  var state = read();
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = Object.keys(NAMES), isDate = function (v) { return /^\d{4}-\d\d-\d\d$/.test(v); };
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+  var parse = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
+  var nice = function (s) { return parse(s).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  var label = function (id) { return 'Week ' + id.slice(1) + ': ' + NAMES[id]; };
+  var today = iso(new Date()), sel = today < START ? START : today, year = +sel.slice(0, 4), cells = [];
+  var plus = function (s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  var short = function (s) { return parse(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  // the plan always begins on a Saturday
+  // This plan follows nand2tetris: it begins on the Saturday after that one ends.
+  // The end is the date you entered there, else the last finish date once every week is done,
+  // else the planned end (never in the past while weeks are still open).
+  var NAND = 'study-plan-nand2tetris';
+  var saturday = function (s) { return plus(s, (6 - parse(s).getDay()) % 7); };
+  function first() {
+    var o = {}, days = [], open = 0, i;
+    try { o = JSON.parse(localStorage.getItem(NAND) || localStorage.getItem(OLD) || '{}') || {}; } catch (e) {}
+    if (isDate(o['end-n'])) return saturday(plus(o['end-n'], 1));
+    for (i = 1; i <= 26; i++) { if (isDate(o['n' + i])) days.push(o['n' + i]); else if (!o['n' + i]) open++; }
+    if (!open && days.length) return saturday(plus(days.sort().pop(), 1));
+    var planned = isDate(o['start-n']) ? plus(o['start-n'], 7 * 26) : START;
+    return planned < today ? saturday(today) : planned;
+  }
+  var start = function () { return isDate(state['start-' + K]) ? state['start-' + K] : first(); };
+
+  function set(id, v) {
+    state = read(); // another tab may have saved something since
+    // once a week is finished, keep the start date from moving
+    if (v && NAMES[id] && !state['start-' + K]) state['start-' + K] = start();
+    if (v) state[id] = v; else delete state[id];
+    try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved').textContent = 'Saved in this browser.'; }
+    catch (e) { $('saved').textContent = 'This browser did not save the change.'; }
+    render();
+  }
+
+  // 12 small months (weeks start on Monday, so Saturday and Sunday sit together)
+  function months() {
+    var html = '';
+    for (var m = 0; m < 12; m++) {
+      var first = new Date(year, m, 1), n = new Date(year, m + 1, 0).getDate();
+      html += '<div class="mo"><b>' + first.toLocaleDateString('en-GB', { month: 'long' }) + '</b><div class="days">' +
+        ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (d) { return '<span>' + d + '</span>'; }).join('');
+      for (var d = 1; d <= n; d++) {
+        var day = new Date(year, m, d), wd = (day.getDay() + 6) % 7;
+        html += '<button type="button" data-d="' + iso(day) + '"' + (d === 1 ? ' style="grid-column:' + (wd + 1) + '"' : '') + '>' + d + '</button>';
+      }
+      html += '</div></div>';
+    }
+    $('months').innerHTML = html; $('year').textContent = year;
+    cells = [].slice.call(document.querySelectorAll('.plan .days button'));
+  }
+
+  function render() {
+    var done = 0, due = 0, next = '', on = {}, s0 = start(), last = plus(s0, 7 * TOTAL - 6);
+    ids.forEach(function (id, i) {
+      var v = state[id], sat = plus(s0, 7 * i);
+      $(id).checked = !!v;
+      $('d-' + id).value = isDate(v) ? v : '';
+      $('week-' + id).classList.toggle('done', !!v);
+      if (v) done++; else next = next || id;
+      if (plus(sat, 1) < today) due++;
+      if (isDate(v)) (on[v] = on[v] || []).push(id);
+      $('p-' + id).textContent = 'Planned: ' + short(sat);
+    });
+    ids.forEach(function (id) { $('week-' + id).classList.toggle('next', id === next); });
+    var diff = done - due, w = Math.abs(diff) + (Math.abs(diff) === 1 ? ' week ' : ' weeks ');
+    $('bar').style.width = done / TOTAL * 100 + '%';
+    $('count').textContent = done + ' of ' + TOTAL + ' weeks finished. ' + (done === TOTAL ? 'All done!' :
+      diff > 0 ? w + 'ahead' : diff < 0 ? w + 'behind' : s0 > today ? 'Not started yet' : 'On schedule');
+    $('next').textContent = next ? 'Next: ' + NAMES[next] : '';
+    $('plan-end').textContent = short(last);
+    $('start-' + K).value = s0;
+    $('end-' + K).value = isDate(state['end-' + K]) ? state['end-' + K] : '';
+    cells.forEach(function (c) {
+      var d = c.dataset.d, f = on[d] || [], wd = parse(d).getDay();
+      c.className = ((wd === 0 || wd === 6) && d >= s0 && d <= last ? 'we ' : '') + (f.length ? 'fin ' : '') +
+        (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
+      c.title = nice(d) + (f.length ? '\nFinished: ' + f.map(label).join('; ') : '');
+      c.setAttribute('aria-label', c.title);
+      c.setAttribute('aria-pressed', d === sel);
+    });
+    $('day').textContent = nice(sel);
+    var list = on[sel] || [];
+    $('list').innerHTML = list.length ? '' : '<div class="row">Nothing recorded on this day.</div>';
+    list.forEach(function (id) {
+      var r = document.createElement('div'), b = document.createElement('button');
+      r.className = 'row'; r.append('✓ ' + label(id));
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Remove'; b.onclick = function () { set(id, ''); };
+      r.append(b); $('list').append(r);
+    });
+    var keep = $('what').value;
+    $('what').innerHTML = '';
+    ids.forEach(function (id) { if (!isDate(state[id])) $('what').append(new Option(label(id), id)); });
+    if (keep && !isDate(state[keep])) $('what').value = keep;
+    $('add').disabled = !$('what').options.length;
+  }
+
+  $('months').addEventListener('click', function (e) { if (e.target.dataset.d) { sel = e.target.dataset.d; render(); } });
+  $('add').addEventListener('click', function () { if ($('what').value) set($('what').value, sel); });
+  ids.forEach(function (id) {
+    $(id).addEventListener('change', function () { set(id, this.checked ? today : ''); });
+    // "change" also fires while a year is being typed, so wait for a sensible one
+    $('d-' + id).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(id, this.value); });
+  });
+  $('start-' + K).addEventListener('change', function () {
+    if (!this.value) return set(this.id, ''); // back to following nand2tetris
+    if (this.value < '2020') return render();
+    set(this.id, plus(this.value, (6 - parse(this.value).getDay()) % 7)); // move on to Saturday
+  });
+  $('prev').addEventListener('click', function () { year--; months(); render(); });
+  $('nextyear').addEventListener('click', function () { year++; months(); render(); });
+
+  // notes: saved half a second after the last key, and when the box loses focus
+  var boxes = [].slice.call(document.querySelectorAll('.plan textarea')), timer = {};
+  function fill() { boxes.forEach(function (b) { if (b !== document.activeElement) b.value = typeof state[b.id] === 'string' ? state[b.id] : ''; }); }
+  boxes.forEach(function (b) {
+    function keep() { clearTimeout(timer[b.id]); if ((state[b.id] || '') !== b.value) set(b.id, b.value); }
+    b.addEventListener('input', function () { clearTimeout(timer[b.id]); timer[b.id] = setTimeout(keep, 500); });
+    b.addEventListener('change', keep);
+  });
+  addEventListener('pagehide', function () { boxes.forEach(function (b) { if ((state[b.id] || '') !== b.value) set(b.id, b.value); }); });
+
+  $('end-' + K).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(this.id, this.value); });
+  // keep two open tabs of this page the same
+  addEventListener('storage', function (e) { if (e.key === KEY || e.key === NAND) { state = read(); fill(); render(); } });
+
+  $('backup').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' }));
+    a.download = 'crafting-interpreters-backup.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('restore').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var f = this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (txt) {
+      var o = JSON.parse(txt), good = {}, c = 0;
+      ids.concat('end-' + K, 'start-' + K).forEach(function (id) { if (isDate(o[id]) || o[id] === true) { good[id] = o[id]; c++; } });
+      boxes.forEach(function (b) { if (typeof o[b.id] === 'string' && o[b.id]) { good[b.id] = o[b.id].slice(0, 5000); c++; } });
+      if (!c) throw 0;
+      state = good; localStorage.setItem(KEY, JSON.stringify(state)); fill(); render();
+      $('saved').textContent = 'Restored ' + c + ' entries.';
+    }).catch(function () { $('saved').textContent = 'That file could not be read, so nothing was changed.'; });
+  });
+
+  sel = today < start() ? start() : today; year = +sel.slice(0, 4);
+  months(); fill();
+  render();
+})();
+</script>
+{% endraw %}
