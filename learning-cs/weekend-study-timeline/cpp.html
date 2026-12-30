@@ -28,7 +28,8 @@ permalink: /learning-cs/weekend-study-timeline/cpp/
 .plan .days span{font-size:11px;color:var(--muted);text-align:center}
 .plan .days button{font:12px/1 var(--sans);height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}
 .plan .days button:hover{background:var(--rule)}
-.plan .days .we{background:var(--soft)}
+.plan .days .we{background:#e8ebe9}
+.plan .days .ho{background:#fbdcd7;color:#a3211a}
 .plan .days .fin{background:var(--c);color:#fff;font-weight:700}
 .plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
 .plan .days .sel{outline:3px solid var(--ink);outline-offset:0}
@@ -89,7 +90,7 @@ permalink: /learning-cs/weekend-study-timeline/cpp/
 <h2>Calendar</h2>
 <p>Click a day, choose a topic, then press <strong>Planned</strong> or <strong>Finished</strong>. You can also enter both dates beside each topic below.</p>
 <div class="cal"><div class="yr"><button type="button" class="btn" id="prev" aria-label="Previous year">◀</button><strong id="year"></strong><button type="button" class="btn" id="nextyear" aria-label="Next year">▶</button></div><div class="months" id="months"></div>
-<div class="key"><span><i style="box-shadow:inset 0 0 0 2px var(--c)"></i>Planned</span><span><i style="background:var(--c)"></i>Finished</span><span><i style="box-shadow:inset 0 0 0 2px #c2410c"></i>Today</span></div>
+<div class="key"><span><i style="background:#e8ebe9"></i>Weekend</span><span><i style="background:#fbdcd7"></i>Holiday (South Korea)</span><span><i style="box-shadow:inset 0 0 0 2px var(--c)"></i>Planned</span><span><i style="background:var(--c)"></i>Finished</span><span><i style="box-shadow:inset 0 0 0 2px #c2410c"></i>Today</span></div>
 <div class="pick"><strong id="day"></strong><div id="list"></div>
 <div class="row"><select id="what" aria-label="Topic"></select><button type="button" class="btn" id="set-plan">Planned</button><button type="button" class="btn main" id="set-fin">Finished</button></div></div></div>
 <div class="save"><button type="button" class="btn" id="backup">Download a backup</button><button type="button" class="btn" id="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="saved" role="status">Topics, dates and notes are saved only in this browser.</span></div>
@@ -129,6 +130,8 @@ permalink: /learning-cs/weekend-study-timeline/cpp/
     return s;
   }
   function read() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); } }
+  // public holidays in South Korea
+  var HOL = {"2026-01-01": "New Year's Day", "2026-02-16": "Lunar New Year holiday", "2026-02-17": "Lunar New Year", "2026-02-18": "Lunar New Year holiday", "2026-03-01": "Independence Movement Day", "2026-03-02": "Substitute holiday", "2026-05-01": "Labour Day", "2026-05-05": "Children's Day", "2026-05-24": "Buddha's Birthday", "2026-05-25": "Substitute holiday", "2026-06-03": "Local elections", "2026-06-06": "Memorial Day", "2026-07-17": "Constitution Day", "2026-08-15": "Liberation Day", "2026-08-17": "Substitute holiday", "2026-09-24": "Chuseok holiday", "2026-09-25": "Chuseok", "2026-09-26": "Chuseok holiday", "2026-10-03": "National Foundation Day", "2026-10-05": "Substitute holiday", "2026-10-09": "Hangul Day", "2026-12-25": "Christmas Day", "2027-01-01": "New Year's Day", "2027-02-06": "Lunar New Year holiday", "2027-02-07": "Lunar New Year", "2027-02-08": "Lunar New Year holiday", "2027-02-09": "Substitute holiday", "2027-03-01": "Independence Movement Day", "2027-05-01": "Labour Day", "2027-05-03": "Substitute holiday", "2027-05-05": "Children's Day", "2027-05-13": "Buddha's Birthday", "2027-06-06": "Memorial Day", "2027-07-17": "Constitution Day", "2027-07-19": "Substitute holiday", "2027-08-15": "Liberation Day", "2027-08-16": "Substitute holiday", "2027-09-14": "Chuseok holiday", "2027-09-15": "Chuseok", "2027-09-16": "Chuseok holiday", "2027-10-03": "National Foundation Day", "2027-10-04": "Substitute holiday", "2027-10-09": "Hangul Day", "2027-10-11": "Substitute holiday", "2027-12-25": "Christmas Day", "2027-12-27": "Substitute holiday", "2028-01-01": "New Year's Day", "2028-01-26": "Lunar New Year holiday", "2028-01-27": "Lunar New Year", "2028-01-28": "Lunar New Year holiday", "2028-03-01": "Independence Movement Day", "2028-05-01": "Labour Day", "2028-05-02": "Buddha's Birthday", "2028-05-05": "Children's Day", "2028-06-06": "Memorial Day", "2028-07-17": "Constitution Day", "2028-08-15": "Liberation Day", "2028-10-02": "Chuseok holiday", "2028-10-03": "Chuseok, National Foundation Day", "2028-10-04": "Chuseok holiday", "2028-10-05": "Substitute holiday", "2028-10-09": "Hangul Day", "2028-12-25": "Christmas Day"};
   var state = read();
   function find(id) { return state.topics.filter(function (t) { return t.id === id; })[0]; }
   // read first, then change: another tab may have saved something since
@@ -223,11 +226,12 @@ permalink: /learning-cs/weekend-study-timeline/cpp/
     if (removed) $('undo-text').textContent = 'Removed “' + (removed.topic.title.trim() || 'topic without a name') + '”.';
     cells.forEach(function (c) {
       var d = c.dataset.d, f = fin[d] || [], p = plan[d] || [];
-      c.className = (p.length ? 'pl ' : '') + (f.length ? 'fin ' : '') + (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
-      c.title = nice(d) + (p.length ? '\nPlanned: ' + p.map(name).join('; ') : '') + (f.length ? '\nFinished: ' + f.map(name).join('; ') : '');
+      var wd = parse(d).getDay();
+      c.className = (wd === 0 || wd === 6 ? 'we ' : '') + (HOL[d] ? 'ho ' : '') + (p.length ? 'pl ' : '') + (f.length ? 'fin ' : '') + (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
+      c.title = nice(d) + (HOL[d] ? ' (' + HOL[d] + ')' : '') + (p.length ? '\nPlanned: ' + p.map(name).join('; ') : '') + (f.length ? '\nFinished: ' + f.map(name).join('; ') : '');
       c.setAttribute('aria-label', c.title); c.setAttribute('aria-pressed', d === sel);
     });
-    $('day').textContent = nice(sel);
+    $('day').textContent = nice(sel) + (HOL[sel] ? ' · ' + HOL[sel] : '');
     var box = $('list'); box.textContent = '';
     (plan[sel] || []).forEach(function (t) { box.append(el('div', 'row', { textContent: 'Planned: ' + name(t) })); });
     (fin[sel] || []).forEach(function (t) { box.append(el('div', 'row', { textContent: '✓ Finished: ' + name(t) })); });
