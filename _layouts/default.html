@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{% if page.url contains '/xv6/tutorial/' %}en{% else %}ko{% endif %}"{% if page.url contains '/xv6/tutorial/' %} class="lang-en"{% endif %}>
+<html lang="{% if page.lang == 'en' or page.url contains '/xv6/tutorial/' %}en{% else %}ko{% endif %}"{% if page.lang == 'en' or page.url contains '/xv6/tutorial/' %} class="lang-en"{% endif %}>
 
   <head>
     <meta charset='utf-8'>
@@ -25,7 +25,7 @@
               <summary><a href="{{ '/learning-cs/weekend-study-timeline/' | relative_url }}">Weekend Study Timeline</a></summary>
               <ul class="nav-subitems">
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/csapp-companion/' | relative_url }}">CS:APP Companion</a></li>
-                <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">계산 이론 &amp; nand2tetris</a></li>
+                <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">Theory of Computation &amp; nand2tetris</a></li>
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/diagonal-argument/' | relative_url }}">The Diagonal Argument</a></li>
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/real-numbers/' | relative_url }}">Do Real Numbers Exist?</a></li>
               </ul>
@@ -242,7 +242,7 @@
         </ul>
         {% else %}
         <ul class="sidebar-nav">
-          <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">계산 이론 &amp; nand2tetris</a></li>
+          <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">Theory of Computation &amp; nand2tetris</a></li>
         </ul>
         {% endif %}
       </nav>

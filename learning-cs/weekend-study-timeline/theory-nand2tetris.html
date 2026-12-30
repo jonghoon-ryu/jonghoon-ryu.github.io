@@ -1,166 +1,356 @@
 ---
 layout: default
-title: 학습 계획 — 계산 이론 & nand2tetris
+title: Theory of Computation & nand2tetris study plan
+lang: en
 permalink: /learning-cs/weekend-study-timeline/theory-nand2tetris/
 ---
 {% raw %}
 <style>
 .plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e}
 .plan *{box-sizing:border-box;min-width:0}
-#main_content .plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
-.plan .facts>div{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
-.plan .facts strong{display:block;font-size:22px;line-height:1.3}
-.plan .facts span{font-size:15px;color:var(--muted)}
+.plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.plan .facts>div,.plan .cal{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.plan .facts strong{display:block;font-size:20px;line-height:1.3}
+.plan .facts span,.plan .facts label{font-size:15px;color:var(--muted)}
+.plan .facts label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .plan .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:10px;overflow:hidden}
 .plan .bar i{display:block;height:100%;width:0}
-.plan .lane{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px}
-.plan .lane>div{position:relative;height:38px}
-.plan .lane i{position:absolute;top:0;bottom:0;border-right:2px solid var(--bg);color:#fff;font-style:normal;font-size:13px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-radius:4px}
-.plan .ax>div{height:20px}.plan .ax span{position:absolute;color:var(--muted);font-size:13px}
-.plan .t,.plan .t2{--c:var(--t)}.plan .n,.plan .n2{--c:var(--n)}
-.plan .lane .t{background:var(--t)}.plan .lane .t2{background:var(--t2)}.plan .lane .n{background:var(--n)}.plan .lane .n2{background:var(--n2)}
-.plan .lv{display:grid;grid-template-columns:1.1fr .8fr 2fr;gap:12px;padding:9px 14px;background:var(--surface);border:1px solid var(--rule);border-bottom-width:0;font-size:15px;line-height:1.5}
-.plan .lv:has(+p){border-bottom-width:1px}
-.plan .lv span{color:var(--n)}.plan .lv em{font-style:normal;color:var(--t)}
-.plan .wk{margin:0 0 14px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
-.plan .wk.now{outline:3px solid var(--t)}
-.plan .wk header{padding:7px 14px;background:var(--accent-soft);font-size:15px}
-.plan .wk header span{color:var(--muted);margin-left:6px}
-.plan .wk.now header::after{content:"이번 주";float:right;color:var(--t);font-weight:700}
-.plan .pair{display:grid;grid-template-columns:1fr 1fr}.plan .pair.one{grid-template-columns:1fr}
-.plan .sub{padding:10px 14px 12px}.plan .sub+.sub{border-left:1px solid var(--rule)}
-.plan .sub label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;font-weight:600;color:var(--c);cursor:pointer}
-.plan .sub input{width:18px;height:18px;accent-color:var(--c);margin:0}
-#main_content .plan .sub h4{margin:0 0 6px;font-size:17px}
-#main_content .plan .sub p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.6em;text-indent:-2.6em}
-.plan .sub p b{display:inline-block;width:2.6em;text-indent:0;color:var(--muted)}
-#main_content .plan .sub .goal,.plan .sub .goal b{color:var(--c)}
+.plan input[type=date],.plan select,.plan button.btn{font:15px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #b9c7bf;border-radius:6px;padding:4px 8px;min-height:36px;max-width:100%}
+.plan button.btn{cursor:pointer}.plan button.btn:hover{background:var(--accent-soft)}
+.plan .main{background:var(--t)!important;color:#fff!important;border-color:var(--t)!important}
+.plan :focus-visible{outline:3px solid #6fb3a0;outline-offset:1px}
+.plan .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px 18px}
+.plan .mo b{display:block;font-size:14px;margin-bottom:2px}
+.plan .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.plan .days span{font-size:11px;color:var(--muted);text-align:center}
+.plan .days button{font:12px/1 var(--sans);height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.plan .days button:hover{background:var(--rule)}
+.plan .days .we{background:var(--accent-soft)}
+.plan .days .ft{background:var(--t);color:#fff;font-weight:700}
+.plan .days .fn{background:var(--n);color:#fff;font-weight:700}
+.plan .days .ft.fn{background:linear-gradient(135deg,var(--t) 50%,var(--n) 50%)}
+.plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
+.plan .days .sel{outline:3px solid var(--ink);outline-offset:0}
+.plan .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:12px}
+.plan .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.plan .pick{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;font-size:15px}
+.plan .pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .pick select{flex:1 1 240px}
+.plan .save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.plan .t{--c:var(--t)}.plan .n{--c:var(--n)}
+.plan .tabs{display:flex;gap:8px;margin:44px 0 0;border-bottom:3px solid var(--rule)}
+.plan .tabs button{font:600 18px var(--sans);padding:10px 18px;min-height:46px;border:0;border-radius:8px 8px 0 0;background:var(--rule);color:var(--ink);cursor:pointer}
+.plan .tabs button[aria-selected=true]{background:var(--c);color:#fff}
+.plan [hidden]{display:none!important}
+.plan .road{display:flex;flex-wrap:wrap;gap:3px;margin:14px 0}
+#main_content .plan .road a{flex:1 1 104px;background:var(--c);color:#fff!important;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.plan .road b,.plan .road span{display:block;color:#fff}.plan .road span{font-size:13px;margin-top:2px}
+.plan textarea{font:15px/1.5 var(--sans);color:var(--ink);background:#fffdf5;border:1px solid #d8d3bd;border-radius:6px;padding:7px 10px;width:100%;min-height:58px;resize:vertical;field-sizing:content;display:block}
+.plan textarea::placeholder{color:#77725f}
+.plan .whole{margin:16px 0;font-size:15px;font-weight:600}.plan .whole textarea{margin-top:6px;min-height:84px;font-weight:400}
+.plan .wk{margin:0 0 12px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;scroll-margin-top:12px}
+.plan .wk.next{outline:3px solid var(--c)}
+.plan .wk header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:5px 14px;background:var(--accent-soft);font-size:15px}
+.plan .n .wk header{background:#f4eae1}
+.plan .wk header label{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:600;color:var(--c);cursor:pointer}
+.plan .wk header>span{color:var(--muted)}
+.plan .wk.next header>span::after{content:"Next";margin-left:10px;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;font-size:13px}
+.plan .wk header .fin{margin-left:auto;font-weight:400;color:var(--muted);gap:6px}
+.plan .wk .fin input{font-size:14px;min-height:32px;padding:2px 6px}
+.plan .in{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;padding:10px 14px 12px}
+.plan input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);margin:0}
+#main_content .plan .wk h4{margin:0 0 6px;font-size:17px}
+#main_content .plan .wk p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.9em;text-indent:-2.9em}
+.plan .wk p b{display:inline-block;width:2.9em;text-indent:0;color:var(--muted)}
+#main_content .plan .wk .goal,.plan .wk .goal b{color:var(--c)}
 #main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
-.plan .sub.done h4,.plan .sub.done p{opacity:.45}
-@media(max-width:640px){.plan .pair{grid-template-columns:1fr}.plan .sub+.sub{border-left:0;border-top:1px solid var(--rule)}.plan .lv{grid-template-columns:1fr auto}.plan .lv em{grid-column:1/-1}.plan .lane{grid-template-columns:1fr}.plan .lane i{font-size:13px}}
+.plan .wk.done h4,.plan .wk.done p{opacity:.55}
+.plan .yr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.plan .yr strong{font-size:18px}
+@media(max-width:640px){.plan .months{grid-template-columns:1fr 1fr}.plan .days button{height:28px}.plan .in{grid-template-columns:1fr;gap:8px}.plan .wk header .fin{margin-left:0}.plan .tabs button{flex:1;padding:8px;font-size:16px}}
 </style>
 <div class="plan">
-<h1>계산 이론 &amp; nand2tetris 학습 계획</h1>
-<p>2027년 1월 2일 토요일에 시작한다. 토요일과 일요일에 <strong>과목마다 2시간씩</strong> 공부한다. nand2tetris 는 6개월 안에, 계산 이론은 1년 안에 끝낸다.</p>
+<h1>My study plans</h1>
+<p>Two separate plans: <strong>Theory of Computation</strong> and <strong>nand2tetris</strong>. Each has its own start date, progress and notes, so either one can run ahead of or behind the other.</p>
 <div class="facts">
-<div><strong>계산 이론: 52주</strong><span>2027.1.2 ~ 2027.12.26, 208시간<br>여유 주간 7번 포함</span><div class="bar"><i id="bt" style="background:var(--t)"></i></div><span id="ct">0 / 52</span></div>
-<div><strong>nand2tetris: 26주</strong><span>2027.1.2 ~ 2027.6.27, 104시간<br>여유 주간 2번 포함</span><div class="bar"><i id="bn" style="background:var(--n)"></i></div><span id="cn">0 / 26</span></div>
+<div><strong>Theory of Computation</strong><div class="bar"><i id="bt" style="background:var(--t)"></i></div><span id="ct"></span><br><span id="xt"></span>
+<label>Start <input type="date" id="start-t"></label><span id="rt"></span>
+<label>Whole subject finished <input type="date" id="end-t"></label></div>
+<div><strong>nand2tetris</strong><div class="bar"><i id="bn" style="background:var(--n)"></i></div><span id="cn"></span><br><span id="xn"></span>
+<label>Start <input type="date" id="start-n"></label><span id="rn"></span>
+<label>Whole subject finished <input type="date" id="end-n"></label></div>
 </div>
-<h2>한눈에 보기</h2>
-<div class="lane"><b>계산 이론</b><div><i class="t" style="left:0.00%;width:13.46%">정규</i><i class="t2" style="left:13.46%;width:13.46%">문법·TM</i><i class="t" style="left:26.92%;width:23.08%">계산 가능성</i><i class="t2" style="left:50.00%;width:11.54%">P, NP</i><i class="t" style="left:61.54%;width:19.23%">공간·계층</i><i class="t2" style="left:80.77%;width:19.23%">고급</i></div></div><div class="lane"><b>nand2tetris</b><div><i class="n" style="left:0.00%;width:19.23%">하드웨어 1–6</i><i class="n2" style="left:19.23%;width:30.77%">소프트웨어 7–12</i></div></div><div class="lane ax"><b></b><div><span style="left:0.00%">1월</span><span style="left:15.93%">3월</span><span style="left:32.69%">5월</span><span style="left:49.45%">7월</span><span style="left:66.48%">9월</span><span style="left:83.24%">11월</span></div></div>
-<h2>두 과목이 만나는 곳</h2>
-<p>nand2tetris 는 컴퓨터를 아래층부터 <strong>만들고</strong>, 계산 이론은 그 컴퓨터가 무엇을 할 수 있고 없는지 <strong>증명한다</strong>. 층마다 짝이 되는 이론이 있다.</p>
-<div class="lv"><b>Jack 프로그램, OS</b><span>프로젝트 9, 12</span><em>정지 문제: 모든 버그를 잡는 도구는 만들 수 없다</em></div><div class="lv"><b>컴파일러</b><span>프로젝트 10, 11</span><em>정규 언어 → 토크나이저, 문맥 자유 문법 → 파서</em></div><div class="lv"><b>가상 기계 (스택)</b><span>프로젝트 7, 8</span><em>푸시다운 오토마타: 유한 제어 + 스택</em></div><div class="lv"><b>어셈블러</b><span>프로젝트 6</span><em>정규 언어: 명령 한 줄의 형식</em></div><div class="lv"><b>컴퓨터 (CPU, 메모리)</b><span>프로젝트 4, 5</span><em>튜링 기계: 프로그램도 데이터다 (만능 기계)</em></div><div class="lv"><b>순차 논리</b><span>프로젝트 3</span><em>유한 오토마타: 상태를 기억하는 회로</em></div><div class="lv"><b>NAND, ALU</b><span>프로젝트 1, 2</span><em>회로 복잡도 (Sipser 9.3)</em></div>
-<p>그래서 순서를 맞추었다. 정규 언어와 문맥 자유 문법 (3–11주) 을 먼저 배우고, 그것을 쓰는 토크나이저와 파서 (16–18주) 를 나중에 만든다.</p>
-<h2>주말 시간표</h2>
-<table><thead><tr><th></th><th>토요일</th><th>일요일</th></tr></thead><tbody>
-<tr><td><strong>계산 이론</strong> 2시간</td><td>강의 1편 (약 80분) + 교재 읽기</td><td>연습문제, 증명 직접 쓰기</td></tr>
-<tr><td><strong>nand2tetris</strong> 2시간</td><td>책 1장 읽기 + 프로젝트 시작</td><td>프로젝트 완성 + 테스트 통과</td></tr>
-<tr><td>합계</td><td>4시간 (27주부터 2시간)</td><td>4시간 (27주부터 2시간)</td></tr></tbody></table>
+<h2>Finish-date calendar</h2>
+<p>Click a day, choose what you finished, and press <strong>Save</strong>. You can also enter the date beside any week in the plans below.</p>
+<div class="cal"><div class="yr"><button type="button" class="btn" id="prev" aria-label="Previous year">◀</button><strong id="year"></strong><button type="button" class="btn" id="nextyear" aria-label="Next year">▶</button></div><div class="months" id="months"></div>
+<div class="key"><span><i style="background:var(--accent-soft)"></i>Study weekend</span><span><i style="background:var(--t)"></i>Theory finished</span><span><i style="background:var(--n)"></i>nand2tetris finished</span><span><i style="background:linear-gradient(135deg,var(--t) 50%,var(--n) 50%)"></i>Both</span></div>
+<div class="pick"><strong id="day"></strong><div id="list"></div>
+<div class="row"><select id="what" aria-label="What did you finish?"></select><button type="button" class="btn main" id="add">Save</button></div></div></div>
+<div class="save"><button type="button" class="btn" id="backup">Download a backup</button><button type="button" class="btn" id="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="saved" role="status">Dates and notes are saved only in this browser.</span></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-t" class="t" aria-controls="plan-t" aria-selected="true">Theory of Computation</button><button type="button" role="tab" id="tab-n" class="n" aria-controls="plan-n" aria-selected="false">nand2tetris</button></div>
+<div id="plan-t" class="t" role="tabpanel" aria-labelledby="tab-t">
+<h2>Theory of Computation</h2>
+<p>At most 1 year: 52 weeks of 4 hours (208 hours), including 7 catch-up weeks. <strong>Saturday, 2 hours:</strong> one lecture (about 80 minutes) and reading. <strong>Sunday, 2 hours:</strong> exercises and proofs.</p>
+<div class="road"><a href="#ph-t1" style="flex-grow:7"><b>Regular languages</b><span>Weeks 1–7</span></a><a href="#ph-t8" style="flex-grow:7"><b>Grammars and Turing machines</b><span>Weeks 8–14</span></a><a href="#ph-t15" style="flex-grow:7"><b>Unsolvable problems</b><span>Weeks 15–21</span></a><a href="#ph-t22" style="flex-grow:5"><b>Logic and information</b><span>Weeks 22–26</span></a><a href="#ph-t27" style="flex-grow:6"><b>P, NP and NP-completeness</b><span>Weeks 27–32</span></a><a href="#ph-t33" style="flex-grow:10"><b>Space, hierarchies, circuits</b><span>Weeks 33–42</span></a><a href="#ph-t43" style="flex-grow:10"><b>Advanced topics and review</b><span>Weeks 43–52</span></a></div>
+<label class="whole">My opinions on this subject<textarea id="note-t" rows="3" maxlength="5000" placeholder="What I think of the book, the lectures, the hard parts…"></textarea></label>
 <ul>
-<li><strong>일요일 문제 풀이는 건너뛰지 않는다.</strong> 강의만 보면 이해한 느낌만 남는다.</li>
-<li><strong>한 주를 놓치면</strong> 다음 주에 두 배로 하지 않는다. 한 주씩 밀고 여유 주간에서 흡수한다.</li>
-<li><strong>nand2tetris 가 밀리면</strong> 프로젝트 9 를 짧게 하고, 프로젝트 12 는 Math 와 Memory 만 한다. 나머지는 제공되는 OS 를 쓴다.</li>
-<li><strong>계산 이론이 밀리면</strong> 6.3–6.4 와 43–49주 (10장) 를 뺀다. 핵심은 7장까지다.</li>
+<li><strong>Book:</strong> Michael Sipser, <em>Introduction to the Theory of Computation</em>, 3rd edition</li>
+<li><strong>Lectures:</strong> <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J Fall 2020</a> (free). L13 was an exam, so it has no video</li>
+<li><strong>Do not skip the Sunday exercises.</strong> Lectures alone only make you feel that you understand.</li>
+<li><strong>If you fall behind,</strong> do not double up; use the next catch-up week. If you must cut, drop 6.3–6.4 and weeks 43–49 (chapter 10). The core is chapters 1–7.</li>
 </ul>
-<h2>교재와 강의</h2>
-<table><thead><tr><th>과목</th><th>자료</th></tr></thead><tbody>
-<tr><td>계산 이론</td><td>Michael Sipser, <em>Introduction to the Theory of Computation</em>, 3판<br><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J Fall 2020</a> 강의 영상 (무료). L13 은 시험이라 영상이 없다</td></tr>
-<tr><td>nand2tetris</td><td>Nisan &amp; Schocken, <em>The Elements of Computing Systems</em>, 2판. 장 번호와 프로젝트 번호가 같다<br><a href="https://www.nand2tetris.org/">공식 사이트 nand2tetris.org</a>, <a href="https://www.nand2tetris.org/course">프로젝트 자료</a> (무료), <a href="https://nand2tetris.github.io/web-ide/">Web IDE</a> (설치 없이 브라우저에서 실행)</td></tr>
-</tbody></table>
-<p>어셈블러, VM 번역기, 컴파일러 (프로젝트 6–8, 10–11) 와 이론 쪽 시뮬레이터는 <strong>C++</strong> 로 작성한다. C++ 복습도 함께 된다.</p>
-<h2>주차별 계획</h2>
-<p>끝낸 주는 체크한다. 체크는 지금 쓰는 브라우저에만 저장된다.</p>
-<h3 id="w1">1–7주 · 정규 언어 / 게이트에서 컴퓨터까지</h3>
-<section class="wk" data-sat="2027-01-02"><header><b>1주</b> <span>2027.1.2–3</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t1"> 계산 이론</label><h4>집합·함수·그래프</h4><p><b>토</b>Sipser <strong>0.1–0.2</strong>. 용어와 기호 익히기</p><p><b>일</b>0장 연습문제 3–4개</p></div><div class="sub n"><label><input type="checkbox" id="n1"> nand2tetris</label><h4>준비 + 프로젝트 1 시작</h4><p><b>토</b>책 <strong>1장</strong>. Web IDE 열어 보기, HDL 문법</p><p><b>일</b>Not, And, Or, Xor, Mux, DMux</p></div></div></section>
-<section class="wk" data-sat="2027-01-09"><header><b>2주</b> <span>2027.1.9–10</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t2"> 계산 이론</label><h4>증명 기법</h4><p><b>토</b>Sipser <strong>0.3–0.4</strong>. 구성, 귀류, 귀납 증명</p><p><b>일</b>귀납법 2개, 귀류법 2개를 직접 써 보기 (예: √2 는 무리수)</p></div><div class="sub n"><label><input type="checkbox" id="n2"> nand2tetris</label><h4>프로젝트 1 끝: 논리 게이트</h4><p><b>토</b>16비트 게이트, 다중 입력 게이트</p><p><b>일</b>Mux4Way16, Mux8Way16, DMux8Way. 전체 테스트 통과</p><p class="goal"><b>목표</b>NAND 하나로 기본 게이트 15개 완성</p></div></div></section>
-<section class="wk" data-sat="2027-01-16"><header><b>3주</b> <span>2027.1.16–17</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t3"> 계산 이론</label><h4>유한 오토마타 (DFA)</h4><p><b>토</b>강의 <strong>L1</strong> · Sipser <strong>1.1</strong></p><p><b>일</b>DFA 상태도 4개 그리기. 예: <code>1</code> 의 개수가 짝수인 문자열</p></div><div class="sub n"><label><input type="checkbox" id="n3"> nand2tetris</label><h4>프로젝트 2: 덧셈기와 ALU</h4><p><b>토</b>책 <strong>2장</strong>. 2의 보수, HalfAdder, FullAdder</p><p><b>일</b>Add16, Inc16, ALU</p></div></div></section>
-<section class="wk" data-sat="2027-01-23"><header><b>4주</b> <span>2027.1.23–24</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t4"> 계산 이론</label><h4>비결정성 (NFA)과 정규식</h4><p><b>토</b>강의 <strong>L2</strong> · Sipser <strong>1.2–1.3</strong></p><p><b>일</b>NFA → DFA 부분집합 구성 1회, 정규식 → NFA 1회</p></div><div class="sub n"><label><input type="checkbox" id="n4"> nand2tetris</label><h4>프로젝트 3: 메모리</h4><p><b>토</b>책 <strong>3장</strong>. 클록, DFF, 레지스터</p><p><b>일</b>Bit, Register, RAM8 … RAM16K, PC</p></div></div></section>
-<section class="wk" data-sat="2027-01-30"><header><b>5주</b> <span>2027.1.30–31</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t5"> 계산 이론</label><h4>펌핑 보조정리</h4><p><b>토</b>강의 <strong>L3</strong> 앞부분 · Sipser <strong>1.3</strong> 뒷부분, <strong>1.4</strong></p><p><b>일</b>{0ⁿ1ⁿ} 이 정규 언어가 아님을 증명 + 비슷한 문제 2개</p></div><div class="sub n"><label><input type="checkbox" id="n5"> nand2tetris</label><h4>프로젝트 4: 기계어</h4><p><b>토</b>책 <strong>4장</strong>. A 명령과 C 명령</p><p><b>일</b>Hack 어셈블리로 Mult, Fill 작성</p></div></div></section>
-<section class="wk" data-sat="2027-02-06"><header><b>6주</b> <span>2027.2.6–7</span></header><div class="pair"><div class="sub t rest"><label><input type="checkbox" id="t6"> 계산 이론</label><h4>여유 주간</h4><p>설 연휴 (2.6–8). 밀린 것이 없으면 쉰다.</p></div><div class="sub n rest"><label><input type="checkbox" id="n6"> nand2tetris</label><h4>여유 주간</h4><p>설 연휴 (2.6–8). 밀린 것이 없으면 쉰다.</p></div></div></section>
-<section class="wk" data-sat="2027-02-13"><header><b>7주</b> <span>2027.2.13–14</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t7"> 계산 이론</label><h4>1장 정리 + 코딩</h4><p><b>토</b>1장 노트 정리, 틀린 문제 다시 풀기</p><p><b>일</b>C++ 로 DFA/NFA 시뮬레이터 작성</p><p class="goal"><b>목표</b>정규 언어인지 아닌지 판단하고 증명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n7"> nand2tetris</label><h4>프로젝트 5: Memory 와 CPU</h4><p><b>토</b>책 <strong>5장</strong>. Memory 칩 작성</p><p><b>일</b>CPU 설계도를 종이에 먼저 그리고 HDL 로 옮기기</p></div></div></section>
-<h3 id="w8">8–14주 · 문법과 튜링 기계 / 어셈블러와 VM</h3>
-<section class="wk" data-sat="2027-02-20"><header><b>8주</b> <span>2027.2.20–21</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t8"> 계산 이론</label><h4>문맥 자유 문법 (CFG)</h4><p><b>토</b>강의 <strong>L3</strong> 뒷부분 · Sipser <strong>2.1</strong></p><p><b>일</b>산술식 문법 만들기. <code>1+2*3</code> 의 파스 트리 그리기</p></div><div class="sub n"><label><input type="checkbox" id="n8"> nand2tetris</label><h4>프로젝트 5 끝: Computer</h4><p><b>토</b>CPU 테스트 통과</p><p><b>일</b>Computer 칩 조립, Add · Max · Rect 실행</p><p class="goal"><b>목표</b>내가 만든 컴퓨터에서 프로그램이 돌아간다</p></div></div></section>
-<section class="wk" data-sat="2027-02-27"><header><b>9주</b> <span>2027.2.27–28</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t9"> 계산 이론</label><h4>푸시다운 오토마타 (PDA)</h4><p><b>토</b>강의 <strong>L4</strong> · Sipser <strong>2.2</strong></p><p><b>일</b>{0ⁿ1ⁿ} 의 PDA 그리기, CFG → PDA 변환 1회</p></div><div class="sub n"><label><input type="checkbox" id="n9"> nand2tetris</label><h4>프로젝트 6: 어셈블러</h4><p><b>토</b>책 <strong>6장</strong>. Parser, Code 모듈 (C++)</p><p><b>일</b>기호 없는 프로그램 변환</p></div></div></section>
-<section class="wk" data-sat="2027-03-06"><header><b>10주</b> <span>2027.3.6–7</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t10"> 계산 이론</label><h4>CF 펌핑 보조정리</h4><p><b>토</b>강의 <strong>L5</strong> 앞부분 · Sipser <strong>2.3</strong></p><p><b>일</b>{aⁿbⁿcⁿ} 이 문맥 자유 언어가 아님을 증명</p></div><div class="sub n"><label><input type="checkbox" id="n10"> nand2tetris</label><h4>프로젝트 6 끝</h4><p><b>토</b>SymbolTable. 라벨과 변수 (2-pass)</p><p><b>일</b>Pong.asm 을 변환해 결과 비교</p><p class="goal"><b>목표</b>1부 (하드웨어) 완료</p></div></div></section>
-<section class="wk" data-sat="2027-03-13"><header><b>11주</b> <span>2027.3.13–14</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t11"> 계산 이론</label><h4>결정적 문맥 자유 언어</h4><p><b>토</b>Sipser <strong>2.4</strong> 의 정의와 예제 (증명은 훑어보기)</p><p><b>일</b>2장 문제 3개. 파서가 왜 결정적이어야 하는지 한 문단으로 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n11"> nand2tetris</label><h4>프로젝트 7: VM 산술</h4><p><b>토</b>책 <strong>7장</strong>. 스택 기계, push constant</p><p><b>일</b>add, sub, eq, gt, lt 등 산술·논리 명령</p></div></div></section>
-<section class="wk" data-sat="2027-03-20"><header><b>12주</b> <span>2027.3.20–21</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t12"> 계산 이론</label><h4>튜링 기계</h4><p><b>토</b>강의 <strong>L5</strong> 뒷부분 · Sipser <strong>3.1</strong></p><p><b>일</b>{0ⁿ1ⁿ2ⁿ} 을 판정하는 TM 을 말로 설명하고 상태도 그리기</p></div><div class="sub n"><label><input type="checkbox" id="n12"> nand2tetris</label><h4>프로젝트 7 끝: 메모리 세그먼트</h4><p><b>토</b>local, argument, this, that</p><p><b>일</b>pointer, temp, static. 전체 테스트 통과</p></div></div></section>
-<section class="wk" data-sat="2027-03-27"><header><b>13주</b> <span>2027.3.27–28</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t13"> 계산 이론</label><h4>튜링 기계의 변형</h4><p><b>토</b>강의 <strong>L6</strong> · Sipser <strong>3.2</strong></p><p><b>일</b>다중 테이프 TM 을 단일 테이프로 흉내 내는 과정 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n13"> nand2tetris</label><h4>프로젝트 8: 분기와 함수</h4><p><b>토</b>책 <strong>8장</strong>. label, goto, if-goto</p><p><b>일</b>function, return. 스택 프레임 그림 그리기</p></div></div></section>
-<section class="wk" data-sat="2027-04-03"><header><b>14주</b> <span>2027.4.3–4</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t14"> 계산 이론</label><h4>Church–Turing 논제 + 코딩</h4><p><b>토</b>Sipser <strong>3.3</strong>. 알고리즘의 정의, Hilbert 10번 문제</p><p><b>일</b>C++ 로 튜링 기계 시뮬레이터 작성</p><p class="goal"><b>목표</b>튜링 기계가 '알고리즘' 의 정의인 이유를 설명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n14"> nand2tetris</label><h4>프로젝트 8 끝: 함수 호출</h4><p><b>토</b>call 과 부트스트랩 코드</p><p><b>일</b>FibonacciElement, StaticsTest 통과</p><p class="goal"><b>목표</b>재귀 함수가 스택 위에서 도는 과정을 그릴 수 있다</p></div></div></section>
-<h3 id="w15">15–21주 · 풀 수 없는 문제 / Jack 과 컴파일러</h3>
-<section class="wk" data-sat="2027-04-10"><header><b>15주</b> <span>2027.4.10–11</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t15"> 계산 이론</label><h4>결정 가능한 언어</h4><p><b>토</b>강의 <strong>L7</strong> · Sipser <strong>4.1</strong></p><p><b>일</b>A_DFA, E_DFA, EQ_DFA 가 결정 가능한 이유를 한 문단씩</p></div><div class="sub n"><label><input type="checkbox" id="n15"> nand2tetris</label><h4>프로젝트 9: Jack 언어</h4><p><b>토</b>책 <strong>9장</strong>. Jack 문법, 예제 읽기</p><p><b>일</b>작은 게임이나 그림 프로그램 하나 작성</p></div></div></section>
-<section class="wk" data-sat="2027-04-17"><header><b>16주</b> <span>2027.4.17–18</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t16"> 계산 이론</label><h4>대각선 논법</h4><p><b>토</b>Sipser <strong>4.2</strong> 앞부분. 가산과 비가산</p><p><b>일</b>ℝ 이 비가산이라는 증명을 노트 없이 쓰기</p></div><div class="sub n"><label><input type="checkbox" id="n16"> nand2tetris</label><h4>프로젝트 10: 토크나이저</h4><p><b>토</b>책 <strong>10장</strong>. 토큰 다섯 종류</p><p><b>일</b>JackTokenizer 완성, XML 비교</p></div></div></section>
-<section class="wk" data-sat="2027-04-24"><header><b>17주</b> <span>2027.4.24–25</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t17"> 계산 이론</label><h4>정지 문제</h4><p><b>토</b>강의 <strong>L8</strong> · Sipser <strong>4.2</strong> 뒷부분</p><p><b>일</b>A_TM 이 결정 불가능하다는 증명을 노트 없이 쓰기</p><p class="goal"><b>목표</b>컴퓨터가 풀 수 없는 문제가 있음을 증명할 수 있다</p></div><div class="sub n"><label><input type="checkbox" id="n17"> nand2tetris</label><h4>프로젝트 10: 파서</h4><p><b>토</b>class, subroutine, 문장 (let, if, while, do, return)</p><p><b>일</b>식을 뺀 ExpressionLessSquare 통과</p></div></div></section>
-<section class="wk" data-sat="2027-05-01"><header><b>18주</b> <span>2027.5.1–2</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t18"> 계산 이론</label><h4>환원</h4><p><b>토</b>강의 <strong>L9</strong> · Sipser <strong>5.1</strong> 앞부분, <strong>5.3</strong></p><p><b>일</b>HALT_TM, E_TM 의 결정 불가능성을 환원으로 증명</p></div><div class="sub n"><label><input type="checkbox" id="n18"> nand2tetris</label><h4>프로젝트 10 끝: 식</h4><p><b>토</b>term 과 expression. 한 토큰 미리 보기</p><p><b>일</b>Square, ArrayTest 통과</p><p class="goal"><b>목표</b>프로그램 글자가 트리로 바뀐다</p></div></div></section>
-<section class="wk" data-sat="2027-05-08"><header><b>19주</b> <span>2027.5.8–9</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t19"> 계산 이론</label><h4>계산 이력, PCP</h4><p><b>토</b>강의 <strong>L10</strong> · Sipser <strong>5.1</strong> 뒷부분, <strong>5.2</strong></p><p><b>일</b>작은 PCP 문제 2개 풀기, 계산 이력 방법을 자기 말로 정리</p></div><div class="sub n"><label><input type="checkbox" id="n19"> nand2tetris</label><h4>프로젝트 11: 심볼 테이블</h4><p><b>토</b>책 <strong>11장</strong>. static, field, arg, var</p><p><b>일</b>SymbolTable, VMWriter. Seven 통과</p></div></div></section>
-<section class="wk" data-sat="2027-05-15"><header><b>20주</b> <span>2027.5.15–16</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t20"> 계산 이론</label><h4>3–5장 정리</h4><p><b>토</b>노트 다시 보기. '인식 가능' 과 '결정 가능' 의 차이</p><p><b>일</b>환원 문제 3개. 환원 방향을 틀리지 않는 연습</p></div><div class="sub n"><label><input type="checkbox" id="n20"> nand2tetris</label><h4>프로젝트 11: 코드 생성</h4><p><b>토</b>식과 문장을 VM 코드로</p><p><b>일</b>ConvertToBin 통과</p></div></div></section>
-<section class="wk" data-sat="2027-05-22"><header><b>21주</b> <span>2027.5.22–23</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t21"> 계산 이론</label><h4>재귀 정리</h4><p><b>토</b>강의 <strong>L11</strong> 앞부분 · Sipser <strong>6.1</strong></p><p><b>일</b>C++ 로 quine (자기 자신을 출력하는 프로그램) 작성</p></div><div class="sub n"><label><input type="checkbox" id="n21"> nand2tetris</label><h4>프로젝트 11 끝: 객체와 배열</h4><p><b>토</b>생성자, 메서드, this. 배열과 that</p><p><b>일</b>Square, Average, Pong, ComplexArrays 통과</p><p class="goal"><b>목표</b>내 컴파일러로 Pong 을 컴파일한다</p></div></div></section>
-<h3 id="w22">22–26주 · 논리와 정보 / 운영체제</h3>
-<section class="wk" data-sat="2027-05-29"><header><b>22주</b> <span>2027.5.29–30</span></header><div class="pair"><div class="sub t rest"><label><input type="checkbox" id="t22"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div><div class="sub n rest"><label><input type="checkbox" id="n22"> nand2tetris</label><h4>여유 주간</h4><p>밀린 프로젝트 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
-<section class="wk" data-sat="2027-06-05"><header><b>23주</b> <span>2027.6.5–6</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t23"> 계산 이론</label><h4>논리 이론의 결정 가능성</h4><p><b>토</b>강의 <strong>L11</strong> 뒷부분 · Sipser <strong>6.2</strong></p><p><b>일</b>Th(ℕ,+) 와 Th(ℕ,+,×) 의 차이 정리. Gödel 과의 연결</p></div><div class="sub n"><label><input type="checkbox" id="n23"> nand2tetris</label><h4>프로젝트 12: Math, Memory</h4><p><b>토</b>책 <strong>12장</strong>. 곱셈, 나눗셈, 제곱근</p><p><b>일</b>Memory: 힙과 빈 블록 목록 (alloc, deAlloc)</p></div></div></section>
-<section class="wk" data-sat="2027-06-12"><header><b>24주</b> <span>2027.6.12–13</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t24"> 계산 이론</label><h4>튜링 환원</h4><p><b>토</b>Sipser <strong>6.3</strong></p><p><b>일</b>사상 환원과 튜링 환원의 차이를 예로 보이기</p></div><div class="sub n"><label><input type="checkbox" id="n24"> nand2tetris</label><h4>프로젝트 12: Screen, Output</h4><p><b>토</b>픽셀, 직선, 원 그리기</p><p><b>일</b>Output: 글꼴과 커서</p></div></div></section>
-<section class="wk" data-sat="2027-06-19"><header><b>25주</b> <span>2027.6.19–20</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t25"> 계산 이론</label><h4>정보의 정의</h4><p><b>토</b>Sipser <strong>6.4</strong>. 최소 기술 길이 (Kolmogorov 복잡도)</p><p><b>일</b>압축할 수 없는 문자열이 반드시 있음을 증명</p></div><div class="sub n"><label><input type="checkbox" id="n25"> nand2tetris</label><h4>프로젝트 12 끝: String, Array, Keyboard, Sys</h4><p><b>토</b>String 과 Array</p><p><b>일</b>Keyboard, Sys. 모듈별 테스트 통과</p></div></div></section>
-<section class="wk" data-sat="2027-06-26"><header><b>26주</b> <span>2027.6.26–27</span></header><div class="pair"><div class="sub t"><label><input type="checkbox" id="t26"> 계산 이론</label><h4>1·2부 총정리</h4><p><b>토</b>1–6장을 한 장짜리 지도로 그리기</p><p><b>일</b>증명 3개를 백지에 쓰기: 펌핑, 정지 문제, 환원</p><p class="goal"><b>목표</b>계산 가능성 (1·2부) 완료</p></div><div class="sub n"><label><input type="checkbox" id="n26"> nand2tetris</label><h4>전체 연결 + 회고</h4><p><b>토</b>내 컴파일러와 내 OS 로 Pong 실행</p><p><b>일</b>책 <strong>13장</strong> 읽기. 배운 층을 한 장으로 그리기</p><p class="goal"><b>목표</b>nand2tetris 완료</p></div></div></section>
-<h3 id="w27">27–32주 · P, NP, NP-완전성</h3>
-<section class="wk" data-sat="2027-07-03"><header><b>27주</b> <span>2027.7.3–4</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t27"> 계산 이론</label><h4>시간 복잡도</h4><p><b>토</b>강의 <strong>L12</strong> · Sipser <strong>7.1</strong></p><p><b>일</b>big-O 연습, 단일 테이프로 바꿀 때 시간이 얼마나 느는지 계산</p></div></div></section>
-<section class="wk" data-sat="2027-07-10"><header><b>28주</b> <span>2027.7.10–11</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t28"> 계산 이론</label><h4>P 와 NP</h4><p><b>토</b>강의 <strong>L14</strong> · Sipser <strong>7.2–7.3</strong></p><p><b>일</b>문제 3개가 NP 에 속함을 검증자로 보이기</p></div></div></section>
-<section class="wk" data-sat="2027-07-17"><header><b>29주</b> <span>2027.7.17–18</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t29"> 계산 이론</label><h4>NP-완전성</h4><p><b>토</b>강의 <strong>L15</strong> · Sipser <strong>7.4</strong> 앞부분</p><p><b>일</b>3SAT ≤ₚ CLIQUE 환원을 노트 없이 쓰기</p></div></div></section>
-<section class="wk" data-sat="2027-07-24"><header><b>30주</b> <span>2027.7.24–25</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t30"> 계산 이론</label><h4>Cook–Levin 정리</h4><p><b>토</b>강의 <strong>L16</strong> · Sipser <strong>7.4</strong> 뒷부분</p><p><b>일</b>tableau 의 네 부분 (φ_cell, φ_start, φ_move, φ_accept) 설명</p><p class="goal"><b>목표</b>SAT 가 NP-완전인 이유를 설명할 수 있다</p></div></div></section>
-<section class="wk" data-sat="2027-07-31"><header><b>31주</b> <span>2027.7.31–8.1</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t31"> 계산 이론</label><h4>NP-완전 문제 모음</h4><p><b>토</b>Sipser <strong>7.5</strong>. VERTEX-COVER, HAMPATH, SUBSET-SUM</p><p><b>일</b>환원 1개를 처음부터 직접 설계</p></div></div></section>
-<section class="wk" data-sat="2027-08-07"><header><b>32주</b> <span>2027.8.7–8</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t32"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
-<h3 id="w33">33–42주 · 공간, 계층, 회로</h3>
-<section class="wk" data-sat="2027-08-14"><header><b>33주</b> <span>2027.8.14–15</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t33"> 계산 이론</label><h4>공간 복잡도, Savitch 정리</h4><p><b>토</b>강의 <strong>L17</strong> · Sipser <strong>8.1–8.2</strong></p><p><b>일</b>Savitch 정리 증명의 재귀 구조 그리기</p></div></div></section>
-<section class="wk" data-sat="2027-08-21"><header><b>34주</b> <span>2027.8.21–22</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t34"> 계산 이론</label><h4>PSPACE-완전성</h4><p><b>토</b>강의 <strong>L18</strong> · Sipser <strong>8.3</strong> 앞부분</p><p><b>일</b>TQBF 가 PSPACE-완전인 이유 요약</p></div></div></section>
-<section class="wk" data-sat="2027-08-28"><header><b>35주</b> <span>2027.8.28–29</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t35"> 계산 이론</label><h4>게임과 PSPACE</h4><p><b>토</b>강의 <strong>L19</strong> · Sipser <strong>8.3</strong> 뒷부분</p><p><b>일</b>일반화 지리 게임을 작은 그래프에서 풀어 보기</p></div></div></section>
-<section class="wk" data-sat="2027-09-04"><header><b>36주</b> <span>2027.9.4–5</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t36"> 계산 이론</label><h4>L 과 NL</h4><p><b>토</b>강의 <strong>L20</strong> 앞부분 · Sipser <strong>8.4–8.5</strong></p><p><b>일</b>PATH 가 NL-완전인 이유 설명</p></div></div></section>
-<section class="wk" data-sat="2027-09-11"><header><b>37주</b> <span>2027.9.11–12</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t37"> 계산 이론</label><h4>NL = coNL</h4><p><b>토</b>강의 <strong>L20</strong> 뒷부분 · Sipser <strong>8.6</strong></p><p><b>일</b>증명의 '세기' 아이디어를 예로 설명</p><p class="goal"><b>목표</b>L ⊆ NL ⊆ P ⊆ NP ⊆ PSPACE 를 근거와 함께 그릴 수 있다</p></div></div></section>
-<section class="wk" data-sat="2027-09-18"><header><b>38주</b> <span>2027.9.18–19</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t38"> 계산 이론</label><h4>여유 주간</h4><p>추석 연휴 직후 (9.14–16). 밀린 것이 없으면 쉰다.</p></div></div></section>
-<section class="wk" data-sat="2027-09-25"><header><b>39주</b> <span>2027.9.25–26</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t39"> 계산 이론</label><h4>계층 정리</h4><p><b>토</b>강의 <strong>L21</strong> · Sipser <strong>9.1</strong></p><p><b>일</b>계층 정리 증명 속의 대각선 논법 찾기</p></div></div></section>
-<section class="wk" data-sat="2027-10-02"><header><b>40주</b> <span>2027.10.2–3</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t40"> 계산 이론</label><h4>상대화 (오라클)</h4><p><b>토</b>강의 <strong>L22</strong> · Sipser <strong>9.2</strong></p><p><b>일</b>대각선 논법만으로 P vs NP 를 풀 수 없는 이유 정리</p></div></div></section>
-<section class="wk" data-sat="2027-10-09"><header><b>41주</b> <span>2027.10.9–10</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t41"> 계산 이론</label><h4>회로 복잡도</h4><p><b>토</b>Sipser <strong>9.3</strong></p><p><b>일</b>작은 함수의 최소 회로 찾기. nand2tetris 1–2 와 비교</p></div></div></section>
-<section class="wk" data-sat="2027-10-16"><header><b>42주</b> <span>2027.10.16–17</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t42"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
-<h3 id="w43">43–52주 · 고급 주제와 정리</h3>
-<section class="wk" data-sat="2027-10-23"><header><b>43주</b> <span>2027.10.23–24</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t43"> 계산 이론</label><h4>근사 알고리즘</h4><p><b>토</b>Sipser <strong>10.1</strong></p><p><b>일</b>VERTEX-COVER 2-근사 알고리즘 증명 + C++ 구현</p></div></div></section>
-<section class="wk" data-sat="2027-10-30"><header><b>44주</b> <span>2027.10.30–31</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t44"> 계산 이론</label><h4>확률적 계산, BPP</h4><p><b>토</b>강의 <strong>L23</strong> · Sipser <strong>10.2</strong> 앞부분</p><p><b>일</b>오류 확률이 반복으로 줄어드는 것을 계산</p></div></div></section>
-<section class="wk" data-sat="2027-11-06"><header><b>45주</b> <span>2027.11.6–7</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t45"> 계산 이론</label><h4>분기 프로그램</h4><p><b>토</b>강의 <strong>L24</strong> · Sipser <strong>10.2</strong> 뒷부분</p><p><b>일</b>EQ_ROBP 알고리즘을 작은 예로 따라가기</p></div></div></section>
-<section class="wk" data-sat="2027-11-13"><header><b>46주</b> <span>2027.11.13–14</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t46"> 계산 이론</label><h4>대화형 증명</h4><p><b>토</b>강의 <strong>L25</strong> · Sipser <strong>10.4</strong> 앞부분</p><p><b>일</b>그래프 비동형 프로토콜을 두 사람 역할로 써 보기</p></div></div></section>
-<section class="wk" data-sat="2027-11-20"><header><b>47주</b> <span>2027.11.20–21</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t47"> 계산 이론</label><h4>IP = PSPACE 쪽으로</h4><p><b>토</b>강의 <strong>L26</strong> · Sipser <strong>10.4</strong> 뒷부분</p><p><b>일</b>#SAT 프로토콜의 한 단계를 숫자로 따라가기</p></div></div></section>
-<section class="wk" data-sat="2027-11-27"><header><b>48주</b> <span>2027.11.27–28</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t48"> 계산 이론</label><h4>교대 계산</h4><p><b>토</b>Sipser <strong>10.3</strong></p><p><b>일</b>교대 TM 의 시간과 공간이 P, PSPACE 와 어떻게 만나는지 정리</p></div></div></section>
-<section class="wk" data-sat="2027-12-04"><header><b>49주</b> <span>2027.12.4–5</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t49"> 계산 이론</label><h4>병렬 계산, 암호</h4><p><b>토</b>Sipser <strong>10.5–10.6</strong> (훑어보기)</p><p><b>일</b>공개키 암호가 P ≠ NP 를 필요로 하는 이유 한 문단</p></div></div></section>
-<section class="wk" data-sat="2027-12-11"><header><b>50주</b> <span>2027.12.11–12</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t50"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
-<section class="wk" data-sat="2027-12-18"><header><b>51주</b> <span>2027.12.18–19</span></header><div class="pair one"><div class="sub t rest"><label><input type="checkbox" id="t51"> 계산 이론</label><h4>여유 주간</h4><p>밀린 주차 따라잡기. 밀린 것이 없으면 쉰다.</p></div></div></section>
-<section class="wk" data-sat="2027-12-25"><header><b>52주</b> <span>2027.12.25–26</span></header><div class="pair one"><div class="sub t"><label><input type="checkbox" id="t52"> 계산 이론</label><h4>1년 정리</h4><p><b>토</b>1주차 노트와 지금 노트 비교</p><p><b>일</b>전체 지도 한 장과 회고 쓰기</p><p class="goal"><b>목표</b>Introduction to the Theory of Computation 완료</p></div></div></section>
+<h3 id="ph-t1">Weeks 1–7 · Regular languages</h3>
+<section class="wk" id="week-t1"><header><label><input type="checkbox" id="t1"> Week 1</label><span id="p-t1">2–3 Jan 2027</span><label class="fin">Finished <input type="date" id="d-t1"></label></header><div class="in"><div><h4>Sets, functions and graphs</h4><p><b>Sat</b>Sipser <strong>0.1–0.2</strong>. Learn the terms and notation</p><p><b>Sun</b>3–4 exercises from chapter 0</p></div><textarea id="note-t1" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 1"></textarea></div></section>
+<section class="wk" id="week-t2"><header><label><input type="checkbox" id="t2"> Week 2</label><span id="p-t2">9–10 Jan 2027</span><label class="fin">Finished <input type="date" id="d-t2"></label></header><div class="in"><div><h4>Proof techniques</h4><p><b>Sat</b>Sipser <strong>0.3–0.4</strong>. Proof by construction, contradiction and induction</p><p><b>Sun</b>Write 2 induction proofs and 2 proofs by contradiction (e.g. √2 is irrational)</p></div><textarea id="note-t2" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 2"></textarea></div></section>
+<section class="wk" id="week-t3"><header><label><input type="checkbox" id="t3"> Week 3</label><span id="p-t3">16–17 Jan 2027</span><label class="fin">Finished <input type="date" id="d-t3"></label></header><div class="in"><div><h4>Finite automata (DFA)</h4><p><b>Sat</b>Lecture <strong>L1</strong> · Sipser <strong>1.1</strong></p><p><b>Sun</b>Draw 4 DFA state diagrams, e.g. strings with an even number of <code>1</code>s</p></div><textarea id="note-t3" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 3"></textarea></div></section>
+<section class="wk" id="week-t4"><header><label><input type="checkbox" id="t4"> Week 4</label><span id="p-t4">23–24 Jan 2027</span><label class="fin">Finished <input type="date" id="d-t4"></label></header><div class="in"><div><h4>Nondeterminism (NFA) and regular expressions</h4><p><b>Sat</b>Lecture <strong>L2</strong> · Sipser <strong>1.2–1.3</strong></p><p><b>Sun</b>One NFA → DFA subset construction, one regular expression → NFA</p></div><textarea id="note-t4" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 4"></textarea></div></section>
+<section class="wk" id="week-t5"><header><label><input type="checkbox" id="t5"> Week 5</label><span id="p-t5">30–31 Jan 2027</span><label class="fin">Finished <input type="date" id="d-t5"></label></header><div class="in"><div><h4>The pumping lemma</h4><p><b>Sat</b>Lecture <strong>L3</strong>, first part · Sipser rest of <strong>1.3</strong>, <strong>1.4</strong></p><p><b>Sun</b>Prove {0ⁿ1ⁿ} is not regular, then 2 similar problems</p></div><textarea id="note-t5" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 5"></textarea></div></section>
+<section class="wk rest" id="week-t6"><header><label><input type="checkbox" id="t6"> Week 6</label><span id="p-t6">6–7 Feb 2027</span><label class="fin">Finished <input type="date" id="d-t6"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t6" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 6"></textarea></div></section>
+<section class="wk" id="week-t7"><header><label><input type="checkbox" id="t7"> Week 7</label><span id="p-t7">13–14 Feb 2027</span><label class="fin">Finished <input type="date" id="d-t7"></label></header><div class="in"><div><h4>Chapter 1 review + coding</h4><p><b>Sat</b>Tidy your chapter 1 notes and redo the problems you missed</p><p><b>Sun</b>Write a DFA/NFA simulator in C++</p><p class="goal"><b>Goal</b>I can decide whether a language is regular, and prove it</p></div><textarea id="note-t7" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 7"></textarea></div></section>
+<h3 id="ph-t8">Weeks 8–14 · Grammars and Turing machines</h3>
+<section class="wk" id="week-t8"><header><label><input type="checkbox" id="t8"> Week 8</label><span id="p-t8">20–21 Feb 2027</span><label class="fin">Finished <input type="date" id="d-t8"></label></header><div class="in"><div><h4>Context-free grammars (CFG)</h4><p><b>Sat</b>Lecture <strong>L3</strong>, last part · Sipser <strong>2.1</strong></p><p><b>Sun</b>Write a grammar for arithmetic. Draw the parse tree of <code>1+2*3</code></p></div><textarea id="note-t8" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 8"></textarea></div></section>
+<section class="wk" id="week-t9"><header><label><input type="checkbox" id="t9"> Week 9</label><span id="p-t9">27–28 Feb 2027</span><label class="fin">Finished <input type="date" id="d-t9"></label></header><div class="in"><div><h4>Pushdown automata (PDA)</h4><p><b>Sat</b>Lecture <strong>L4</strong> · Sipser <strong>2.2</strong></p><p><b>Sun</b>Draw a PDA for {0ⁿ1ⁿ}, convert one CFG to a PDA</p></div><textarea id="note-t9" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 9"></textarea></div></section>
+<section class="wk" id="week-t10"><header><label><input type="checkbox" id="t10"> Week 10</label><span id="p-t10">6–7 Mar 2027</span><label class="fin">Finished <input type="date" id="d-t10"></label></header><div class="in"><div><h4>Pumping lemma for context-free languages</h4><p><b>Sat</b>Lecture <strong>L5</strong>, first part · Sipser <strong>2.3</strong></p><p><b>Sun</b>Prove {aⁿbⁿcⁿ} is not context-free</p></div><textarea id="note-t10" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 10"></textarea></div></section>
+<section class="wk" id="week-t11"><header><label><input type="checkbox" id="t11"> Week 11</label><span id="p-t11">13–14 Mar 2027</span><label class="fin">Finished <input type="date" id="d-t11"></label></header><div class="in"><div><h4>Deterministic context-free languages</h4><p><b>Sat</b>Sipser <strong>2.4</strong>: definitions and examples (skim the proofs)</p><p><b>Sun</b>3 problems from chapter 2. One paragraph: why should a parser be deterministic?</p></div><textarea id="note-t11" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 11"></textarea></div></section>
+<section class="wk" id="week-t12"><header><label><input type="checkbox" id="t12"> Week 12</label><span id="p-t12">20–21 Mar 2027</span><label class="fin">Finished <input type="date" id="d-t12"></label></header><div class="in"><div><h4>Turing machines</h4><p><b>Sat</b>Lecture <strong>L5</strong>, last part · Sipser <strong>3.1</strong></p><p><b>Sun</b>Describe a TM that decides {0ⁿ1ⁿ2ⁿ} and draw its state diagram</p></div><textarea id="note-t12" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 12"></textarea></div></section>
+<section class="wk" id="week-t13"><header><label><input type="checkbox" id="t13"> Week 13</label><span id="p-t13">27–28 Mar 2027</span><label class="fin">Finished <input type="date" id="d-t13"></label></header><div class="in"><div><h4>Variants of Turing machines</h4><p><b>Sat</b>Lecture <strong>L6</strong> · Sipser <strong>3.2</strong></p><p><b>Sun</b>Write out how one tape simulates several tapes</p></div><textarea id="note-t13" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 13"></textarea></div></section>
+<section class="wk" id="week-t14"><header><label><input type="checkbox" id="t14"> Week 14</label><span id="p-t14">3–4 Apr 2027</span><label class="fin">Finished <input type="date" id="d-t14"></label></header><div class="in"><div><h4>The Church–Turing thesis + coding</h4><p><b>Sat</b>Sipser <strong>3.3</strong>. What an algorithm is, Hilbert's tenth problem</p><p><b>Sun</b>Write a Turing machine simulator in C++</p><p class="goal"><b>Goal</b>I can explain why the Turing machine defines “algorithm”</p></div><textarea id="note-t14" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 14"></textarea></div></section>
+<h3 id="ph-t15">Weeks 15–21 · Unsolvable problems</h3>
+<section class="wk" id="week-t15"><header><label><input type="checkbox" id="t15"> Week 15</label><span id="p-t15">10–11 Apr 2027</span><label class="fin">Finished <input type="date" id="d-t15"></label></header><div class="in"><div><h4>Decidable languages</h4><p><b>Sat</b>Lecture <strong>L7</strong> · Sipser <strong>4.1</strong></p><p><b>Sun</b>One paragraph each: why A_DFA, E_DFA and EQ_DFA are decidable</p></div><textarea id="note-t15" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 15"></textarea></div></section>
+<section class="wk" id="week-t16"><header><label><input type="checkbox" id="t16"> Week 16</label><span id="p-t16">17–18 Apr 2027</span><label class="fin">Finished <input type="date" id="d-t16"></label></header><div class="in"><div><h4>Diagonalization</h4><p><b>Sat</b>Sipser <strong>4.2</strong>, first part. Countable and uncountable sets</p><p><b>Sun</b>Prove ℝ is uncountable without notes</p></div><textarea id="note-t16" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 16"></textarea></div></section>
+<section class="wk" id="week-t17"><header><label><input type="checkbox" id="t17"> Week 17</label><span id="p-t17">24–25 Apr 2027</span><label class="fin">Finished <input type="date" id="d-t17"></label></header><div class="in"><div><h4>The halting problem</h4><p><b>Sat</b>Lecture <strong>L8</strong> · Sipser rest of <strong>4.2</strong></p><p><b>Sun</b>Prove A_TM is undecidable without notes</p><p class="goal"><b>Goal</b>I can prove that some problems cannot be solved by any computer</p></div><textarea id="note-t17" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 17"></textarea></div></section>
+<section class="wk" id="week-t18"><header><label><input type="checkbox" id="t18"> Week 18</label><span id="p-t18">1–2 May 2027</span><label class="fin">Finished <input type="date" id="d-t18"></label></header><div class="in"><div><h4>Reducibility</h4><p><b>Sat</b>Lecture <strong>L9</strong> · Sipser <strong>5.1</strong>, first part, and <strong>5.3</strong></p><p><b>Sun</b>Prove HALT_TM and E_TM undecidable by reduction</p></div><textarea id="note-t18" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 18"></textarea></div></section>
+<section class="wk" id="week-t19"><header><label><input type="checkbox" id="t19"> Week 19</label><span id="p-t19">8–9 May 2027</span><label class="fin">Finished <input type="date" id="d-t19"></label></header><div class="in"><div><h4>Computation histories and PCP</h4><p><b>Sat</b>Lecture <strong>L10</strong> · Sipser rest of <strong>5.1</strong>, <strong>5.2</strong></p><p><b>Sun</b>Solve 2 small PCP puzzles, explain computation histories in your own words</p></div><textarea id="note-t19" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 19"></textarea></div></section>
+<section class="wk" id="week-t20"><header><label><input type="checkbox" id="t20"> Week 20</label><span id="p-t20">15–16 May 2027</span><label class="fin">Finished <input type="date" id="d-t20"></label></header><div class="in"><div><h4>Review of chapters 3–5</h4><p><b>Sat</b>Reread your notes: recognizable versus decidable</p><p><b>Sun</b>3 reduction problems. Practise getting the direction right</p></div><textarea id="note-t20" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 20"></textarea></div></section>
+<section class="wk" id="week-t21"><header><label><input type="checkbox" id="t21"> Week 21</label><span id="p-t21">22–23 May 2027</span><label class="fin">Finished <input type="date" id="d-t21"></label></header><div class="in"><div><h4>The recursion theorem</h4><p><b>Sat</b>Lecture <strong>L11</strong>, first part · Sipser <strong>6.1</strong></p><p><b>Sun</b>Write a quine in C++ (a program that prints itself)</p></div><textarea id="note-t21" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 21"></textarea></div></section>
+<h3 id="ph-t22">Weeks 22–26 · Logic and information</h3>
+<section class="wk rest" id="week-t22"><header><label><input type="checkbox" id="t22"> Week 22</label><span id="p-t22">29–30 May 2027</span><label class="fin">Finished <input type="date" id="d-t22"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t22" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 22"></textarea></div></section>
+<section class="wk" id="week-t23"><header><label><input type="checkbox" id="t23"> Week 23</label><span id="p-t23">5–6 Jun 2027</span><label class="fin">Finished <input type="date" id="d-t23"></label></header><div class="in"><div><h4>Decidability of logical theories</h4><p><b>Sat</b>Lecture <strong>L11</strong>, last part · Sipser <strong>6.2</strong></p><p><b>Sun</b>Compare Th(ℕ,+) with Th(ℕ,+,×), and link it to Gödel</p></div><textarea id="note-t23" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 23"></textarea></div></section>
+<section class="wk" id="week-t24"><header><label><input type="checkbox" id="t24"> Week 24</label><span id="p-t24">12–13 Jun 2027</span><label class="fin">Finished <input type="date" id="d-t24"></label></header><div class="in"><div><h4>Turing reducibility</h4><p><b>Sat</b>Sipser <strong>6.3</strong></p><p><b>Sun</b>Show with an example how mapping and Turing reductions differ</p></div><textarea id="note-t24" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 24"></textarea></div></section>
+<section class="wk" id="week-t25"><header><label><input type="checkbox" id="t25"> Week 25</label><span id="p-t25">19–20 Jun 2027</span><label class="fin">Finished <input type="date" id="d-t25"></label></header><div class="in"><div><h4>A definition of information</h4><p><b>Sat</b>Sipser <strong>6.4</strong>. Minimal descriptions (Kolmogorov complexity)</p><p><b>Sun</b>Prove that incompressible strings must exist</p></div><textarea id="note-t25" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 25"></textarea></div></section>
+<section class="wk" id="week-t26"><header><label><input type="checkbox" id="t26"> Week 26</label><span id="p-t26">26–27 Jun 2027</span><label class="fin">Finished <input type="date" id="d-t26"></label></header><div class="in"><div><h4>Review of parts 1 and 2</h4><p><b>Sat</b>Draw chapters 1–6 as a one-page map</p><p><b>Sun</b>Write 3 proofs on blank paper: pumping, halting, a reduction</p><p class="goal"><b>Goal</b>Computability (parts 1 and 2) finished</p></div><textarea id="note-t26" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 26"></textarea></div></section>
+<h3 id="ph-t27">Weeks 27–32 · P, NP and NP-completeness</h3>
+<section class="wk" id="week-t27"><header><label><input type="checkbox" id="t27"> Week 27</label><span id="p-t27">3–4 Jul 2027</span><label class="fin">Finished <input type="date" id="d-t27"></label></header><div class="in"><div><h4>Time complexity</h4><p><b>Sat</b>Lecture <strong>L12</strong> · Sipser <strong>7.1</strong></p><p><b>Sun</b>Big-O practice. How much slower is one tape than several?</p></div><textarea id="note-t27" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 27"></textarea></div></section>
+<section class="wk" id="week-t28"><header><label><input type="checkbox" id="t28"> Week 28</label><span id="p-t28">10–11 Jul 2027</span><label class="fin">Finished <input type="date" id="d-t28"></label></header><div class="in"><div><h4>P and NP</h4><p><b>Sat</b>Lecture <strong>L14</strong> · Sipser <strong>7.2–7.3</strong></p><p><b>Sun</b>Show 3 problems are in NP by giving a verifier</p></div><textarea id="note-t28" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 28"></textarea></div></section>
+<section class="wk" id="week-t29"><header><label><input type="checkbox" id="t29"> Week 29</label><span id="p-t29">17–18 Jul 2027</span><label class="fin">Finished <input type="date" id="d-t29"></label></header><div class="in"><div><h4>NP-completeness</h4><p><b>Sat</b>Lecture <strong>L15</strong> · Sipser <strong>7.4</strong>, first part</p><p><b>Sun</b>Write the reduction 3SAT ≤ₚ CLIQUE without notes</p></div><textarea id="note-t29" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 29"></textarea></div></section>
+<section class="wk" id="week-t30"><header><label><input type="checkbox" id="t30"> Week 30</label><span id="p-t30">24–25 Jul 2027</span><label class="fin">Finished <input type="date" id="d-t30"></label></header><div class="in"><div><h4>The Cook–Levin theorem</h4><p><b>Sat</b>Lecture <strong>L16</strong> · Sipser rest of <strong>7.4</strong></p><p><b>Sun</b>Explain the 4 parts of the tableau formula (φ_cell, φ_start, φ_move, φ_accept)</p><p class="goal"><b>Goal</b>I can explain why SAT is NP-complete</p></div><textarea id="note-t30" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 30"></textarea></div></section>
+<section class="wk" id="week-t31"><header><label><input type="checkbox" id="t31"> Week 31</label><span id="p-t31">31 Jul – 1 Aug 2027</span><label class="fin">Finished <input type="date" id="d-t31"></label></header><div class="in"><div><h4>More NP-complete problems</h4><p><b>Sat</b>Sipser <strong>7.5</strong>. VERTEX-COVER, HAMPATH, SUBSET-SUM</p><p><b>Sun</b>Design one reduction from scratch</p></div><textarea id="note-t31" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 31"></textarea></div></section>
+<section class="wk rest" id="week-t32"><header><label><input type="checkbox" id="t32"> Week 32</label><span id="p-t32">7–8 Aug 2027</span><label class="fin">Finished <input type="date" id="d-t32"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t32" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 32"></textarea></div></section>
+<h3 id="ph-t33">Weeks 33–42 · Space, hierarchies, circuits</h3>
+<section class="wk" id="week-t33"><header><label><input type="checkbox" id="t33"> Week 33</label><span id="p-t33">14–15 Aug 2027</span><label class="fin">Finished <input type="date" id="d-t33"></label></header><div class="in"><div><h4>Space complexity and Savitch's theorem</h4><p><b>Sat</b>Lecture <strong>L17</strong> · Sipser <strong>8.1–8.2</strong></p><p><b>Sun</b>Draw the recursion in the proof of Savitch's theorem</p></div><textarea id="note-t33" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 33"></textarea></div></section>
+<section class="wk" id="week-t34"><header><label><input type="checkbox" id="t34"> Week 34</label><span id="p-t34">21–22 Aug 2027</span><label class="fin">Finished <input type="date" id="d-t34"></label></header><div class="in"><div><h4>PSPACE-completeness</h4><p><b>Sat</b>Lecture <strong>L18</strong> · Sipser <strong>8.3</strong>, first part</p><p><b>Sun</b>Summarize why TQBF is PSPACE-complete</p></div><textarea id="note-t34" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 34"></textarea></div></section>
+<section class="wk" id="week-t35"><header><label><input type="checkbox" id="t35"> Week 35</label><span id="p-t35">28–29 Aug 2027</span><label class="fin">Finished <input type="date" id="d-t35"></label></header><div class="in"><div><h4>Games and PSPACE</h4><p><b>Sat</b>Lecture <strong>L19</strong> · Sipser rest of <strong>8.3</strong></p><p><b>Sun</b>Play generalized geography on a small graph</p></div><textarea id="note-t35" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 35"></textarea></div></section>
+<section class="wk" id="week-t36"><header><label><input type="checkbox" id="t36"> Week 36</label><span id="p-t36">4–5 Sep 2027</span><label class="fin">Finished <input type="date" id="d-t36"></label></header><div class="in"><div><h4>L and NL</h4><p><b>Sat</b>Lecture <strong>L20</strong>, first part · Sipser <strong>8.4–8.5</strong></p><p><b>Sun</b>Explain why PATH is NL-complete</p></div><textarea id="note-t36" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 36"></textarea></div></section>
+<section class="wk" id="week-t37"><header><label><input type="checkbox" id="t37"> Week 37</label><span id="p-t37">11–12 Sep 2027</span><label class="fin">Finished <input type="date" id="d-t37"></label></header><div class="in"><div><h4>NL = coNL</h4><p><b>Sat</b>Lecture <strong>L20</strong>, last part · Sipser <strong>8.6</strong></p><p><b>Sun</b>Explain the counting idea in the proof with an example</p><p class="goal"><b>Goal</b>I can draw L ⊆ NL ⊆ P ⊆ NP ⊆ PSPACE and justify each step</p></div><textarea id="note-t37" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 37"></textarea></div></section>
+<section class="wk rest" id="week-t38"><header><label><input type="checkbox" id="t38"> Week 38</label><span id="p-t38">18–19 Sep 2027</span><label class="fin">Finished <input type="date" id="d-t38"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t38" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 38"></textarea></div></section>
+<section class="wk" id="week-t39"><header><label><input type="checkbox" id="t39"> Week 39</label><span id="p-t39">25–26 Sep 2027</span><label class="fin">Finished <input type="date" id="d-t39"></label></header><div class="in"><div><h4>Hierarchy theorems</h4><p><b>Sat</b>Lecture <strong>L21</strong> · Sipser <strong>9.1</strong></p><p><b>Sun</b>Find the diagonal argument inside the proof</p></div><textarea id="note-t39" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 39"></textarea></div></section>
+<section class="wk" id="week-t40"><header><label><input type="checkbox" id="t40"> Week 40</label><span id="p-t40">2–3 Oct 2027</span><label class="fin">Finished <input type="date" id="d-t40"></label></header><div class="in"><div><h4>Relativization (oracles)</h4><p><b>Sat</b>Lecture <strong>L22</strong> · Sipser <strong>9.2</strong></p><p><b>Sun</b>Explain why diagonalization alone cannot settle P vs NP</p></div><textarea id="note-t40" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 40"></textarea></div></section>
+<section class="wk" id="week-t41"><header><label><input type="checkbox" id="t41"> Week 41</label><span id="p-t41">9–10 Oct 2027</span><label class="fin">Finished <input type="date" id="d-t41"></label></header><div class="in"><div><h4>Circuit complexity</h4><p><b>Sat</b>Sipser <strong>9.3</strong></p><p><b>Sun</b>Find the smallest circuit for a small function</p></div><textarea id="note-t41" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 41"></textarea></div></section>
+<section class="wk rest" id="week-t42"><header><label><input type="checkbox" id="t42"> Week 42</label><span id="p-t42">16–17 Oct 2027</span><label class="fin">Finished <input type="date" id="d-t42"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t42" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 42"></textarea></div></section>
+<h3 id="ph-t43">Weeks 43–52 · Advanced topics and review</h3>
+<section class="wk" id="week-t43"><header><label><input type="checkbox" id="t43"> Week 43</label><span id="p-t43">23–24 Oct 2027</span><label class="fin">Finished <input type="date" id="d-t43"></label></header><div class="in"><div><h4>Approximation algorithms</h4><p><b>Sat</b>Sipser <strong>10.1</strong></p><p><b>Sun</b>Prove the 2-approximation for VERTEX-COVER and write it in C++</p></div><textarea id="note-t43" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 43"></textarea></div></section>
+<section class="wk" id="week-t44"><header><label><input type="checkbox" id="t44"> Week 44</label><span id="p-t44">30–31 Oct 2027</span><label class="fin">Finished <input type="date" id="d-t44"></label></header><div class="in"><div><h4>Probabilistic computation, BPP</h4><p><b>Sat</b>Lecture <strong>L23</strong> · Sipser <strong>10.2</strong>, first part</p><p><b>Sun</b>Calculate how repetition lowers the error probability</p></div><textarea id="note-t44" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 44"></textarea></div></section>
+<section class="wk" id="week-t45"><header><label><input type="checkbox" id="t45"> Week 45</label><span id="p-t45">6–7 Nov 2027</span><label class="fin">Finished <input type="date" id="d-t45"></label></header><div class="in"><div><h4>Branching programs</h4><p><b>Sat</b>Lecture <strong>L24</strong> · Sipser rest of <strong>10.2</strong></p><p><b>Sun</b>Follow the EQ_ROBP algorithm on a small example</p></div><textarea id="note-t45" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 45"></textarea></div></section>
+<section class="wk" id="week-t46"><header><label><input type="checkbox" id="t46"> Week 46</label><span id="p-t46">13–14 Nov 2027</span><label class="fin">Finished <input type="date" id="d-t46"></label></header><div class="in"><div><h4>Interactive proofs</h4><p><b>Sat</b>Lecture <strong>L25</strong> · Sipser <strong>10.4</strong>, first part</p><p><b>Sun</b>Act out the graph non-isomorphism protocol as both players</p></div><textarea id="note-t46" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 46"></textarea></div></section>
+<section class="wk" id="week-t47"><header><label><input type="checkbox" id="t47"> Week 47</label><span id="p-t47">20–21 Nov 2027</span><label class="fin">Finished <input type="date" id="d-t47"></label></header><div class="in"><div><h4>Towards IP = PSPACE</h4><p><b>Sat</b>Lecture <strong>L26</strong> · Sipser rest of <strong>10.4</strong></p><p><b>Sun</b>Follow one round of the #SAT protocol with real numbers</p></div><textarea id="note-t47" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 47"></textarea></div></section>
+<section class="wk" id="week-t48"><header><label><input type="checkbox" id="t48"> Week 48</label><span id="p-t48">27–28 Nov 2027</span><label class="fin">Finished <input type="date" id="d-t48"></label></header><div class="in"><div><h4>Alternation</h4><p><b>Sat</b>Sipser <strong>10.3</strong></p><p><b>Sun</b>Summarize how alternating time and space relate to P and PSPACE</p></div><textarea id="note-t48" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 48"></textarea></div></section>
+<section class="wk" id="week-t49"><header><label><input type="checkbox" id="t49"> Week 49</label><span id="p-t49">4–5 Dec 2027</span><label class="fin">Finished <input type="date" id="d-t49"></label></header><div class="in"><div><h4>Parallel computation and cryptography</h4><p><b>Sat</b>Sipser <strong>10.5–10.6</strong> (skim)</p><p><b>Sun</b>One paragraph: why public-key cryptography needs P ≠ NP</p></div><textarea id="note-t49" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 49"></textarea></div></section>
+<section class="wk rest" id="week-t50"><header><label><input type="checkbox" id="t50"> Week 50</label><span id="p-t50">11–12 Dec 2027</span><label class="fin">Finished <input type="date" id="d-t50"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t50" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 50"></textarea></div></section>
+<section class="wk rest" id="week-t51"><header><label><input type="checkbox" id="t51"> Week 51</label><span id="p-t51">18–19 Dec 2027</span><label class="fin">Finished <input type="date" id="d-t51"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-t51" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 51"></textarea></div></section>
+<section class="wk" id="week-t52"><header><label><input type="checkbox" id="t52"> Week 52</label><span id="p-t52">25–26 Dec 2027</span><label class="fin">Finished <input type="date" id="d-t52"></label></header><div class="in"><div><h4>Year review</h4><p><b>Sat</b>Compare your week 1 notes with your notes now</p><p><b>Sun</b>Draw one map of the whole subject and write a short review</p><p class="goal"><b>Goal</b>Introduction to the Theory of Computation finished</p></div><textarea id="note-t52" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 52"></textarea></div></section>
 </div>
+<div id="plan-n" class="n" role="tabpanel" aria-labelledby="tab-n" hidden>
+<h2>nand2tetris</h2>
+<p>At most 6 months: 26 weeks of 4 hours (104 hours), including 2 catch-up weeks. <strong>Saturday, 2 hours:</strong> read the chapter and start the project. <strong>Sunday, 2 hours:</strong> finish it and pass the tests.</p>
+<div class="road"><a href="#ph-n1" style="flex-grow:5"><b>Gates, memory, machine language</b><span>Weeks 1–5</span></a><a href="#ph-n6" style="flex-grow:5"><b>The computer and the assembler</b><span>Weeks 6–10</span></a><a href="#ph-n11" style="flex-grow:5"><b>Virtual machine and Jack</b><span>Weeks 11–15</span></a><a href="#ph-n16" style="flex-grow:7"><b>The compiler</b><span>Weeks 16–22</span></a><a href="#ph-n23" style="flex-grow:4"><b>The operating system</b><span>Weeks 23–26</span></a></div>
+<label class="whole">My opinions on this subject<textarea id="note-n" rows="3" maxlength="5000" placeholder="What I think of the book, the projects, the hard parts…"></textarea></label>
+<ul>
+<li><strong>Book:</strong> Nisan &amp; Schocken, <em>The Elements of Computing Systems</em>, 2nd edition. Chapter and project numbers match</li>
+<li><strong>Online:</strong> <a href="https://www.nand2tetris.org/">official site</a>, <a href="https://www.nand2tetris.org/course">project materials</a> (free), <a href="https://nand2tetris.github.io/web-ide/">Web IDE</a> (runs in the browser)</li>
+<li><strong>Language:</strong> write the assembler, VM translator and compiler (projects 6–8, 10–11) in C++</li>
+<li><strong>If you fall behind,</strong> do not double up; use the next catch-up week. If you must cut, keep project 9 short and do only Math and Memory in project 12, using the supplied OS for the rest.</li>
+</ul>
+<h3 id="ph-n1">Weeks 1–5 · Gates, memory, machine language</h3>
+<section class="wk" id="week-n1"><header><label><input type="checkbox" id="n1"> Week 1</label><span id="p-n1">2–3 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n1"></label></header><div class="in"><div><h4>Setup + start project 1</h4><p><b>Sat</b>Book <strong>chapter 1</strong>. Open the Web IDE, learn HDL syntax</p><p><b>Sun</b>Not, And, Or, Xor, Mux, DMux</p></div><textarea id="note-n1" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 1"></textarea></div></section>
+<section class="wk" id="week-n2"><header><label><input type="checkbox" id="n2"> Week 2</label><span id="p-n2">9–10 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n2"></label></header><div class="in"><div><h4>Finish project 1: logic gates</h4><p><b>Sat</b>16-bit and multi-way gates</p><p><b>Sun</b>Mux4Way16, Mux8Way16, DMux8Way. Pass all tests</p><p class="goal"><b>Goal</b>All 15 basic gates built from NAND alone</p></div><textarea id="note-n2" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 2"></textarea></div></section>
+<section class="wk" id="week-n3"><header><label><input type="checkbox" id="n3"> Week 3</label><span id="p-n3">16–17 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n3"></label></header><div class="in"><div><h4>Project 2: adders and the ALU</h4><p><b>Sat</b>Book <strong>chapter 2</strong>. Two's complement, HalfAdder, FullAdder</p><p><b>Sun</b>Add16, Inc16, ALU</p></div><textarea id="note-n3" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 3"></textarea></div></section>
+<section class="wk" id="week-n4"><header><label><input type="checkbox" id="n4"> Week 4</label><span id="p-n4">23–24 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n4"></label></header><div class="in"><div><h4>Project 3: memory</h4><p><b>Sat</b>Book <strong>chapter 3</strong>. The clock, DFF, registers</p><p><b>Sun</b>Bit, Register, RAM8 … RAM16K, PC</p></div><textarea id="note-n4" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 4"></textarea></div></section>
+<section class="wk" id="week-n5"><header><label><input type="checkbox" id="n5"> Week 5</label><span id="p-n5">30–31 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n5"></label></header><div class="in"><div><h4>Project 4: machine language</h4><p><b>Sat</b>Book <strong>chapter 4</strong>. A- and C-instructions</p><p><b>Sun</b>Write Mult and Fill in Hack assembly</p></div><textarea id="note-n5" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 5"></textarea></div></section>
+<h3 id="ph-n6">Weeks 6–10 · The computer and the assembler</h3>
+<section class="wk rest" id="week-n6"><header><label><input type="checkbox" id="n6"> Week 6</label><span id="p-n6">6–7 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n6"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-n6" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 6"></textarea></div></section>
+<section class="wk" id="week-n7"><header><label><input type="checkbox" id="n7"> Week 7</label><span id="p-n7">13–14 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n7"></label></header><div class="in"><div><h4>Project 5: Memory and CPU</h4><p><b>Sat</b>Book <strong>chapter 5</strong>. Build the Memory chip</p><p><b>Sun</b>Draw the CPU on paper first, then write it in HDL</p></div><textarea id="note-n7" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 7"></textarea></div></section>
+<section class="wk" id="week-n8"><header><label><input type="checkbox" id="n8"> Week 8</label><span id="p-n8">20–21 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n8"></label></header><div class="in"><div><h4>Finish project 5: the Computer</h4><p><b>Sat</b>Pass the CPU tests</p><p><b>Sun</b>Assemble the Computer chip. Run Add, Max and Rect</p><p class="goal"><b>Goal</b>A program runs on the computer I built</p></div><textarea id="note-n8" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 8"></textarea></div></section>
+<section class="wk" id="week-n9"><header><label><input type="checkbox" id="n9"> Week 9</label><span id="p-n9">27–28 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n9"></label></header><div class="in"><div><h4>Project 6: the assembler</h4><p><b>Sat</b>Book <strong>chapter 6</strong>. Parser and Code modules (C++)</p><p><b>Sun</b>Translate programs without symbols</p></div><textarea id="note-n9" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 9"></textarea></div></section>
+<section class="wk" id="week-n10"><header><label><input type="checkbox" id="n10"> Week 10</label><span id="p-n10">6–7 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n10"></label></header><div class="in"><div><h4>Finish project 6</h4><p><b>Sat</b>SymbolTable. Labels and variables (two passes)</p><p><b>Sun</b>Translate Pong.asm and compare the output</p><p class="goal"><b>Goal</b>Part I (hardware) finished</p></div><textarea id="note-n10" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 10"></textarea></div></section>
+<h3 id="ph-n11">Weeks 11–15 · Virtual machine and Jack</h3>
+<section class="wk" id="week-n11"><header><label><input type="checkbox" id="n11"> Week 11</label><span id="p-n11">13–14 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n11"></label></header><div class="in"><div><h4>Project 7: VM arithmetic</h4><p><b>Sat</b>Book <strong>chapter 7</strong>. The stack machine, push constant</p><p><b>Sun</b>add, sub, eq, gt, lt and the other commands</p></div><textarea id="note-n11" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 11"></textarea></div></section>
+<section class="wk" id="week-n12"><header><label><input type="checkbox" id="n12"> Week 12</label><span id="p-n12">20–21 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n12"></label></header><div class="in"><div><h4>Finish project 7: memory segments</h4><p><b>Sat</b>local, argument, this, that</p><p><b>Sun</b>pointer, temp, static. Pass all tests</p></div><textarea id="note-n12" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 12"></textarea></div></section>
+<section class="wk" id="week-n13"><header><label><input type="checkbox" id="n13"> Week 13</label><span id="p-n13">27–28 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n13"></label></header><div class="in"><div><h4>Project 8: branching and functions</h4><p><b>Sat</b>Book <strong>chapter 8</strong>. label, goto, if-goto</p><p><b>Sun</b>function and return. Draw the stack frame</p></div><textarea id="note-n13" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 13"></textarea></div></section>
+<section class="wk" id="week-n14"><header><label><input type="checkbox" id="n14"> Week 14</label><span id="p-n14">3–4 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n14"></label></header><div class="in"><div><h4>Finish project 8: function calls</h4><p><b>Sat</b>call and the bootstrap code</p><p><b>Sun</b>Pass FibonacciElement and StaticsTest</p><p class="goal"><b>Goal</b>I can draw how a recursive function runs on the stack</p></div><textarea id="note-n14" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 14"></textarea></div></section>
+<section class="wk" id="week-n15"><header><label><input type="checkbox" id="n15"> Week 15</label><span id="p-n15">10–11 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n15"></label></header><div class="in"><div><h4>Project 9: the Jack language</h4><p><b>Sat</b>Book <strong>chapter 9</strong>. Jack syntax, read the examples</p><p><b>Sun</b>Write one small game or drawing program</p></div><textarea id="note-n15" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 15"></textarea></div></section>
+<h3 id="ph-n16">Weeks 16–22 · The compiler</h3>
+<section class="wk" id="week-n16"><header><label><input type="checkbox" id="n16"> Week 16</label><span id="p-n16">17–18 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n16"></label></header><div class="in"><div><h4>Project 10: the tokenizer</h4><p><b>Sat</b>Book <strong>chapter 10</strong>. The five kinds of token</p><p><b>Sun</b>Finish JackTokenizer, compare the XML</p></div><textarea id="note-n16" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 16"></textarea></div></section>
+<section class="wk" id="week-n17"><header><label><input type="checkbox" id="n17"> Week 17</label><span id="p-n17">24–25 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n17"></label></header><div class="in"><div><h4>Project 10: the parser</h4><p><b>Sat</b>class, subroutine and statements (let, if, while, do, return)</p><p><b>Sun</b>Pass ExpressionLessSquare</p></div><textarea id="note-n17" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 17"></textarea></div></section>
+<section class="wk" id="week-n18"><header><label><input type="checkbox" id="n18"> Week 18</label><span id="p-n18">1–2 May 2027</span><label class="fin">Finished <input type="date" id="d-n18"></label></header><div class="in"><div><h4>Finish project 10: expressions</h4><p><b>Sat</b>term and expression, looking one token ahead</p><p><b>Sun</b>Pass Square and ArrayTest</p><p class="goal"><b>Goal</b>Program text turns into a tree</p></div><textarea id="note-n18" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 18"></textarea></div></section>
+<section class="wk" id="week-n19"><header><label><input type="checkbox" id="n19"> Week 19</label><span id="p-n19">8–9 May 2027</span><label class="fin">Finished <input type="date" id="d-n19"></label></header><div class="in"><div><h4>Project 11: the symbol table</h4><p><b>Sat</b>Book <strong>chapter 11</strong>. static, field, arg, var</p><p><b>Sun</b>SymbolTable and VMWriter. Pass Seven</p></div><textarea id="note-n19" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 19"></textarea></div></section>
+<section class="wk" id="week-n20"><header><label><input type="checkbox" id="n20"> Week 20</label><span id="p-n20">15–16 May 2027</span><label class="fin">Finished <input type="date" id="d-n20"></label></header><div class="in"><div><h4>Project 11: code generation</h4><p><b>Sat</b>Expressions and statements to VM code</p><p><b>Sun</b>Pass ConvertToBin</p></div><textarea id="note-n20" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 20"></textarea></div></section>
+<section class="wk" id="week-n21"><header><label><input type="checkbox" id="n21"> Week 21</label><span id="p-n21">22–23 May 2027</span><label class="fin">Finished <input type="date" id="d-n21"></label></header><div class="in"><div><h4>Finish project 11: objects and arrays</h4><p><b>Sat</b>Constructors, methods and this. Arrays and that</p><p><b>Sun</b>Pass Square, Average, Pong and ComplexArrays</p><p class="goal"><b>Goal</b>My own compiler compiles Pong</p></div><textarea id="note-n21" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 21"></textarea></div></section>
+<section class="wk rest" id="week-n22"><header><label><input type="checkbox" id="n22"> Week 22</label><span id="p-n22">29–30 May 2027</span><label class="fin">Finished <input type="date" id="d-n22"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-n22" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 22"></textarea></div></section>
+<h3 id="ph-n23">Weeks 23–26 · The operating system</h3>
+<section class="wk" id="week-n23"><header><label><input type="checkbox" id="n23"> Week 23</label><span id="p-n23">5–6 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n23"></label></header><div class="in"><div><h4>Project 12: Math and Memory</h4><p><b>Sat</b>Book <strong>chapter 12</strong>. Multiplication, division, square root</p><p><b>Sun</b>Memory: the heap and its free list (alloc, deAlloc)</p></div><textarea id="note-n23" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 23"></textarea></div></section>
+<section class="wk" id="week-n24"><header><label><input type="checkbox" id="n24"> Week 24</label><span id="p-n24">12–13 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n24"></label></header><div class="in"><div><h4>Project 12: Screen and Output</h4><p><b>Sat</b>Draw pixels, lines and circles</p><p><b>Sun</b>Output: the font and the cursor</p></div><textarea id="note-n24" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 24"></textarea></div></section>
+<section class="wk" id="week-n25"><header><label><input type="checkbox" id="n25"> Week 25</label><span id="p-n25">19–20 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n25"></label></header><div class="in"><div><h4>Finish project 12: String, Array, Keyboard, Sys</h4><p><b>Sat</b>String and Array</p><p><b>Sun</b>Keyboard and Sys. Pass the test for each module</p></div><textarea id="note-n25" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 25"></textarea></div></section>
+<section class="wk" id="week-n26"><header><label><input type="checkbox" id="n26"> Week 26</label><span id="p-n26">26–27 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n26"></label></header><div class="in"><div><h4>Put it all together + review</h4><p><b>Sat</b>Run Pong with my compiler and my OS</p><p><b>Sun</b>Read <strong>chapter 13</strong>. Draw all the layers on one page</p><p class="goal"><b>Goal</b>nand2tetris finished</p></div><textarea id="note-n26" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 26"></textarea></div></section>
+</div></div>
 <script>
 (function () {
-  var KEY = 'theory-nand2tetris-progress', state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-  var boxes = [].slice.call(document.querySelectorAll('.plan .sub input'));
+  // state: { t1: '2027-01-03', n4: true (done, no date), 'end-t': '2027-12-26', ... }
+  var KEY = 'theory-nand2tetris-progress', NAMES = {"t1": "Sets, functions and graphs", "t2": "Proof techniques", "t3": "Finite automata (DFA)", "t4": "Nondeterminism (NFA) and regular expressions", "t5": "The pumping lemma", "t6": "Catch-up week", "t7": "Chapter 1 review + coding", "t8": "Context-free grammars (CFG)", "t9": "Pushdown automata (PDA)", "t10": "Pumping lemma for context-free languages", "t11": "Deterministic context-free languages", "t12": "Turing machines", "t13": "Variants of Turing machines", "t14": "The Church–Turing thesis + coding", "t15": "Decidable languages", "t16": "Diagonalization", "t17": "The halting problem", "t18": "Reducibility", "t19": "Computation histories and PCP", "t20": "Review of chapters 3–5", "t21": "The recursion theorem", "t22": "Catch-up week", "t23": "Decidability of logical theories", "t24": "Turing reducibility", "t25": "A definition of information", "t26": "Review of parts 1 and 2", "t27": "Time complexity", "t28": "P and NP", "t29": "NP-completeness", "t30": "The Cook–Levin theorem", "t31": "More NP-complete problems", "t32": "Catch-up week", "t33": "Space complexity and Savitch's theorem", "t34": "PSPACE-completeness", "t35": "Games and PSPACE", "t36": "L and NL", "t37": "NL = coNL", "t38": "Catch-up week", "t39": "Hierarchy theorems", "t40": "Relativization (oracles)", "t41": "Circuit complexity", "t42": "Catch-up week", "t43": "Approximation algorithms", "t44": "Probabilistic computation, BPP", "t45": "Branching programs", "t46": "Interactive proofs", "t47": "Towards IP = PSPACE", "t48": "Alternation", "t49": "Parallel computation and cryptography", "t50": "Catch-up week", "t51": "Catch-up week", "t52": "Year review", "n1": "Setup + start project 1", "n2": "Finish project 1: logic gates", "n3": "Project 2: adders and the ALU", "n4": "Project 3: memory", "n5": "Project 4: machine language", "n6": "Catch-up week", "n7": "Project 5: Memory and CPU", "n8": "Finish project 5: the Computer", "n9": "Project 6: the assembler", "n10": "Finish project 6", "n11": "Project 7: VM arithmetic", "n12": "Finish project 7: memory segments", "n13": "Project 8: branching and functions", "n14": "Finish project 8: function calls", "n15": "Project 9: the Jack language", "n16": "Project 10: the tokenizer", "n17": "Project 10: the parser", "n18": "Finish project 10: expressions", "n19": "Project 11: the symbol table", "n20": "Project 11: code generation", "n21": "Finish project 11: objects and arrays", "n22": "Catch-up week", "n23": "Project 12: Math and Memory", "n24": "Project 12: Screen and Output", "n25": "Finish project 12: String, Array, Keyboard, Sys", "n26": "Put it all together + review"}, ALL = { t: 52, n: 26 }, START = '2027-01-02', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = Object.keys(NAMES), isDate = function (v) { return /^\d{4}-\d\d-\d\d$/.test(v); };
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+  var parse = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
+  var nice = function (s) { return parse(s).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  var label = function (id) { return (id[0] === 't' ? 'Theory' : 'nand2tetris') + ' week ' + id.slice(1) + ': ' + NAMES[id]; };
+  var today = iso(new Date()), sel = today < START ? START : today, year = +sel.slice(0, 4), cells = [];
+  var plus = function (s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  var short = function (s) { return parse(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  // each plan has its own start; a plan always begins on a Saturday
+  var start = function (k) { return isDate(state['start-' + k]) ? state['start-' + k] : START; };
+
+  function set(id, v) {
+    if (v) state[id] = v; else delete state[id];
+    try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved').textContent = 'Saved in this browser.'; }
+    catch (e) { $('saved').textContent = 'This browser did not save the change.'; }
+    render();
+  }
+
+  // 12 small months (weeks start on Monday, so Saturday and Sunday sit together)
+  function months() {
+    var html = '';
+    for (var m = 0; m < 12; m++) {
+      var first = new Date(year, m, 1), n = new Date(year, m + 1, 0).getDate();
+      html += '<div class="mo"><b>' + first.toLocaleDateString('en-GB', { month: 'long' }) + '</b><div class="days">' +
+        ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (d) { return '<span>' + d + '</span>'; }).join('');
+      for (var d = 1; d <= n; d++) {
+        var day = new Date(year, m, d), wd = (day.getDay() + 6) % 7;
+        html += '<button type="button" data-d="' + iso(day) + '"' + (d === 1 ? ' style="grid-column:' + (wd + 1) + '"' : '') + '>' + d + '</button>';
+      }
+      html += '</div></div>';
+    }
+    $('months').innerHTML = html; $('year').textContent = year;
+    cells = [].slice.call(document.querySelectorAll('.plan .days button'));
+  }
+
   function render() {
-    var n = { t: 0, n: 0 }, all = { t: 52, n: 26 };
-    boxes.forEach(function (b) {
-      b.checked = !!state[b.id];
-      b.closest('.sub').classList.toggle('done', b.checked);
-      if (b.checked) n[b.id[0]]++;
+    var n = { t: 0, n: 0 }, next = {}, on = {};
+    ids.forEach(function (id) {
+      var v = state[id], box = $(id);
+      box.checked = !!v;
+      $('d-' + id).value = isDate(v) ? v : '';
+      box.closest('.wk').classList.toggle('done', !!v);
+      if (v) n[id[0]]++; else if (!next[id[0]]) next[id[0]] = id;
+      var sat = plus(start(id[0]), 7 * (id.slice(1) - 1));
+      $('p-' + id).textContent = 'Planned: ' + short(sat);
+      if (isDate(v)) (on[v] = on[v] || []).push(id);
     });
     ['t', 'n'].forEach(function (k) {
-      document.getElementById('b' + k).style.width = n[k] / all[k] * 100 + '%';
-      document.getElementById('c' + k).textContent = n[k] + ' / ' + all[k];
+      $('b' + k).style.width = n[k] / ALL[k] * 100 + '%';
+      var s0 = start(k), due = 0;
+      for (var i = 0; i < ALL[k]; i++) if (plus(s0, 7 * i + 1) < today) due++;
+      var diff = n[k] - due, w = Math.abs(diff) + (Math.abs(diff) === 1 ? ' week ' : ' weeks ');
+      $('c' + k).textContent = n[k] + ' of ' + ALL[k] + ' weeks finished. ' + (n[k] === ALL[k] ? 'All done!' :
+        diff > 0 ? w + 'ahead' : diff < 0 ? w + 'behind' : s0 > today ? 'Not started yet' : 'On schedule');
+      $('x' + k).textContent = next[k] ? 'Next: ' + NAMES[next[k]] : '';
+      $('r' + k).textContent = 'Planned finish: ' + short(plus(s0, 7 * ALL[k] - 6));
+      $('start-' + k).value = s0;
+      $('end-' + k).value = isDate(state['end-' + k]) ? state['end-' + k] : '';
     });
+    ids.forEach(function (id) { $('week-' + id).classList.toggle('next', id === next[id[0]]); });
+    var ends = ['t', 'n'].map(function (k) { return [start(k), plus(start(k), 7 * ALL[k] - 6)]; });
+    cells.forEach(function (c) {
+      var d = c.dataset.d, f = on[d] || [], wd = parse(d).getDay();
+      c.className = ((wd === 0 || wd === 6) && ends.some(function (e) { return d >= e[0] && d <= e[1]; }) ? 'we ' : '') +
+        (f.some(function (i) { return i[0] === 't'; }) ? 'ft ' : '') + (f.some(function (i) { return i[0] === 'n'; }) ? 'fn ' : '') +
+        (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
+      c.title = nice(d) + (f.length ? '\nFinished: ' + f.map(label).join('; ') : '');
+      c.setAttribute('aria-label', c.title);
+      c.setAttribute('aria-pressed', d === sel);
+    });
+    $('day').textContent = nice(sel);
+    var list = on[sel] || [];
+    $('list').innerHTML = list.length ? '' : '<div class="row">Nothing recorded on this day.</div>';
+    list.forEach(function (id) {
+      var r = document.createElement('div'), b = document.createElement('button');
+      r.className = 'row'; r.append('✓ ' + label(id));
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Remove'; b.onclick = function () { set(id, ''); };
+      r.append(b); $('list').append(r);
+    });
+    var keep = $('what').value;
+    $('what').innerHTML = '';
+    [['t', 'Theory of computation'], ['n', 'nand2tetris']].forEach(function (g) {
+      var o = document.createElement('optgroup'); o.label = g[1];
+      ids.forEach(function (id) { if (id[0] === g[0] && !isDate(state[id])) o.append(new Option(label(id), id)); });
+      if (o.children.length) $('what').append(o);
+    });
+    if (keep && !isDate(state[keep])) $('what').value = keep;
+    $('add').disabled = !$('what').options.length;
   }
-  boxes.forEach(function (b) {
-    b.addEventListener('change', function () {
-      state[b.id] = b.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-      render();
+
+  $('months').addEventListener('click', function (e) { if (e.target.dataset.d) { sel = e.target.dataset.d; render(); } });
+  $('add').addEventListener('click', function () { if ($('what').value) set($('what').value, sel); });
+  ids.forEach(function (id) {
+    $(id).addEventListener('change', function () { set(id, this.checked ? today : ''); });
+    // "change" also fires while a year is being typed, so wait for a sensible one
+    $('d-' + id).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(id, this.value); });
+  });
+  ['t', 'n'].forEach(function (k) {
+    $('start-' + k).addEventListener('change', function () {
+      if (this.value < '2020') return render();
+      set('start-' + k, plus(this.value, (6 - parse(this.value).getDay()) % 7)); // move on to Saturday
     });
+    $('tab-' + k).addEventListener('click', function () { show(k); });
   });
-  // mark the current week: it runs from Monday to the Sunday of that weekend
-  var now = new Date();
-  document.querySelectorAll('.plan .wk').forEach(function (w) {
-    var p = w.dataset.sat.split('-'), d = +p[2];
-    if (now >= new Date(p[0], p[1] - 1, d - 5) && now < new Date(p[0], p[1] - 1, d + 2)) w.classList.add('now');
+  function show(k) {
+    ['t', 'n'].forEach(function (j) { $('plan-' + j).hidden = j !== k; $('tab-' + j).setAttribute('aria-selected', j === k); });
+  }
+  $('prev').addEventListener('click', function () { year--; months(); render(); });
+  $('nextyear').addEventListener('click', function () { year++; months(); render(); });
+
+  // notes: saved half a second after the last key, and when the box loses focus
+  var boxes = [].slice.call(document.querySelectorAll('.plan textarea')), timer = {};
+  function fill() { boxes.forEach(function (b) { b.value = typeof state[b.id] === 'string' ? state[b.id] : ''; }); }
+  boxes.forEach(function (b) {
+    function keep() { clearTimeout(timer[b.id]); if ((state[b.id] || '') !== b.value) set(b.id, b.value); }
+    b.addEventListener('input', function () { clearTimeout(timer[b.id]); timer[b.id] = setTimeout(keep, 500); });
+    b.addEventListener('change', keep);
   });
+  addEventListener('pagehide', function () { boxes.forEach(function (b) { if ((state[b.id] || '') !== b.value) set(b.id, b.value); }); });
+
+  ['end-t', 'end-n'].forEach(function (id) { $(id).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(id, this.value); }); });
+
+  $('backup').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' }));
+    a.download = 'study-plan-backup.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('restore').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var f = this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (txt) {
+      var o = JSON.parse(txt), good = {}, c = 0;
+      ids.concat('end-t', 'end-n', 'start-t', 'start-n').forEach(function (id) { if (isDate(o[id]) || o[id] === true) { good[id] = o[id]; c++; } });
+      boxes.forEach(function (b) { if (typeof o[b.id] === 'string' && o[b.id]) { good[b.id] = o[b.id].slice(0, 5000); c++; } });
+      if (!c) throw 0;
+      state = good; localStorage.setItem(KEY, JSON.stringify(state)); fill(); render();
+      $('saved').textContent = 'Restored ' + c + ' entries.';
+    }).catch(function () { $('saved').textContent = 'That file could not be read, so nothing was changed.'; });
+  });
+
+  months(); fill(); show(location.hash === '#nand2tetris' || /^#ph-n/.test(location.hash) ? 'n' : 't');
   render();
 })();
 </script>
