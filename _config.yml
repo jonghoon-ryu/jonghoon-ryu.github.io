@@ -8,7 +8,7 @@ plugins:
 
 markdown: kramdown
 
-# false: 메뉴에 "Theory of Computation & nand2tetris" 만 보인다. true: 전체 메뉴가 보인다.
+# false: 메뉴에 "Theory of Computation" 과 "nand2tetris" 만 보인다. true: 전체 메뉴가 보인다.
 show_menu: false
 
 # README.md 는 저장소 안내용이라 사이트에는 넣지 않는다.

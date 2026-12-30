@@ -1,0 +1,271 @@
+---
+layout: default
+title: nand2tetris study plan
+lang: en
+permalink: /learning-cs/weekend-study-timeline/nand2tetris/
+---
+{% raw %}
+<style>
+.plan{--t:#1f6f5c;--t2:#4b8f7e;--n:#8a4b1f;--n2:#ab6d3e}
+.plan *{box-sizing:border-box;min-width:0}
+.plan .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.plan .facts>div,.plan .cal{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.plan .facts strong{display:block;font-size:20px;line-height:1.3}
+.plan .facts span,.plan .facts label{font-size:15px;color:var(--muted)}
+.plan .facts label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .bar{height:8px;border-radius:4px;background:var(--rule);margin-top:10px;overflow:hidden}
+.plan .bar i{display:block;height:100%;width:0}
+.plan input[type=date],.plan select,.plan button.btn{font:15px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #b9c7bf;border-radius:6px;padding:4px 8px;min-height:36px;max-width:100%}
+.plan button.btn{cursor:pointer}.plan button.btn:hover{background:var(--accent-soft)}
+.plan .main{background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
+.plan :focus-visible{outline:3px solid #6fb3a0;outline-offset:1px}
+.plan .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px 18px}
+.plan .mo b{display:block;font-size:14px;margin-bottom:2px}
+.plan .days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.plan .days span{font-size:11px;color:var(--muted);text-align:center}
+.plan .days button{font:12px/1 var(--sans);height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.plan .days button:hover{background:var(--rule)}
+.plan .days .we{background:var(--soft)}
+.plan .days .fin{background:var(--c);color:#fff;font-weight:700}
+.plan .days .today{box-shadow:inset 0 0 0 2px #c2410c}
+.plan .days .sel{outline:3px solid var(--ink);outline-offset:0}
+.plan .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:12px}
+.plan .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.plan .pick{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;font-size:15px}
+.plan .pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.plan .pick select{flex:1 1 240px}
+.plan .save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.plan.t{--c:var(--t);--soft:var(--accent-soft)}.plan.n{--c:var(--n);--soft:#f4eae1}
+.plan [hidden]{display:none!important}
+.plan .road{display:flex;flex-wrap:wrap;gap:3px;margin:14px 0}
+#main_content .plan .road a{flex:1 1 104px;background:var(--c);color:#fff!important;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.plan .road b,.plan .road span{display:block;color:#fff}.plan .road span{font-size:13px;margin-top:2px}
+.plan textarea{font:15px/1.5 var(--sans);color:var(--ink);background:#fffdf5;border:1px solid #d8d3bd;border-radius:6px;padding:7px 10px;width:100%;min-height:58px;resize:vertical;field-sizing:content;display:block}
+.plan textarea::placeholder{color:#77725f}
+.plan .whole{margin:16px 0;font-size:15px;font-weight:600}.plan .whole textarea{margin-top:6px;min-height:84px;font-weight:400}
+.plan .wk{margin:0 0 36px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;scroll-margin-top:12px}
+.plan .wk.next{outline:3px solid var(--c)}
+.plan .wk header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:5px 14px;background:var(--soft);font-size:15px}
+.plan .wk header label{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:600;color:var(--c);cursor:pointer}
+.plan .wk header>span{color:var(--muted)}
+.plan .wk.next header>span::after{content:"Next";margin-left:10px;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;font-size:13px}
+.plan .wk header .fin{margin-left:auto;font-weight:400;color:var(--muted);gap:6px}
+.plan .wk .fin input{font-size:14px;min-height:32px;padding:2px 6px}
+.plan .in{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;padding:10px 14px 12px}
+.plan input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);margin:0}
+#main_content .plan .wk h4{margin:0 0 6px;font-size:17px}
+#main_content .plan .wk p{font-size:15px;line-height:1.6;margin:0 0 4px;padding-left:2.9em;text-indent:-2.9em}
+.plan .wk p b{display:inline-block;width:2.9em;text-indent:0;color:var(--muted)}
+#main_content .plan .wk .goal,.plan .wk .goal b{color:var(--c)}
+#main_content .plan .rest p{padding:0;text-indent:0;color:var(--muted)}
+.plan .wk.done h4,.plan .wk.done p{opacity:.55}
+.plan .yr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.plan .yr strong{font-size:18px}
+@media(max-width:640px){.plan .months{grid-template-columns:1fr 1fr}.plan .days button{height:28px}.plan .in{grid-template-columns:1fr;gap:8px}.plan .wk header .fin{margin-left:0}}
+</style>
+<div class="plan n">
+<h1>nand2tetris</h1>
+<p>At most 6 months: 26 weeks of 4 hours (104 hours), including 2 catch-up weeks. <strong>Saturday, 2 hours:</strong> read the chapter and start the project. <strong>Sunday, 2 hours:</strong> finish it and pass the tests.</p>
+<div class="facts">
+<div><strong>Progress</strong><div class="bar"><i id="bar" style="background:var(--c)"></i></div><span id="count"></span><br><span id="next"></span></div>
+<div><strong>Dates</strong><label>Start <input type="date" id="start-n"></label><span>Planned finish: <span id="plan-end"></span></span><label>Whole subject finished <input type="date" id="end-n"></label></div>
+</div>
+<div class="road"><a href="#ph-n1" style="flex-grow:5"><b>Gates, memory, machine language</b><span>Weeks 1–5</span></a><a href="#ph-n6" style="flex-grow:5"><b>The computer and the assembler</b><span>Weeks 6–10</span></a><a href="#ph-n11" style="flex-grow:5"><b>Virtual machine and Jack</b><span>Weeks 11–15</span></a><a href="#ph-n16" style="flex-grow:7"><b>The compiler</b><span>Weeks 16–22</span></a><a href="#ph-n23" style="flex-grow:4"><b>The operating system</b><span>Weeks 23–26</span></a></div>
+<h2>Finish-date calendar</h2>
+<p>Click a day, choose what you finished, and press <strong>Save</strong>. You can also enter the date beside any week in the plan below.</p>
+<div class="cal"><div class="yr"><button type="button" class="btn" id="prev" aria-label="Previous year">◀</button><strong id="year"></strong><button type="button" class="btn" id="nextyear" aria-label="Next year">▶</button></div><div class="months" id="months"></div>
+<div class="key"><span><i style="background:var(--soft)"></i>Study weekend</span><span><i style="background:var(--c)"></i>Finished something</span></div>
+<div class="pick"><strong id="day"></strong><div id="list"></div>
+<div class="row"><select id="what" aria-label="What did you finish?"></select><button type="button" class="btn main" id="add">Save</button></div></div></div>
+<div class="save"><button type="button" class="btn" id="backup">Download a backup</button><button type="button" class="btn" id="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="saved" role="status">Dates and notes are saved only in this browser.</span></div>
+<h2>My opinions</h2>
+<textarea id="note-n" rows="3" maxlength="5000" aria-label="My opinions on this subject" placeholder="What I think of the book, the projects, the hard parts…"></textarea>
+<h2>Materials and tips</h2>
+<ul>
+<li><strong>Book:</strong> Nisan &amp; Schocken, <em>The Elements of Computing Systems</em>, 2nd edition. Chapter and project numbers match</li>
+<li><strong>Online:</strong> <a href="https://www.nand2tetris.org/">official site</a>, <a href="https://www.nand2tetris.org/course">project materials</a> (free), <a href="https://nand2tetris.github.io/web-ide/">Web IDE</a> (runs in the browser)</li>
+<li><strong>Language:</strong> write the assembler, VM translator and compiler (projects 6–8, 10–11) in C++</li>
+<li><strong>If you fall behind,</strong> do not double up; use the next catch-up week. If you must cut, keep project 9 short and do only Math and Memory in project 12, using the supplied OS for the rest.</li>
+</ul>
+<h2>Week by week</h2>
+<p>Tick a week to record today as its finish date, or enter another date.</p>
+<h3 id="ph-n1">Weeks 1–5 · Gates, memory, machine language</h3>
+<section class="wk" id="week-n1"><header><label><input type="checkbox" id="n1"> Week 1</label><span id="p-n1">2–3 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n1"></label></header><div class="in"><div><h4>Setup + start project 1</h4><p><b>Sat</b>Book <strong>chapter 1</strong>. Open the Web IDE, learn HDL syntax</p><p><b>Sun</b>Not, And, Or, Xor, Mux, DMux</p></div><textarea id="note-n1" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 1"></textarea></div></section>
+<section class="wk" id="week-n2"><header><label><input type="checkbox" id="n2"> Week 2</label><span id="p-n2">9–10 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n2"></label></header><div class="in"><div><h4>Finish project 1: logic gates</h4><p><b>Sat</b>16-bit and multi-way gates</p><p><b>Sun</b>Mux4Way16, Mux8Way16, DMux8Way. Pass all tests</p><p class="goal"><b>Goal</b>All 15 basic gates built from NAND alone</p></div><textarea id="note-n2" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 2"></textarea></div></section>
+<section class="wk" id="week-n3"><header><label><input type="checkbox" id="n3"> Week 3</label><span id="p-n3">16–17 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n3"></label></header><div class="in"><div><h4>Project 2: adders and the ALU</h4><p><b>Sat</b>Book <strong>chapter 2</strong>. Two's complement, HalfAdder, FullAdder</p><p><b>Sun</b>Add16, Inc16, ALU</p></div><textarea id="note-n3" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 3"></textarea></div></section>
+<section class="wk" id="week-n4"><header><label><input type="checkbox" id="n4"> Week 4</label><span id="p-n4">23–24 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n4"></label></header><div class="in"><div><h4>Project 3: memory</h4><p><b>Sat</b>Book <strong>chapter 3</strong>. The clock, DFF, registers</p><p><b>Sun</b>Bit, Register, RAM8 … RAM16K, PC</p></div><textarea id="note-n4" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 4"></textarea></div></section>
+<section class="wk" id="week-n5"><header><label><input type="checkbox" id="n5"> Week 5</label><span id="p-n5">30–31 Jan 2027</span><label class="fin">Finished <input type="date" id="d-n5"></label></header><div class="in"><div><h4>Project 4: machine language</h4><p><b>Sat</b>Book <strong>chapter 4</strong>. A- and C-instructions</p><p><b>Sun</b>Write Mult and Fill in Hack assembly</p></div><textarea id="note-n5" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 5"></textarea></div></section>
+<h3 id="ph-n6">Weeks 6–10 · The computer and the assembler</h3>
+<section class="wk rest" id="week-n6"><header><label><input type="checkbox" id="n6"> Week 6</label><span id="p-n6">6–7 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n6"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-n6" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 6"></textarea></div></section>
+<section class="wk" id="week-n7"><header><label><input type="checkbox" id="n7"> Week 7</label><span id="p-n7">13–14 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n7"></label></header><div class="in"><div><h4>Project 5: Memory and CPU</h4><p><b>Sat</b>Book <strong>chapter 5</strong>. Build the Memory chip</p><p><b>Sun</b>Draw the CPU on paper first, then write it in HDL</p></div><textarea id="note-n7" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 7"></textarea></div></section>
+<section class="wk" id="week-n8"><header><label><input type="checkbox" id="n8"> Week 8</label><span id="p-n8">20–21 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n8"></label></header><div class="in"><div><h4>Finish project 5: the Computer</h4><p><b>Sat</b>Pass the CPU tests</p><p><b>Sun</b>Assemble the Computer chip. Run Add, Max and Rect</p><p class="goal"><b>Goal</b>A program runs on the computer I built</p></div><textarea id="note-n8" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 8"></textarea></div></section>
+<section class="wk" id="week-n9"><header><label><input type="checkbox" id="n9"> Week 9</label><span id="p-n9">27–28 Feb 2027</span><label class="fin">Finished <input type="date" id="d-n9"></label></header><div class="in"><div><h4>Project 6: the assembler</h4><p><b>Sat</b>Book <strong>chapter 6</strong>. Parser and Code modules (C++)</p><p><b>Sun</b>Translate programs without symbols</p></div><textarea id="note-n9" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 9"></textarea></div></section>
+<section class="wk" id="week-n10"><header><label><input type="checkbox" id="n10"> Week 10</label><span id="p-n10">6–7 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n10"></label></header><div class="in"><div><h4>Finish project 6</h4><p><b>Sat</b>SymbolTable. Labels and variables (two passes)</p><p><b>Sun</b>Translate Pong.asm and compare the output</p><p class="goal"><b>Goal</b>Part I (hardware) finished</p></div><textarea id="note-n10" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 10"></textarea></div></section>
+<h3 id="ph-n11">Weeks 11–15 · Virtual machine and Jack</h3>
+<section class="wk" id="week-n11"><header><label><input type="checkbox" id="n11"> Week 11</label><span id="p-n11">13–14 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n11"></label></header><div class="in"><div><h4>Project 7: VM arithmetic</h4><p><b>Sat</b>Book <strong>chapter 7</strong>. The stack machine, push constant</p><p><b>Sun</b>add, sub, eq, gt, lt and the other commands</p></div><textarea id="note-n11" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 11"></textarea></div></section>
+<section class="wk" id="week-n12"><header><label><input type="checkbox" id="n12"> Week 12</label><span id="p-n12">20–21 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n12"></label></header><div class="in"><div><h4>Finish project 7: memory segments</h4><p><b>Sat</b>local, argument, this, that</p><p><b>Sun</b>pointer, temp, static. Pass all tests</p></div><textarea id="note-n12" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 12"></textarea></div></section>
+<section class="wk" id="week-n13"><header><label><input type="checkbox" id="n13"> Week 13</label><span id="p-n13">27–28 Mar 2027</span><label class="fin">Finished <input type="date" id="d-n13"></label></header><div class="in"><div><h4>Project 8: branching and functions</h4><p><b>Sat</b>Book <strong>chapter 8</strong>. label, goto, if-goto</p><p><b>Sun</b>function and return. Draw the stack frame</p></div><textarea id="note-n13" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 13"></textarea></div></section>
+<section class="wk" id="week-n14"><header><label><input type="checkbox" id="n14"> Week 14</label><span id="p-n14">3–4 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n14"></label></header><div class="in"><div><h4>Finish project 8: function calls</h4><p><b>Sat</b>call and the bootstrap code</p><p><b>Sun</b>Pass FibonacciElement and StaticsTest</p><p class="goal"><b>Goal</b>I can draw how a recursive function runs on the stack</p></div><textarea id="note-n14" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 14"></textarea></div></section>
+<section class="wk" id="week-n15"><header><label><input type="checkbox" id="n15"> Week 15</label><span id="p-n15">10–11 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n15"></label></header><div class="in"><div><h4>Project 9: the Jack language</h4><p><b>Sat</b>Book <strong>chapter 9</strong>. Jack syntax, read the examples</p><p><b>Sun</b>Write one small game or drawing program</p></div><textarea id="note-n15" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 15"></textarea></div></section>
+<h3 id="ph-n16">Weeks 16–22 · The compiler</h3>
+<section class="wk" id="week-n16"><header><label><input type="checkbox" id="n16"> Week 16</label><span id="p-n16">17–18 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n16"></label></header><div class="in"><div><h4>Project 10: the tokenizer</h4><p><b>Sat</b>Book <strong>chapter 10</strong>. The five kinds of token</p><p><b>Sun</b>Finish JackTokenizer, compare the XML</p></div><textarea id="note-n16" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 16"></textarea></div></section>
+<section class="wk" id="week-n17"><header><label><input type="checkbox" id="n17"> Week 17</label><span id="p-n17">24–25 Apr 2027</span><label class="fin">Finished <input type="date" id="d-n17"></label></header><div class="in"><div><h4>Project 10: the parser</h4><p><b>Sat</b>class, subroutine and statements (let, if, while, do, return)</p><p><b>Sun</b>Pass ExpressionLessSquare</p></div><textarea id="note-n17" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 17"></textarea></div></section>
+<section class="wk" id="week-n18"><header><label><input type="checkbox" id="n18"> Week 18</label><span id="p-n18">1–2 May 2027</span><label class="fin">Finished <input type="date" id="d-n18"></label></header><div class="in"><div><h4>Finish project 10: expressions</h4><p><b>Sat</b>term and expression, looking one token ahead</p><p><b>Sun</b>Pass Square and ArrayTest</p><p class="goal"><b>Goal</b>Program text turns into a tree</p></div><textarea id="note-n18" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 18"></textarea></div></section>
+<section class="wk" id="week-n19"><header><label><input type="checkbox" id="n19"> Week 19</label><span id="p-n19">8–9 May 2027</span><label class="fin">Finished <input type="date" id="d-n19"></label></header><div class="in"><div><h4>Project 11: the symbol table</h4><p><b>Sat</b>Book <strong>chapter 11</strong>. static, field, arg, var</p><p><b>Sun</b>SymbolTable and VMWriter. Pass Seven</p></div><textarea id="note-n19" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 19"></textarea></div></section>
+<section class="wk" id="week-n20"><header><label><input type="checkbox" id="n20"> Week 20</label><span id="p-n20">15–16 May 2027</span><label class="fin">Finished <input type="date" id="d-n20"></label></header><div class="in"><div><h4>Project 11: code generation</h4><p><b>Sat</b>Expressions and statements to VM code</p><p><b>Sun</b>Pass ConvertToBin</p></div><textarea id="note-n20" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 20"></textarea></div></section>
+<section class="wk" id="week-n21"><header><label><input type="checkbox" id="n21"> Week 21</label><span id="p-n21">22–23 May 2027</span><label class="fin">Finished <input type="date" id="d-n21"></label></header><div class="in"><div><h4>Finish project 11: objects and arrays</h4><p><b>Sat</b>Constructors, methods and this. Arrays and that</p><p><b>Sun</b>Pass Square, Average, Pong and ComplexArrays</p><p class="goal"><b>Goal</b>My own compiler compiles Pong</p></div><textarea id="note-n21" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 21"></textarea></div></section>
+<section class="wk rest" id="week-n22"><header><label><input type="checkbox" id="n22"> Week 22</label><span id="p-n22">29–30 May 2027</span><label class="fin">Finished <input type="date" id="d-n22"></label></header><div class="in"><div><h4>Catch-up week</h4><p>Catch up on missed weeks. If you are on schedule, rest.</p></div><textarea id="note-n22" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 22"></textarea></div></section>
+<h3 id="ph-n23">Weeks 23–26 · The operating system</h3>
+<section class="wk" id="week-n23"><header><label><input type="checkbox" id="n23"> Week 23</label><span id="p-n23">5–6 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n23"></label></header><div class="in"><div><h4>Project 12: Math and Memory</h4><p><b>Sat</b>Book <strong>chapter 12</strong>. Multiplication, division, square root</p><p><b>Sun</b>Memory: the heap and its free list (alloc, deAlloc)</p></div><textarea id="note-n23" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 23"></textarea></div></section>
+<section class="wk" id="week-n24"><header><label><input type="checkbox" id="n24"> Week 24</label><span id="p-n24">12–13 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n24"></label></header><div class="in"><div><h4>Project 12: Screen and Output</h4><p><b>Sat</b>Draw pixels, lines and circles</p><p><b>Sun</b>Output: the font and the cursor</p></div><textarea id="note-n24" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 24"></textarea></div></section>
+<section class="wk" id="week-n25"><header><label><input type="checkbox" id="n25"> Week 25</label><span id="p-n25">19–20 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n25"></label></header><div class="in"><div><h4>Finish project 12: String, Array, Keyboard, Sys</h4><p><b>Sat</b>String and Array</p><p><b>Sun</b>Keyboard and Sys. Pass the test for each module</p></div><textarea id="note-n25" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 25"></textarea></div></section>
+<section class="wk" id="week-n26"><header><label><input type="checkbox" id="n26"> Week 26</label><span id="p-n26">26–27 Jun 2027</span><label class="fin">Finished <input type="date" id="d-n26"></label></header><div class="in"><div><h4>Put it all together + review</h4><p><b>Sat</b>Run Pong with my compiler and my OS</p><p><b>Sun</b>Read <strong>chapter 13</strong>. Draw all the layers on one page</p><p class="goal"><b>Goal</b>nand2tetris finished</p></div><textarea id="note-n26" rows="2" maxlength="5000" placeholder="My notes" aria-label="Notes on week 26"></textarea></div></section>
+</div>
+<script>
+(function () {
+  // K is this page's plan. state: { t1: '2027-01-03', t4: true (done, no date), 'end-t': ..., 'start-t': ..., 'note-t1': 'text' }
+  var K = 'n', TOTAL = 26, START = '2027-01-02', NAMES = {"n1": "Setup + start project 1", "n2": "Finish project 1: logic gates", "n3": "Project 2: adders and the ALU", "n4": "Project 3: memory", "n5": "Project 4: machine language", "n6": "Catch-up week", "n7": "Project 5: Memory and CPU", "n8": "Finish project 5: the Computer", "n9": "Project 6: the assembler", "n10": "Finish project 6", "n11": "Project 7: VM arithmetic", "n12": "Finish project 7: memory segments", "n13": "Project 8: branching and functions", "n14": "Finish project 8: function calls", "n15": "Project 9: the Jack language", "n16": "Project 10: the tokenizer", "n17": "Project 10: the parser", "n18": "Finish project 10: expressions", "n19": "Project 11: the symbol table", "n20": "Project 11: code generation", "n21": "Finish project 11: objects and arrays", "n22": "Catch-up week", "n23": "Project 12: Math and Memory", "n24": "Project 12: Screen and Output", "n25": "Finish project 12: String, Array, Keyboard, Sys", "n26": "Put it all together + review"};
+  var KEY = 'study-plan-nand2tetris', OLD = 'theory-nand2tetris-progress'; // OLD: when both plans shared one page
+  var ours = function (id) { return new RegExp('^(' + K + '[0-9]+|(end|start)-' + K + '|note-' + K + '[0-9]*)$').test(id); };
+  function read() {
+    var o = {}, src = {};
+    try { src = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD) || '{}') || {}; } catch (e) {}
+    Object.keys(src).forEach(function (id) { if (ours(id)) o[id] = src[id]; });
+    return o;
+  }
+  var state = read();
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = Object.keys(NAMES), isDate = function (v) { return /^\d{4}-\d\d-\d\d$/.test(v); };
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+  var parse = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
+  var nice = function (s) { return parse(s).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  var label = function (id) { return 'Week ' + id.slice(1) + ': ' + NAMES[id]; };
+  var today = iso(new Date()), sel = today < START ? START : today, year = +sel.slice(0, 4), cells = [];
+  var plus = function (s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  var short = function (s) { return parse(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  // the plan always begins on a Saturday
+  var start = function () { return isDate(state['start-' + K]) ? state['start-' + K] : START; };
+
+  function set(id, v) {
+    state = read(); // another tab may have saved something since
+    if (v) state[id] = v; else delete state[id];
+    try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved').textContent = 'Saved in this browser.'; }
+    catch (e) { $('saved').textContent = 'This browser did not save the change.'; }
+    render();
+  }
+
+  // 12 small months (weeks start on Monday, so Saturday and Sunday sit together)
+  function months() {
+    var html = '';
+    for (var m = 0; m < 12; m++) {
+      var first = new Date(year, m, 1), n = new Date(year, m + 1, 0).getDate();
+      html += '<div class="mo"><b>' + first.toLocaleDateString('en-GB', { month: 'long' }) + '</b><div class="days">' +
+        ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (d) { return '<span>' + d + '</span>'; }).join('');
+      for (var d = 1; d <= n; d++) {
+        var day = new Date(year, m, d), wd = (day.getDay() + 6) % 7;
+        html += '<button type="button" data-d="' + iso(day) + '"' + (d === 1 ? ' style="grid-column:' + (wd + 1) + '"' : '') + '>' + d + '</button>';
+      }
+      html += '</div></div>';
+    }
+    $('months').innerHTML = html; $('year').textContent = year;
+    cells = [].slice.call(document.querySelectorAll('.plan .days button'));
+  }
+
+  function render() {
+    var done = 0, due = 0, next = '', on = {}, s0 = start(), last = plus(s0, 7 * TOTAL - 6);
+    ids.forEach(function (id, i) {
+      var v = state[id], sat = plus(s0, 7 * i);
+      $(id).checked = !!v;
+      $('d-' + id).value = isDate(v) ? v : '';
+      $('week-' + id).classList.toggle('done', !!v);
+      if (v) done++; else next = next || id;
+      if (plus(sat, 1) < today) due++;
+      if (isDate(v)) (on[v] = on[v] || []).push(id);
+      $('p-' + id).textContent = 'Planned: ' + short(sat);
+    });
+    ids.forEach(function (id) { $('week-' + id).classList.toggle('next', id === next); });
+    var diff = done - due, w = Math.abs(diff) + (Math.abs(diff) === 1 ? ' week ' : ' weeks ');
+    $('bar').style.width = done / TOTAL * 100 + '%';
+    $('count').textContent = done + ' of ' + TOTAL + ' weeks finished. ' + (done === TOTAL ? 'All done!' :
+      diff > 0 ? w + 'ahead' : diff < 0 ? w + 'behind' : s0 > today ? 'Not started yet' : 'On schedule');
+    $('next').textContent = next ? 'Next: ' + NAMES[next] : '';
+    $('plan-end').textContent = short(last);
+    $('start-' + K).value = s0;
+    $('end-' + K).value = isDate(state['end-' + K]) ? state['end-' + K] : '';
+    cells.forEach(function (c) {
+      var d = c.dataset.d, f = on[d] || [], wd = parse(d).getDay();
+      c.className = ((wd === 0 || wd === 6) && d >= s0 && d <= last ? 'we ' : '') + (f.length ? 'fin ' : '') +
+        (d === today ? 'today ' : '') + (d === sel ? 'sel' : '');
+      c.title = nice(d) + (f.length ? '\nFinished: ' + f.map(label).join('; ') : '');
+      c.setAttribute('aria-label', c.title);
+      c.setAttribute('aria-pressed', d === sel);
+    });
+    $('day').textContent = nice(sel);
+    var list = on[sel] || [];
+    $('list').innerHTML = list.length ? '' : '<div class="row">Nothing recorded on this day.</div>';
+    list.forEach(function (id) {
+      var r = document.createElement('div'), b = document.createElement('button');
+      r.className = 'row'; r.append('✓ ' + label(id));
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Remove'; b.onclick = function () { set(id, ''); };
+      r.append(b); $('list').append(r);
+    });
+    var keep = $('what').value;
+    $('what').innerHTML = '';
+    ids.forEach(function (id) { if (!isDate(state[id])) $('what').append(new Option(label(id), id)); });
+    if (keep && !isDate(state[keep])) $('what').value = keep;
+    $('add').disabled = !$('what').options.length;
+  }
+
+  $('months').addEventListener('click', function (e) { if (e.target.dataset.d) { sel = e.target.dataset.d; render(); } });
+  $('add').addEventListener('click', function () { if ($('what').value) set($('what').value, sel); });
+  ids.forEach(function (id) {
+    $(id).addEventListener('change', function () { set(id, this.checked ? today : ''); });
+    // "change" also fires while a year is being typed, so wait for a sensible one
+    $('d-' + id).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(id, this.value); });
+  });
+  $('start-' + K).addEventListener('change', function () {
+    if (this.value < '2020') return render();
+    set(this.id, plus(this.value, (6 - parse(this.value).getDay()) % 7)); // move on to Saturday
+  });
+  $('prev').addEventListener('click', function () { year--; months(); render(); });
+  $('nextyear').addEventListener('click', function () { year++; months(); render(); });
+
+  // notes: saved half a second after the last key, and when the box loses focus
+  var boxes = [].slice.call(document.querySelectorAll('.plan textarea')), timer = {};
+  function fill() { boxes.forEach(function (b) { if (b !== document.activeElement) b.value = typeof state[b.id] === 'string' ? state[b.id] : ''; }); }
+  boxes.forEach(function (b) {
+    function keep() { clearTimeout(timer[b.id]); if ((state[b.id] || '') !== b.value) set(b.id, b.value); }
+    b.addEventListener('input', function () { clearTimeout(timer[b.id]); timer[b.id] = setTimeout(keep, 500); });
+    b.addEventListener('change', keep);
+  });
+  addEventListener('pagehide', function () { boxes.forEach(function (b) { if ((state[b.id] || '') !== b.value) set(b.id, b.value); }); });
+
+  $('end-' + K).addEventListener('change', function () { if (!this.value || this.value >= '2020') set(this.id, this.value); });
+  // keep two open tabs of this page the same
+  addEventListener('storage', function (e) { if (e.key === KEY) { state = read(); fill(); render(); } });
+
+  $('backup').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' }));
+    a.download = 'nand2tetris-backup.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('restore').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var f = this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (txt) {
+      var o = JSON.parse(txt), good = {}, c = 0;
+      ids.concat('end-' + K, 'start-' + K).forEach(function (id) { if (isDate(o[id]) || o[id] === true) { good[id] = o[id]; c++; } });
+      boxes.forEach(function (b) { if (typeof o[b.id] === 'string' && o[b.id]) { good[b.id] = o[b.id].slice(0, 5000); c++; } });
+      if (!c) throw 0;
+      state = good; localStorage.setItem(KEY, JSON.stringify(state)); fill(); render();
+      $('saved').textContent = 'Restored ' + c + ' entries.';
+    }).catch(function () { $('saved').textContent = 'That file could not be read, so nothing was changed.'; });
+  });
+
+  months(); fill();
+  render();
+})();
+</script>
+{% endraw %}

@@ -25,7 +25,8 @@
               <summary><a href="{{ '/learning-cs/weekend-study-timeline/' | relative_url }}">Weekend Study Timeline</a></summary>
               <ul class="nav-subitems">
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/csapp-companion/' | relative_url }}">CS:APP Companion</a></li>
-                <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">Theory of Computation &amp; nand2tetris</a></li>
+                <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-of-computation/' | relative_url }}"{% if page.url == '/learning-cs/weekend-study-timeline/theory-of-computation/' %} class="current" aria-current="page"{% endif %}>Theory of Computation</a></li>
+                <li><a href="{{ '/learning-cs/weekend-study-timeline/nand2tetris/' | relative_url }}"{% if page.url == '/learning-cs/weekend-study-timeline/nand2tetris/' %} class="current" aria-current="page"{% endif %}>nand2tetris</a></li>
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/diagonal-argument/' | relative_url }}">The Diagonal Argument</a></li>
                 <li><a href="{{ '/learning-cs/weekend-study-timeline/real-numbers/' | relative_url }}">Do Real Numbers Exist?</a></li>
               </ul>
@@ -242,7 +243,8 @@
         </ul>
         {% else %}
         <ul class="sidebar-nav">
-          <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">Theory of Computation &amp; nand2tetris</a></li>
+          <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-of-computation/' | relative_url }}"{% if page.url == '/learning-cs/weekend-study-timeline/theory-of-computation/' %} class="current" aria-current="page"{% endif %}>Theory of Computation</a></li>
+          <li><a href="{{ '/learning-cs/weekend-study-timeline/nand2tetris/' | relative_url }}"{% if page.url == '/learning-cs/weekend-study-timeline/nand2tetris/' %} class="current" aria-current="page"{% endif %}>nand2tetris</a></li>
         </ul>
         {% endif %}
       </nav>
