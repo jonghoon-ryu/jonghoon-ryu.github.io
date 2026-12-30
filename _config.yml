@@ -8,7 +8,8 @@ plugins:
 
 markdown: kramdown
 
-show_menu: true
+# false: 메뉴에 "계산 이론 & nand2tetris" 만 보인다. true: 전체 메뉴가 보인다.
+show_menu: false
 
 # README.md 는 저장소 안내용이라 사이트에는 넣지 않는다.
 exclude:

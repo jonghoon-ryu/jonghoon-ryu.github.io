@@ -240,6 +240,10 @@
           </li>
           <li><a href="{{ '/ssd-system-programming/' | relative_url }}"{% if page.url == '/ssd-system-programming/' %} class="current"{% endif %}>TBD : system programming for SSD</a></li>
         </ul>
+        {% else %}
+        <ul class="sidebar-nav">
+          <li><a href="{{ '/learning-cs/weekend-study-timeline/theory-nand2tetris/' | relative_url }}">계산 이론 &amp; nand2tetris</a></li>
+        </ul>
         {% endif %}
       </nav>
 
